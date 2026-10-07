@@ -753,20 +753,20 @@ export default function Blog() {
       //   navigate: "react-text-based-adventure",
       //   published: false,
       // },
-      {
-        title: "Getting Started with Bash Scripting",
-        readingTime: "approx 45 mins",
-        type: "Practical",
-        date: "09/10/2025",
-        tags: [
-          { name: "DevOps" },
-          { name: "Bash", background: "#2d3436", icon: <BashSVG /> },
-        ],
-        intro: `When you first start working in the command line, it can feel like stepping into a different world - one where you're talking directly to your computer instead of clicking buttons. 
-      It's intimidating at first, but once you realise how much power sits behind a few keystrokes it's addictive. In this post...`,
-        navigate: "getting-started-with-bash-scripting",
-        published: true,
-      },
+      // {
+      //   title: "Getting Started with Bash Scripting",
+      //   readingTime: "approx 45 mins",
+      //   type: "Practical",
+      //   date: "09/10/2025",
+      //   tags: [
+      //     { name: "DevOps" },
+      //     { name: "Bash", background: "#2d3436", icon: <BashSVG /> },
+      //   ],
+      //   intro: `When you first start working in the command line, it can feel like stepping into a different world - one where you're talking directly to your computer instead of clicking buttons.
+      // It's intimidating at first, but once you realise how much power sits behind a few keystrokes it's addictive. In this post...`,
+      //   navigate: "getting-started-with-bash-scripting",
+      //   published: true,
+      // },
       {
         title: "GitHub CI/CD",
         readingTime: "approx 5 mins",
@@ -1020,8 +1020,8 @@ export default function Blog() {
         published: true,
       },
       {
-        title: "Locking a VPC Behind OpenVPN",
-        readingTime: "N/A",
+        title: "AWS VPC Networking Deep Dive",
+        readingTime: "approx 18 mins",
         type: "Theory",
         date: "10/08/2026",
         tags: [
@@ -1033,9 +1033,9 @@ export default function Blog() {
           { name: "VPC", background: "#FF9900", icon: <AWSVPCSVG /> },
           { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
         ],
-        intro: `coming soon...`,
-        navigate: "aws-vpn-bastion-access",
-        published: false,
+        intro: `This post breaks down the networking concepts behind AWS VPCs and explains how the technical components fit together. I've found having a fundamental understanding of how the network is mapped out along with the traffic and security aspects makes for a strong architect and developer...`,
+        navigate: "aws-vpc-networking-deep-dive",
+        published: true,
       },
       {
         title: "Agile & Sprint Setups",
@@ -1683,8 +1683,8 @@ export default function Blog() {
       published: true,
     },
     {
-      title: "Locking a VPC Behind OpenVPN",
-      readingTime: "N/A",
+      title: "AWS VPC Networking Deep Dive",
+      readingTime: "approx 18 mins",
       type: "Theory",
       date: "10/08/2026",
       tags: [
@@ -1692,9 +1692,9 @@ export default function Blog() {
         { name: "VPC", background: "#FF9900", icon: <AWSVPCSVG /> },
         { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
       ],
-      intro: `coming soon...`,
-      navigate: "aws-vpn-bastion-access",
-      published: false,
+      intro: `This post breaks down the networking concepts behind AWS VPCs and explains how the technical components fit together. I've found having a fundamental understanding of how the network is mapped out along with the traffic and security aspects makes for a strong architect and developer...`,
+      navigate: "aws-vpc-networking-deep-dive",
+      published: true,
     },
     {
       title: "Agile & Sprint Setups",

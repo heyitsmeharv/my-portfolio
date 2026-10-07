@@ -74,7 +74,7 @@ import LambdaPowertools from "./components/Posts/LambdaPowertools.jsx";
 import AWSMultiAccountSetup from "./components/Posts/AWSMultiAccountSetup.jsx";
 import AWSPatchManagement from "./components/Posts/AWSPatchManagement.jsx";
 import AWSDeployEC2 from "./components/Posts/AWSDeployEC2.jsx";
-import AWSVPNBastion from "./components/Posts/AWSVPNBastion.jsx";
+import AWSVPCNetworkingDeepDive from "./components/Posts/AWSVPCNetworkingDeepDive.jsx";
 import AgileSprintSetups from "./components/Posts/AgileSprintSetups.jsx";
 import { posts } from "./helpers/posts";
 import {
@@ -419,8 +419,8 @@ const App = () => {
                       />
                       <Route
                         exact
-                        path="/blog/aws-vpn-bastion-access"
-                        component={AWSVPNBastion}
+                        path="/blog/aws-vpc-networking-deep-dive"
+                        component={AWSVPCNetworkingDeepDive}
                       />
                       <Route
                         exact

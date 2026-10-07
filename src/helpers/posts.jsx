@@ -644,8 +644,8 @@ const allPosts = [
     published: true,
   },
   {
-    title: "Locking a VPC Behind OpenVPN",
-    readingTime: "N/A",
+    title: "AWS VPC Networking Deep Dive",
+    readingTime: "approx 18 mins",
     type: "Theory",
     date: "10/08/2026",
     tags: [
@@ -653,9 +653,9 @@ const allPosts = [
       { name: "VPC", background: "#FF9900", icon: <AWSVPCSVG /> },
       { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
     ],
-    intro: `coming soon...`,
-    navigate: "aws-vpn-bastion-access",
-    published: false,
+    intro: `This post breaks down the networking concepts behind AWS VPCs and explains how the technical components fit together. I've found having a fundamental understanding of how the network is mapped out along with the traffic and security aspects makes for a strong architect and developer...`,
+    navigate: "aws-vpc-networking-deep-dive",
+    published: true,
   },
   {
     title: "Agile & Sprint Setups",
