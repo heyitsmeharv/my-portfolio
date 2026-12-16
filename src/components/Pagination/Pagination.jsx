@@ -10,13 +10,17 @@ import { blogPageStatusText, goToPageText } from "../../helpers/i18nText";
 
 const Container = styled(motion.div)`
   display: flex;
+  flex: 1 0 auto;
   justify-content: space-evenly;
+  align-content: flex-start;
   flex-wrap: wrap;
   padding: 4rem 4rem 2rem 4rem;
   background: ${({ theme }) => theme.background};
   text-align: center;
   @media only screen and (max-width: 585px) {
     flex-direction: column;
+    justify-content: flex-start;
+    align-content: normal;
   }
 `;
 
@@ -64,6 +68,7 @@ const PaginationNav = styled.nav`
   display: flex;
   justify-content: center;
   width: 100%;
+  margin-top: auto;
 `;
 
 const pageVariants = {

@@ -92,6 +92,17 @@ import {
 // animations
 import SlideInTop from "../animations/SlideInTop";
 
+// Fills the viewport below the navbar so the pagination sits at the bottom
+const PageWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 6.5rem);
+
+  @media only screen and (max-width: 585px) {
+    min-height: calc(100vh - 5.5rem);
+  }
+`;
+
 const SearchBarWrapper = styled.div.attrs({ role: "search" })`
   display: flex;
   position: relative;
@@ -1803,7 +1814,7 @@ export default function Blog() {
   };
 
   return (
-    <>
+    <PageWrapper>
       <SearchBarWrapper>
         <StyledSearchIcon aria-hidden="true" />
         <StyledSearchBar
@@ -1867,6 +1878,6 @@ export default function Blog() {
           <Button onClick={() => setSearch("")}>{clearText(language)}</Button>
         </Container>
       )}
-    </>
+    </PageWrapper>
   );
 }
