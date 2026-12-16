@@ -670,6 +670,24 @@ const allPosts = [
     navigate: "agile-sprint-setups",
     published: true,
   },
+  {
+    title: "AWS Backups with Tags",
+    readingTime: "approx 20 minutes",
+    type: "Theory",
+    date: "16/12/2026",
+    tags: [
+      { name: "AWS", background: "#FF9900", icon: <AWSSVG /> },
+      {
+        name: "Organisations",
+        background: "#FF9900",
+        icon: <AWSOrganisationsSVG />,
+      },
+      { name: "Terraform", background: "#7B42BC", icon: <TerraformSVG /> },
+    ],
+    intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores...`,
+    navigate: "aws-backup-tagging",
+    published: true,
+  },
 ];
 
 // Newest first - matches Blog.jsx's .reverse() behaviour

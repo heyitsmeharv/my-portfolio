@@ -1055,6 +1055,28 @@ export default function Blog() {
         navigate: "agile-sprint-setups",
         published: true,
       },
+      {
+        title: "AWS Backups with Tags",
+        readingTime: "approx 20 minutes",
+        type: "Theory",
+        date: "16/12/2026",
+        tags: [
+          {
+            name: "AWS",
+            background: "#FF9900",
+            icon: <AWSWhiteBackgroundSVG />,
+          },
+          {
+            name: "Organisations",
+            background: "#FF9900",
+            icon: <AWSOrganisationsSVG />,
+          },
+          { name: "Terraform", background: "#7B42BC", icon: <TerraformSVG /> },
+        ],
+        intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores...`,
+        navigate: "aws-backup-tagging",
+        published: true,
+      },
     ].reverse(),
   );
 
@@ -1712,6 +1734,24 @@ export default function Blog() {
       ],
       intro: `In this post, I'd like to share my personal experience with Agile and Scrum, and how I've seen them implemented in practice. I have found throughout working with various teams that, although Agile and Scrum are well documented and defined, people can have different opinions on what "correct" Agile looks like...`,
       navigate: "agile-sprint-setups",
+      published: true,
+    },
+    {
+      title: "AWS Backups with Tags",
+      readingTime: "approx 20 minutes",
+      type: "Theory",
+      date: "16/12/2026",
+      tags: [
+        { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
+        {
+          name: "Organisations",
+          background: "#FF9900",
+          icon: <AWSOrganisationsSVG />,
+        },
+        { name: "Terraform", background: "#7B42BC", icon: <TerraformSVG /> },
+      ],
+      intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores...`,
+      navigate: "aws-backup-tagging",
       published: true,
     },
   ].reverse();

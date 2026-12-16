@@ -808,16 +808,24 @@ const AWSMultiAccountSetup = () => {
         </Paragraph>
 
         <Paragraph>
-          Tag policies operate in two modes. In <Strong>warn mode</Strong>,
-          non-compliant resources are flagged in Config but creation is not
-          blocked. In <Strong>enforce mode</Strong>, resource creation fails if
-          the required tags are missing or do not match the allowed values.
-          Starting in warn mode gives teams time to get compliant before
-          switching to enforce.
+          By default, a tag policy only reports. Tags that break the rules show
+          up as noncompliant, but nothing is blocked. Adding{" "}
+          <InlineHighlight>enforced_for</InlineHighlight> rejects any request
+          that sets a noncompliant value on the resource types you list.
+          Starting without it gives teams time to get compliant before you
+          enforce anything.
         </Paragraph>
 
         <Paragraph>
-          A minimal set of mandatory tags for any multi-account setup:
+          Neither option makes a tag mandatory. A resource created with no{" "}
+          <InlineHighlight>env</InlineHighlight> tag at all isn't blocked or
+          reported. To catch those, use the AWS Config{" "}
+          <InlineHighlight>required-tags</InlineHighlight> rule, or an SCP that
+          denies creation when the tag is missing.
+        </Paragraph>
+
+        <Paragraph>
+          A minimal set of tags to expect in any multi-account setup:
         </Paragraph>
 
         <TextList>

@@ -1993,3 +1993,415 @@ and no route.
 
 No inbound path whatsoever, and yet full egress. The one-way door,
 working.`;
+
+export const awsBackupTaggingPlans = `locals {
+  backup_plans = {
+    daily = {
+      schedule     = "cron(0 1 * * ? *)" # every day, 01:00 UTC
+      delete_after = 35
+    }
+    monthly = {
+      schedule     = "cron(0 2 1 * ? *)" # 1st of the month, 02:00 UTC
+      delete_after = 365
+    }
+  }
+}
+
+resource "aws_backup_vault" "this" {
+  name = "tagged-backups"
+}
+
+resource "aws_backup_plan" "this" {
+  for_each = local.backup_plans
+  name     = each.key
+
+  rule {
+    rule_name         = each.key
+    target_vault_name = aws_backup_vault.this.name
+    schedule          = each.value.schedule
+    start_window      = 60  # minutes
+    completion_window = 480 # minutes
+
+    lifecycle {
+      delete_after = each.value.delete_after # days
+    }
+  }
+}`;
+
+export const awsBackupTaggingSelection = `resource "aws_backup_selection" "this" {
+  for_each     = local.backup_plans
+  name         = each.key
+  plan_id      = aws_backup_plan.this[each.key].id
+  iam_role_arn = aws_iam_role.backup.arn
+
+  selection_tag {
+    type  = "STRINGEQUALS"
+    key   = "Backup"
+    value = each.key # daily or monthly
+  }
+}
+
+resource "aws_iam_role" "backup" {
+  name = "tagged-backups"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { Service = "backup.amazonaws.com" }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "backup" {
+  for_each = toset([
+    "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup",
+    "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores",
+  ])
+
+  role       = aws_iam_role.backup.name
+  policy_arn = each.value
+}`;
+
+export const awsBackupTaggingConfigRule = `resource "aws_config_config_rule" "backup_plan_tag" {
+  name = "ec2-backup-plan-tag"
+
+  source {
+    owner             = "AWS"
+    source_identifier = "REQUIRED_TAGS"
+  }
+
+  scope {
+    compliance_resource_types = ["AWS::EC2::Instance"]
+  }
+
+  input_parameters = jsonencode({
+    tag1Key   = "Backup"
+    tag1Value = "daily,monthly"
+  })
+}`;
+
+export const awsBackupTaggingAlerts = `# 1. Where the alert goes
+resource "aws_sns_topic" "backup_alerts" {
+  name = "backup-alerts"
+}
+
+resource "aws_sns_topic_subscription" "email" {
+  topic_arn = aws_sns_topic.backup_alerts.arn
+  protocol  = "email"
+  endpoint  = "ops@example.com" # change this
+}
+
+# 2. Which events to look for
+resource "aws_cloudwatch_event_rule" "backup_failed" {
+  name = "backup-job-failed"
+
+  event_pattern = jsonencode({
+    source      = ["aws.backup"]
+    detail-type = ["Backup Job State Change"]
+    detail = {
+      state = ["FAILED", "ABORTED", "EXPIRED"]
+    }
+  })
+}
+
+# 3. Send matching events to the topic, keeping only the useful fields
+resource "aws_cloudwatch_event_target" "sns" {
+  rule = aws_cloudwatch_event_rule.backup_failed.name
+  arn  = aws_sns_topic.backup_alerts.arn
+
+  input_transformer {
+    input_paths = {
+      state    = "$.detail.state"
+      resource = "$.detail.resourceArn"
+      reason   = "$.detail.statusMessage"
+    }
+    input_template = <<-EOT
+      {
+        "state": <state>,
+        "resource": <resource>,
+        "reason": <reason>
+      }
+    EOT
+  }
+}
+
+# 4. Allow EventBridge to publish to the topic
+resource "aws_sns_topic_policy" "backup_alerts" {
+  arn = aws_sns_topic.backup_alerts.arn
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "events.amazonaws.com" }
+      Action    = "sns:Publish"
+      Resource  = aws_sns_topic.backup_alerts.arn
+    }]
+  })
+}`;
+
+export const awsBackupTaggingTagPolicy = `{
+  "tags": {
+    "Backup": {
+      "tag_key": { "@@assign": "Backup" },
+      "tag_value": { "@@assign": ["daily", "monthly"] },
+      "enforced_for": { "@@assign": ["ec2:instance"] }
+    }
+  }
+}`;
+
+export const awsBackupTaggingBackupPolicy = `{
+  "plans": {
+    "daily": {
+      "regions": { "@@assign": ["eu-west-2"] },
+      "rules": {
+        "daily": {
+          "schedule_expression": { "@@assign": "cron(0 1 * * ? *)" },
+          "start_backup_window_minutes": { "@@assign": "60" },
+          "target_backup_vault_name": { "@@assign": "tagged-backups" },
+          "lifecycle": {
+            "delete_after_days": { "@@assign": "35" }
+          }
+        }
+      },
+      "selections": {
+        "tags": {
+          "daily": {
+            "iam_role_arn": { "@@assign": "arn:aws:iam::$account:role/tagged-backups" },
+            "tag_key": { "@@assign": "Backup" },
+            "tag_value": { "@@assign": ["daily"] }
+          }
+        }
+      }
+    },
+    "monthly": {
+      "regions": { "@@assign": ["eu-west-2"] },
+      "rules": {
+        "monthly": {
+          "schedule_expression": { "@@assign": "cron(0 2 1 * ? *)" },
+          "start_backup_window_minutes": { "@@assign": "60" },
+          "target_backup_vault_name": { "@@assign": "tagged-backups" },
+          "lifecycle": {
+            "delete_after_days": { "@@assign": "365" }
+          }
+        }
+      },
+      "selections": {
+        "tags": {
+          "monthly": {
+            "iam_role_arn": { "@@assign": "arn:aws:iam::$account:role/tagged-backups" },
+            "tag_key": { "@@assign": "Backup" },
+            "tag_value": { "@@assign": ["monthly"] }
+          }
+        }
+      }
+    }
+  }
+}`;
+
+export const awsBackupTaggingRestoreTest = `variable "vpc_id" {
+  type = string # the VPC to run restore tests in
+}
+
+# 1. An isolated place to restore into
+resource "aws_subnet" "restore_test" {
+  vpc_id     = var.vpc_id
+  cidr_block = "10.0.200.0/24" # change to a free range in your VPC
+}
+
+# With no egress block, Terraform allows no outbound traffic
+resource "aws_security_group" "restore_test" {
+  name   = "restore-test"
+  vpc_id = var.vpc_id
+
+  ingress {
+    description = "Health check from inside the test subnet"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = [aws_subnet.restore_test.cidr_block]
+  }
+}
+
+# 2. When to test, and which recovery points to use
+resource "aws_backup_restore_testing_plan" "weekly" {
+  name                = "weekly_restore_test" # no hyphens allowed
+  schedule_expression = "cron(0 6 ? * MON *)" # Mondays, 06:00 UTC
+  start_window_hours  = 1
+
+  recovery_point_selection {
+    algorithm             = "LATEST_WITHIN_WINDOW"
+    include_vaults        = [aws_backup_vault.this.arn]
+    recovery_point_types  = ["SNAPSHOT"]
+    selection_window_days = 7
+  }
+}
+
+# 3. Which instances to test, and where to restore them
+resource "aws_backup_restore_testing_selection" "daily" {
+  name                      = "ec2_daily"
+  restore_testing_plan_name = aws_backup_restore_testing_plan.weekly.name
+  protected_resource_type   = "EC2"
+  protected_resource_arns   = ["*"]
+  iam_role_arn              = aws_iam_role.backup.arn
+  validation_window_hours   = 1
+
+  protected_resource_conditions {
+    string_equals {
+      key   = "aws:ResourceTag/Backup"
+      value = "daily"
+    }
+  }
+
+  restore_metadata_overrides = {
+    subnetId         = aws_subnet.restore_test.id
+    securityGroupIds = jsonencode([aws_security_group.restore_test.id])
+  }
+}`;
+
+export const awsBackupTaggingRestoreValidation = `// Function settings this code relies on:
+// - Timeout: 10 minutes. The retries below can take about 6, the default is 3 seconds.
+// - VPC: run it in the restore test subnet, as it calls the instance's private IP.
+// - VPC endpoints: EC2 and AWS Backup, if that subnet has no route to the internet.
+// - Permissions: ec2:DescribeInstances and backup:PutRestoreValidationResult,
+//   plus AWSLambdaVPCAccessExecutionRole.
+import { setTimeout as sleep } from "node:timers/promises";
+import middy from "@middy/core";
+import { injectLambdaContext } from "@aws-lambda-powertools/logger/middleware";
+import { captureLambdaHandler } from "@aws-lambda-powertools/tracer/middleware";
+import { logMetrics } from "@aws-lambda-powertools/metrics/middleware";
+import { MetricUnit } from "@aws-lambda-powertools/metrics";
+import {
+  BackupClient,
+  PutRestoreValidationResultCommand,
+} from "@aws-sdk/client-backup";
+import { DescribeInstancesCommand, EC2Client } from "@aws-sdk/client-ec2";
+import { logger, tracer, metrics } from "./powertools.js";
+
+const ec2 = tracer.captureAWSv3Client(new EC2Client({}));
+const backup = tracer.captureAWSv3Client(new BackupClient({}));
+
+const getPrivateIp = async (instanceId) => {
+  const { Reservations } = await ec2.send(
+    new DescribeInstancesCommand({ InstanceIds: [instanceId] }),
+  );
+  return Reservations[0].Instances[0].PrivateIpAddress;
+};
+
+// The instance may still be booting, so try 10 times, 30 seconds apart.
+const isHealthy = async (ip) => {
+  for (let attempt = 1; attempt <= 10; attempt++) {
+    try {
+      const response = await fetch(\`http://\${ip}/health\`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (response.ok) return true;
+    } catch {
+      logger.info("No response yet", { attempt });
+    }
+    await sleep(30_000);
+  }
+  return false;
+};
+
+export const lambdaHandler = async (event) => {
+  const { restoreJobId, createdResourceArn } = event.detail;
+  const instanceId = createdResourceArn.split("/").pop();
+  logger.appendKeys({ restoreJobId, instanceId });
+
+  const healthy = await isHealthy(await getPrivateIp(instanceId));
+
+  await backup.send(
+    new PutRestoreValidationResultCommand({
+      RestoreJobId: restoreJobId,
+      ValidationStatus: healthy ? "SUCCESSFUL" : "FAILED",
+      ValidationStatusMessage: healthy
+        ? "Health check passed"
+        : "No healthy response",
+    }),
+  );
+
+  logger.info("Restore validated", { healthy });
+  metrics.addMetric(
+    healthy ? "RestoreHealthy" : "RestoreUnhealthy",
+    MetricUnit.Count,
+    1,
+  );
+};
+
+export const handler = middy(lambdaHandler)
+  .use(injectLambdaContext(logger, { clearState: true }))
+  .use(captureLambdaHandler(tracer, { captureResponse: false }))
+  .use(logMetrics(metrics, { captureColdStartMetric: true }));`;
+
+export const awsBackupTaggingLockedVault = `# Apply this in the backup account
+
+variable "organisation_id" {
+  type = string # looks like o-a1b2c3d4e5
+}
+
+# 1. A key you own, as copies from other accounts can't use the AWS managed one
+resource "aws_kms_key" "backups" {
+  description         = "Encrypts backups copied from other accounts"
+  enable_key_rotation = true
+}
+
+resource "aws_backup_vault" "locked" {
+  name        = "locked-backups"
+  kms_key_arn = aws_kms_key.backups.arn
+}
+
+# 2. Let accounts in your organisation copy backups in, and nothing else
+resource "aws_backup_vault_policy" "locked" {
+  backup_vault_name = aws_backup_vault.locked.name
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = "*"
+      Action    = "backup:CopyIntoBackupVault"
+      Resource  = "*"
+      Condition = {
+        StringEquals = { "aws:PrincipalOrgID" = var.organisation_id }
+      }
+    }]
+  })
+}
+
+# 3. Lock it
+resource "aws_backup_vault_lock_configuration" "locked" {
+  backup_vault_name  = aws_backup_vault.locked.name
+  min_retention_days = 35  # matches daily
+  max_retention_days = 365 # matches monthly
+
+  # Governance mode. Adding this line switches to compliance mode,
+  # which is permanent once that many days have passed.
+  # changeable_for_days = 14
+}`;
+
+export const awsBackupTaggingCopyAction = `  rule {
+    # ...everything from the earlier plan stays the same
+
+    copy_action {
+      # 222233334444 is the backup account
+      destination_vault_arn = "arn:aws:backup:eu-west-2:222233334444:backup-vault:locked-backups"
+
+      lifecycle {
+        delete_after = each.value.delete_after
+      }
+    }
+  }`;
+
+export const awsBackupTaggingCopyActionPolicy = `"copy_actions": {
+  "arn:aws:backup:eu-west-2:222233334444:backup-vault:locked-backups": {
+    "target_backup_vault_arn": {
+      "@@assign": "arn:aws:backup:eu-west-2:222233334444:backup-vault:locked-backups"
+    },
+    "lifecycle": {
+      "delete_after_days": { "@@assign": "35" }
+    }
+  }
+}`;
