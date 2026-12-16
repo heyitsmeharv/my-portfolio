@@ -684,7 +684,7 @@ const allPosts = [
       },
       { name: "Terraform", background: "#7B42BC", icon: <TerraformSVG /> },
     ],
-    intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores...`,
+    intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores What does almost every AWS resource have in common? You can assign tags...`,
     navigate: "aws-backup-tagging",
     published: true,
   },
