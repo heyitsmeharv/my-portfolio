@@ -142,16 +142,6 @@ const pulseGreen = keyframes`
   }
 `;
 
-const pulseRed = keyframes`
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
-  }
-
-  50% {
-    box-shadow: 0 0 0 16px rgba(220, 38, 38, 0);
-  }
-`;
-
 const OpenToWorkBadge = styled.span`
   display: inline-flex;
   align-items: center;
@@ -164,8 +154,8 @@ const OpenToWorkBadge = styled.span`
   font-weight: 700;
   width: fit-content;
   letter-spacing: 0.2px;
-  animation: ${(props) => (props.openToWork ? pulseGreen : pulseRed)} 2s
-    ease-in-out infinite;
+  animation: ${(props) => (props.openToWork ? pulseGreen : null)} 2s ease-in-out
+    infinite;
 
   &::before {
     content: "";
