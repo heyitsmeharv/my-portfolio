@@ -46,8 +46,8 @@ import {
 // icons
 import {
   AWSSVG,
-  AWSEC2SVG,
   AWSOrganisationsSVG,
+  TerraformSVG,
 } from "../../resources/styles/icons";
 
 // components
@@ -136,6 +136,9 @@ const AWSBackupTagging = () => {
             </HeaderIcon>
             <HeaderIcon>
               <AWSOrganisationsSVG />
+            </HeaderIcon>
+            <HeaderIcon>
+              <TerraformSVG />
             </HeaderIcon>
           </IconWrapper>
         </HeaderRow>
