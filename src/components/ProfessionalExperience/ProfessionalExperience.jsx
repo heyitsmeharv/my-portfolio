@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 import SlideInBottom from "../../animations/SlideInBottom";
 import { experienceText, viewCvText } from "../../helpers/i18nText";
+import { LinkArrow, SectionLink } from "../Button/Button";
 
 const Container = styled.section`
   width: 100%;
@@ -26,7 +27,7 @@ const Inner = styled.div`
 
 const Header = styled.div`
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 0.8rem;
   flex-wrap: wrap;
@@ -36,21 +37,6 @@ const Header = styled.div`
 const Title = styled.h2`
   font-size: 3rem;
   font-weight: 700;
-`;
-
-const ViewCV = styled.a`
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text};
-  text-decoration: none;
-  opacity: 0.65;
-  transition: opacity 0.15s;
-
-  &:hover {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 `;
 
 const Separator = styled.div`
@@ -225,14 +211,14 @@ const ProfessionalExperience = ({ language }) => {
       <Inner>
         <Header>
           <Title>{experienceText(language)}</Title>
-          <ViewCV
+          <SectionLink
             href="https://heyitsmeharv.s3.eu-west-2.amazonaws.com/AH_CV_Latest.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
             {viewCvText(language)}
-            {" ->"}
-          </ViewCV>
+            <LinkArrow />
+          </SectionLink>
         </Header>
         <Separator />
         <Timeline>

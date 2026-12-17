@@ -230,7 +230,7 @@ const AWSBackupTagging = () => {
             {
               name: "Service opt-in",
               detail:
-                "Is the service enabled in AWS Backup -> settings section for the region?",
+                "Is the service enabled in AWS Backup → settings section for the region?",
             },
             {
               name: "Selection",
@@ -242,7 +242,7 @@ const AWSBackupTagging = () => {
             },
             {
               name: "Recovery point",
-              detail: "Did the job complete? Is it in AWS Backup -> vault?",
+              detail: "Did the job complete? Is it in AWS Backup → vault?",
             },
           ]}
           note="If a backup is missing, work down from the top. The first three can fail without producing a failed job."

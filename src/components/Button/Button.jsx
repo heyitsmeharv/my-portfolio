@@ -53,6 +53,54 @@ export const StyledNavLink = styled(NavLink)`
   ${focusRing}
 `;
 
+// Trailing arrow for any link that leads somewhere; nudges right on hover.
+export const LinkArrow = styled.span.attrs({
+  "aria-hidden": true,
+  children: "→",
+})`
+  display: inline-block;
+  transition: transform 0.2s;
+
+  a:hover & {
+    transform: translateX(4px);
+  }
+`;
+
+const sectionLink = css`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  padding: 0.4rem 1.5rem;
+  border-radius: 999px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid
+    ${({ theme }) => `color-mix(in srgb, ${theme.text} 30%, transparent)`};
+  color: ${({ theme }) => theme.text};
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background: ${({ theme }) =>
+      `color-mix(in srgb, ${theme.text} 8%, transparent)`};
+    border-color: ${({ theme }) => theme.text};
+  }
+
+  ${focusRing}
+`;
+
+// Call to action beside a home page section title: internal and external links.
+export const SectionNavLink = styled(NavLink)`
+  ${sectionLink}
+`;
+
+export const SectionLink = styled.a`
+  ${sectionLink}
+`;
+
 export const DownloadCVButton = styled(motion.button).attrs({ type: "button" })`
   ${baseButton}
   width: 20rem;
@@ -88,8 +136,17 @@ export const ContactMeButton = styled(motion.button).attrs({ type: "button" })`
   font-size: 16px;
   font-weight: 800;
   text-transform: uppercase;
+  border: 2px solid ${({ theme }) => theme.text};
   background: ${({ theme }) => theme.text};
   color: ${({ theme }) => theme.primary};
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+  }
 
   &:focus-visible {
     text-decoration: underline;

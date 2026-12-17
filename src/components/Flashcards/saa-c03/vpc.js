@@ -63,7 +63,7 @@ export const vpc = {
       label: "NAT Gateway purpose",
       type: "definition",
       front: "What does a NAT Gateway do and what does it need?",
-      back: "Lets private-subnet instances make outbound connections to the internet while staying unreachable from it. Deployed in a public subnet, associated with an Elastic IP, and requires an attached IGW (private subnet -> NAT GW -> IGW).",
+      back: "Lets private-subnet instances make outbound connections to the internet while staying unreachable from it. Deployed in a public subnet, associated with an Elastic IP, and requires an attached IGW (private subnet → NAT GW → IGW).",
       ref: "NAT Gateway",
     },
     {
@@ -120,7 +120,7 @@ export const vpc = {
       label: "Peering is not transitive",
       type: "scenario",
       front: "VPC A is peered with B, and B is peered with C. Can A reach C?",
-      back: "No - peering connections are one-to-one and there is no transitive routing. A->C needs its own peering connection.",
+      back: "No - peering connections are one-to-one and there is no transitive routing. A → C needs its own peering connection.",
       ref: "VPC Peering",
     },
     {

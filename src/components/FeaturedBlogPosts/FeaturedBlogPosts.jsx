@@ -12,6 +12,7 @@ import {
   viewAllPostsText,
 } from "../../helpers/i18nText";
 import { posts } from "../../helpers/posts";
+import { LinkArrow, SectionNavLink } from "../Button/Button";
 import LikeCount from "../LikeCount/LikeCount";
 import TypeBadge from "../TypeBadge/TypeBadge";
 
@@ -85,7 +86,7 @@ const Inner = styled.div`
 
 const Header = styled.div`
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 0.8rem;
   flex-wrap: wrap;
@@ -95,21 +96,6 @@ const Header = styled.div`
 const Title = styled.h2`
   font-size: 3rem;
   font-weight: 700;
-`;
-
-const ViewAll = styled(NavLink)`
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text};
-  text-decoration: none;
-  opacity: 0.65;
-  transition: opacity 0.15s;
-
-  &:hover {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 `;
 
 const Separator = styled.div`
@@ -279,10 +265,10 @@ const LocalizedFeaturedBlogPosts = ({ language }) => {
       <Inner>
         <Header>
           <Title>{latestPostsText(language)}</Title>
-          <ViewAll to="/blog">
+          <SectionNavLink to="/blog">
             {viewAllPostsText(language)}
-            {" ->"}
-          </ViewAll>
+            <LinkArrow />
+          </SectionNavLink>
         </Header>
         <Separator />
         <Grid>
@@ -340,8 +326,7 @@ const LocalizedFeaturedBlogPosts = ({ language }) => {
                         })
                       }
                     >
-                      {readPostText(language)}
-                      {" ->"}
+                      {readPostText(language)} <LinkArrow />
                     </ReadMore>
                     <LikeCount postId={post.navigate} />
                   </CardFooter>

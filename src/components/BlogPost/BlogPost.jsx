@@ -13,6 +13,7 @@ import {
   readingTimeText,
   tagsForItemText,
 } from "../../helpers/i18nText";
+import { LinkArrow } from "../Button/Button";
 import LikeCount from "../LikeCount/LikeCount";
 import TypeBadge from "../TypeBadge/TypeBadge";
 
@@ -240,8 +241,7 @@ const BlogPost = ({
               Analytics.track("blog_post_clicked", { slug: navigate })
             }
           >
-            {readMoreText(language)}
-            {" ->"}
+            {readMoreText(language)} <LinkArrow />
           </ReadMore>
         ) : (
           <MetaText>{comingSoonText(language)}</MetaText>
