@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import styled from "styled-components";
 
 import SlideInBottom from "../../animations/SlideInBottom";
@@ -10,6 +11,7 @@ import {
   introductionTextExtended,
 } from "../../helpers/i18nText";
 import { ContactMeButton } from "../Button/Button";
+import { ContactContext } from "../../context/contactContext";
 
 const Container = styled.section`
   width: 100%;
@@ -76,31 +78,35 @@ const AboutContactButton = styled(ContactMeButton)`
   padding: 0 2.4rem;
 `;
 
-const AboutMe = ({ language, open, setOpen }) => (
-  <Container id="about">
-    <Inner>
-      <Title>{aboutMe(language)}</Title>
-      <Separator />
-      <Body>
-        <Text>{aboutMeText(language)}</Text>
-        <br />
-        <Text>{introductionText(language)}</Text>
-        <br />
-        <Text>{introductionTextExtended(language)}</Text>
-        <ActionRow>
-          {!open && (
-            <AboutContactButton
-              layoutId="contact-morph"
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setOpen(true)}
-            >
-              {contactMe(language)}
-            </AboutContactButton>
-          )}
-        </ActionRow>
-      </Body>
-    </Inner>
-  </Container>
-);
+const AboutMe = ({ language }) => {
+  const { contactSource, setContactSource } = useContext(ContactContext);
+
+  return (
+    <Container id="about">
+      <Inner>
+        <Title>{aboutMe(language)}</Title>
+        <Separator />
+        <Body>
+          <Text>{aboutMeText(language)}</Text>
+          <br />
+          <Text>{introductionText(language)}</Text>
+          <br />
+          <Text>{introductionTextExtended(language)}</Text>
+          <ActionRow>
+            {contactSource !== "about" && (
+              <AboutContactButton
+                layoutId="contact-morph"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setContactSource("about")}
+              >
+                {contactMe(language)}
+              </AboutContactButton>
+            )}
+          </ActionRow>
+        </Body>
+      </Inner>
+    </Container>
+  );
+};
 
 export default AboutMe;

@@ -171,7 +171,18 @@ const contentVariants = {
 
 /* ─────────────────────────────────────────────────────── */
 
-const ContactMe = ({ language, open, setOpen }) => {
+/* Opened from the About button, the card morphs out of it via layoutId. Opened
+   from anywhere else there is nothing to morph from, so it fades in instead. */
+const morphProps = { layoutId: "contact-morph" };
+const fadeProps = {
+  initial: { opacity: 0, scale: 0.96 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.96 },
+  transition: { duration: 0.2 },
+};
+
+const ContactMe = ({ language, source, onClose }) => {
+  const open = source !== null;
   const formRef = useRef(null);
   const closeRef = useRef(null);
   const [name, setName] = useState("");
@@ -193,13 +204,17 @@ const ContactMe = ({ language, open, setOpen }) => {
     );
   }, [name, email, company, telephone, message]);
 
-  /* Focus close button when dialog opens */
+  /* Focus close button when dialog opens, and hand focus back on close */
   useEffect(() => {
     if (open) {
       openedAtRef.current = Date.now();
       Analytics.track("contact_opened");
+      const opener = document.activeElement;
       const id = setTimeout(() => closeRef.current?.focus(), 320);
-      return () => clearTimeout(id);
+      return () => {
+        clearTimeout(id);
+        opener?.focus?.({ preventScroll: true });
+      };
     }
   }, [open]);
 
@@ -223,7 +238,7 @@ const ContactMe = ({ language, open, setOpen }) => {
       });
     }
     submittedRef.current = false;
-    setOpen(false);
+    onClose();
     setList([]);
     handleOnReset();
   };
@@ -404,7 +419,7 @@ const ContactMe = ({ language, open, setOpen }) => {
             />
             <Card
               key="contact-card"
-              layoutId="contact-morph"
+              {...(source === "about" ? morphProps : fadeProps)}
               role="dialog"
               aria-modal="true"
               aria-labelledby="contact-title"

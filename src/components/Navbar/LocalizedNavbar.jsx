@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import styled, { css } from "styled-components";
 import { useLocation } from "react-router-dom";
 import { Github } from "@styled-icons/boxicons-logos/Github";
 import { LinkedinSquare } from "@styled-icons/boxicons-logos/LinkedinSquare";
+import { Envelope } from "@styled-icons/boxicons-solid/Envelope";
 
 import {
   aboutText,
   blogText,
   closeNavigationMenuText,
+  contactMe,
   experienceText,
   githubProfileLabel,
   githubText,
@@ -23,6 +25,7 @@ import {
   themeLabelText,
 } from "../../helpers/i18nText";
 import { StyledNavLink } from "../Button/Button";
+import { ContactContext } from "../../context/contactContext";
 
 const Nav = styled.nav`
   position: sticky;
@@ -128,6 +131,25 @@ const SocialIconLink = styled.a`
   svg {
     width: 2.2rem;
     height: 2.2rem;
+  }
+`;
+
+const ContactButton = styled(SocialIconLink).attrs({
+  as: "button",
+  type: "button",
+})`
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+`;
+
+/* Sits beside the hamburger so it stays reachable with the menu closed. */
+const MobileContactButton = styled(ContactButton)`
+  display: none;
+
+  @media only screen and (max-width: 960px) {
+    display: inline-flex;
   }
 `;
 
@@ -305,6 +327,17 @@ const LocalizedNavbar = ({
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  const { setContactSource } = useContext(ContactContext);
+  const contactButtonProps = {
+    onClick: () => {
+      closeMenu();
+      setContactSource("navbar");
+    },
+    "aria-label": contactMe(currentLanguage),
+    "aria-haspopup": "dialog",
+    title: contactMe(currentLanguage),
+  };
+
   const socialLinks = (
     <SocialLinks>
       <SocialIconLink
@@ -396,7 +429,12 @@ const LocalizedNavbar = ({
       <NavInner>
         <NavLinks>{desktopLinks}</NavLinks>
         <NavControls>
-          {socialLinks}
+          <SocialLinks>
+            <ContactButton {...contactButtonProps}>
+              <Envelope />
+            </ContactButton>
+            {socialLinks}
+          </SocialLinks>
           <Divider aria-hidden="true" />
           <LangButton
             onClick={() => toggleLanguage("EN")}
@@ -441,6 +479,9 @@ const LocalizedNavbar = ({
           <HamLine $open={isMenuOpen} />
           <HamLine $open={isMenuOpen} />
         </HamburgerBtn>
+        <MobileContactButton {...contactButtonProps}>
+          <Envelope />
+        </MobileContactButton>
       </NavInner>
       <MobileMenu id="mobile-navigation" $open={isMenuOpen}>
         {mobileLinks}
