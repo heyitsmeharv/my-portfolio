@@ -138,7 +138,7 @@ const SkipLink = styled.a`
 `;
 
 const AppMain = styled.main`
-  min-height: calc(100vh - 6.5rem);
+  min-height: calc(100vh - 6.5rem - 1px);
 
   &:focus {
     outline: none;

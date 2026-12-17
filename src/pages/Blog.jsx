@@ -96,10 +96,10 @@ import SlideInTop from "../animations/SlideInTop";
 const PageWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 6.5rem);
+  min-height: calc(100vh - 6.5rem - 1px);
 
   @media only screen and (max-width: 585px) {
-    min-height: calc(100vh - 5.5rem);
+    min-height: calc(100vh - 5.5rem - 1px);
   }
 `;
 
@@ -110,6 +110,10 @@ const SearchBarWrapper = styled.div.attrs({ role: "search" })`
   width: calc(100% - 4rem);
   max-width: 56rem;
   margin: 2rem auto 1rem;
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    max-width: 72rem;
+  }
 `;
 
 const PageHeading = styled.h1`
@@ -175,8 +179,16 @@ const StyledCloseButton = styled.button.attrs({ type: "button" })`
   }
 `;
 
+const FilterRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+`;
+
 const StyledPillButtonWrapper = styled.div`
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   animation: ${SlideInTop} 0.5s forwards;
 `;
@@ -196,6 +208,10 @@ const StyledPillButton = styled.button`
   font-weight: 600;
   margin: 6px;
   cursor: pointer;
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.6rem;
+  }
   transition:
     background 0.2s,
     color 0.2s;
@@ -221,15 +237,17 @@ const AWS_NAVY = "#232F3E";
 const AWS_ORANGE = "#FF9900";
 
 const StudyNudge = styled(Link)`
-  display: block;
-  width: fit-content;
-  margin: 1.6rem auto 2.4rem;
-  padding: 0.8rem 1.8rem;
+  margin: 6px;
+  padding: 0.6rem 1.6rem;
   font-size: 1.3rem;
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.6rem;
+  }
   font-weight: 600;
   color: #fff;
   background: ${AWS_NAVY};
-  border: 1px solid ${AWS_ORANGE};
+  border: 2px solid ${AWS_ORANGE};
   border-radius: 999px;
   text-decoration: none;
   transition: opacity 0.15s;
@@ -1872,38 +1890,40 @@ export default function Blog() {
           </StyledCloseButton>
         )}
       </SearchBarWrapper>
-      <StyledPillButtonWrapper
-        role="toolbar"
-        aria-label={filterBlogPostsText(language)}
-      >
-        {filterButtons.map((button, key) => {
-          return (
-            <StyledPillButton
-              key={key}
-              type="button"
-              $color={button.colour}
-              $textColor={button.textColor}
-              $active={activeFilter === button.name}
-              onClick={() => handlePillButtonClick(button)}
-              aria-pressed={activeFilter === button.name}
-            >
-              {button.name === "All" ? allText(language) : button.name}
-            </StyledPillButton>
-          );
-        })}
-      </StyledPillButtonWrapper>
-      {activeFilter === "AWS" && (
-        <StudyNudge
-          to="/flashcards/saa-c03"
-          onClick={() =>
-            Analytics.track("flashcards_nudge_clicked", {
-              from: "blog-aws-filter",
-            })
-          }
+      <FilterRow>
+        <StyledPillButtonWrapper
+          role="toolbar"
+          aria-label={filterBlogPostsText(language)}
         >
-          SAA-C03 Exam Prep
-        </StudyNudge>
-      )}
+          {filterButtons.map((button, key) => {
+            return (
+              <StyledPillButton
+                key={key}
+                type="button"
+                $color={button.colour}
+                $textColor={button.textColor}
+                $active={activeFilter === button.name}
+                onClick={() => handlePillButtonClick(button)}
+                aria-pressed={activeFilter === button.name}
+              >
+                {button.name === "All" ? allText(language) : button.name}
+              </StyledPillButton>
+            );
+          })}
+        </StyledPillButtonWrapper>
+        {activeFilter === "AWS" && (
+          <StudyNudge
+            to="/flashcards/saa-c03"
+            onClick={() =>
+              Analytics.track("flashcards_nudge_clicked", {
+                from: "blog-aws-filter",
+              })
+            }
+          >
+            SAA-C03 Exam Prep
+          </StudyNudge>
+        )}
+      </FilterRow>
       {!isEmpty ? (
         <Pagination
           currentPage={currentPage}

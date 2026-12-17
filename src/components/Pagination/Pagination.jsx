@@ -9,18 +9,30 @@ import { LanguageContext } from "../../context/languageContext";
 import { blogPageStatusText, goToPageText } from "../../helpers/i18nText";
 
 const Container = styled(motion.div)`
-  display: flex;
-  flex: 1 0 auto;
-  justify-content: space-evenly;
-  align-content: flex-start;
-  flex-wrap: wrap;
-  padding: 4rem 4rem 2rem 4rem;
-  background: ${({ theme }) => theme.background};
-  text-align: center;
-  @media only screen and (max-width: 585px) {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-content: normal;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.6rem 2rem 0;
+
+  @media only screen and (min-height: 1060px) {
+    gap: 2.4rem;
+    padding-top: 3.2rem;
+  }
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    max-width: 1900px;
+    gap: 3.2rem;
+  }
+
+  @media only screen and (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media only screen and (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -29,8 +41,11 @@ const PaginationWrapper = styled.div`
   justify-content: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin: 2rem 1rem 0px;
-  padding: 0 1.6rem 2rem;
+  padding: 1.2rem 1.6rem;
+
+  @media only screen and (max-height: 730px) {
+    padding: 0.6rem 1.6rem;
+  }
 `;
 
 const PaginationButton = styled(motion.button)`

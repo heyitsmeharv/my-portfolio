@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import styled, { css } from "styled-components";
+import { NavLink } from "react-router-dom";
 import { motion } from "motion/react";
 
-import { StyledNavLink } from "../Button/Button";
 import { Journal } from "@styled-icons/bootstrap/Journal";
 import { LanguageContext } from "../../context/languageContext";
 import { Analytics } from "../../helpers/analytics";
@@ -19,126 +19,173 @@ import TypeBadge from "../TypeBadge/TypeBadge";
 const Container = styled(motion.article)`
   background: ${({ theme }) => theme.surface || theme.secondary};
   position: relative;
-  width: 30%;
-  margin: 25px 0;
-  transition: border-color 0.25s ease;
-  border: 2px solid transparent;
   display: flex;
   flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1.4rem 2rem;
+  border: 1px solid ${({ theme }) => theme.secondary}50;
+  border-radius: 12px;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 
   ${({ $disabled }) =>
     $disabled &&
     css`
       opacity: 0.6;
-      border: none;
     `}
 
   &:hover {
-    border-color: ${({ theme }) => theme.text};
+    border-color: ${({ theme }) => theme.secondary};
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   }
 
-  @media only screen and (min-width: 500px) and (max-width: 1000px) {
-    width: 100%;
-    margin: 20px 0;
+  @media only screen and (min-height: 1060px) {
+    gap: 1.4rem;
+    padding: 2.4rem;
   }
 
-  @media only screen and (max-width: 500px) {
-    width: 100%;
-    margin: 20px 0;
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    gap: 2rem;
+    padding: 3.2rem;
+  }
+
+  @media only screen and (min-width: 901px) and (max-height: 730px) {
+    padding: 1rem 2rem;
   }
 `;
 
-const Flex = styled.div`
+const Row = styled.div`
   display: flex;
-  justify-content: center;
-  margin: 20px 0;
-  flex-flow: wrap;
-  gap: 0.8rem;
-`;
-
-const TopBarText = styled.div`
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin: 10px 20px 0;
-  color: ${({ theme }) => theme.text};
   gap: 1rem;
 `;
 
-const BottomBarText = styled.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 2rem 30px;
-`;
-
-const LikeCountPosition = styled.div`
-  position: absolute;
-  right: 0;
-`;
-
-const StyledTopBarText = styled.span`
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.mutedText || theme.secondary};
-`;
-
-const StyledTitle = styled.h2`
-  font-size: 2.5rem;
-  font-weight: bold;
-  margin: 1.2rem 2rem 0;
-`;
-
-const ReadingTime = styled.p`
-  font-size: 1.5rem;
-  font-weight: bold;
-  font-style: italic;
-  margin: 1rem 2rem 0;
-  color: ${({ theme }) => theme.mutedText || theme.secondary};
-`;
-
-const ComingSoonBanner = styled.div`
-  text-align: center;
-  position: absolute;
-  font-weight: bold;
-  color: ${({ theme }) => theme.text};
-  border: 2px solid ${({ theme }) => theme.text};
-  rotate: -20deg;
-  width: 100%;
-  top: 50%;
-  font-size: 3.5rem;
-`;
-
-const StyledIcon = styled.div`
-  svg {
-    max-width: 36px;
-    max-height: 36px;
+const Badge = styled(TypeBadge)`
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.6rem;
   }
 `;
 
-const StyledIntro = styled.p`
-  margin: 2rem;
-  font-size: 2rem;
-  flex: 1;
+const MetaText = styled.span`
+  font-size: 1.3rem;
+  color: ${({ theme }) => theme.mutedText || theme.secondary};
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.7rem;
+  }
 `;
 
-const StyledBorderLink = styled(StyledNavLink)`
-  padding: 0.6rem 1.4rem;
-  font-size: 1.5rem;
-  border: 2px solid ${({ theme }) => theme.primary};
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease;
+const StyledTitle = styled.h2`
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.35;
 
-  &:hover {
-    background: ${({ theme }) => theme.primary};
-    border-color: ${({ theme }) => theme.text};
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 2.6rem;
+  }
+`;
+
+const TagIcons = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-height: 2.4rem;
+`;
+
+const TagIcon = styled.span`
+  display: inline-flex;
+
+  svg {
+    display: block;
+    width: 2.4rem !important;
+    height: 2.4rem !important;
+    margin: 0 !important;
+  }
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    svg {
+      width: 3.6rem !important;
+      height: 3.6rem !important;
+    }
   }
 `;
 
 const StyledJournal = styled(Journal)`
-  width: 36px;
-  height: 36px;
   fill: ${({ theme }) => theme.text};
+`;
+
+const ComingSoonBanner = styled.div`
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: ${({ theme }) => theme.text};
+  border: 2px solid ${({ theme }) => theme.text};
+  rotate: -10deg;
+`;
+
+// Shows less of the intro on shorter screens so both rows of cards fit
+const StyledIntro = styled.p`
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: ${({ theme }) => theme.mutedText || theme.text};
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  @media only screen and (min-height: 1060px) {
+    font-size: 1.6rem;
+    -webkit-line-clamp: 6;
+  }
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 2rem;
+    -webkit-line-clamp: 5;
+  }
+
+  @media only screen and (min-width: 901px) and (max-height: 800px) {
+    -webkit-line-clamp: 2;
+  }
+
+  @media only screen and (min-width: 901px) and (max-height: 730px) {
+    -webkit-line-clamp: 1;
+  }
+`;
+
+const Footer = styled(Row)`
+  margin-top: auto;
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    > span {
+      font-size: 1.7rem;
+    }
+  }
+`;
+
+const ReadMore = styled(NavLink)`
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text};
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.8rem;
+  }
 `;
 
 const BlogPost = ({
@@ -163,56 +210,45 @@ const BlogPost = ({
       {!published && (
         <ComingSoonBanner>{notPublishedText(language)}</ComingSoonBanner>
       )}
-      <TopBarText>
-        <TypeBadge type={type} />
-        <StyledTopBarText>{date}</StyledTopBarText>
-      </TopBarText>
+      <Row>
+        <Badge type={type} />
+        <MetaText>{date}</MetaText>
+      </Row>
       <StyledTitle id={`blog-post-${navigate}`}>{title}</StyledTitle>
-      <ReadingTime>{readingTimeText(language, readingTime)}</ReadingTime>
-      <Flex aria-label={tagsForItemText(language, title)}>
-        {tags?.map((tag, index) =>
-          tag.name === "Misc" ? (
-            <StyledJournal
-              key={index}
-              role="img"
-              aria-label={tag.name}
-              title={tag.name}
-            />
-          ) : (
-            <StyledIcon
-              key={index}
+      <TagIcons aria-label={tagsForItemText(language, title)}>
+        {tags
+          ?.filter((tag) => tag.icon || tag.name === "Misc")
+          .map((tag) => (
+            <TagIcon
+              key={tag.name}
               role="img"
               aria-label={tag.name}
               title={tag.name}
             >
-              {tag.icon}
-            </StyledIcon>
-          ),
-        )}
-      </Flex>
+              {tag.name === "Misc" ? <StyledJournal /> : tag.icon}
+            </TagIcon>
+          ))}
+      </TagIcons>
       <StyledIntro>{intro}</StyledIntro>
-      <BottomBarText>
+      <Footer>
         {published ? (
-          <StyledBorderLink
+          <ReadMore
             exact
             to={`/blog/${navigate}`}
+            aria-label={`${readMoreText(language)}: ${title}`}
             onClick={() =>
               Analytics.track("blog_post_clicked", { slug: navigate })
             }
           >
             {readMoreText(language)}
-          </StyledBorderLink>
+            {" ->"}
+          </ReadMore>
         ) : (
-          <StyledTopBarText as="span">
-            {comingSoonText(language)}
-          </StyledTopBarText>
+          <MetaText>{comingSoonText(language)}</MetaText>
         )}
-        {published && (
-          <LikeCountPosition>
-            <LikeCount postId={navigate} />
-          </LikeCountPosition>
-        )}
-      </BottomBarText>
+        <MetaText>{readingTimeText(language, readingTime)}</MetaText>
+        {published && <LikeCount postId={navigate} />}
+      </Footer>
     </Container>
   );
 };
