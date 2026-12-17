@@ -141,50 +141,6 @@ const AWSMachineLearning = () => {
           recommendation, plus the core ML platform for custom models.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#aws-rekognition">Rekognition</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-transcribe">Transcribe</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-polly">Polly</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-translate">Translate</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-lex-and-connect">Lex & Connect</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-comprehend">Comprehend</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-sagemaker">SageMaker</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-forecast">Forecast</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-kendra">Kendra</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-personalize">Personalize</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-textract">Textract</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#machine-learning-summary">
-              Machine Learning Summary
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="aws-rekognition">Rekognition</SectionHeading>
         <Paragraph>
           <Strong>Amazon Rekognition</Strong> is a cloud-based image and video

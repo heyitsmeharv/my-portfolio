@@ -98,46 +98,6 @@ const AWSContainers = () => {
           Service) and AWS Fargate.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#what-is-docker">What is Docker?</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ecs">
-              Amazon ECS (Elastic Container Service)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#iam-roles-for-ecs">IAM Roles for ECS</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#load-balancers-integration">
-              ECS Load Balancers Integration
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ecs-data-volumes">
-              ECS - Data Volumes (EFS)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#auto-scaling">ECS Service Auto Scaling</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ecr">
-              Amazon ECR (Elastic Container Registry)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#eks">
-              Amazon EKS (Elastic Kubernetes Service)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="what-is-docker">What is Docker?</SectionHeading>
         <Paragraph>
           Docker is an open-source platform designed to automate the deployment,
@@ -511,11 +471,11 @@ const AWSContainers = () => {
           </IndentedTextListItem>
         </IndentedTextList>
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="containers" label="Containers" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink

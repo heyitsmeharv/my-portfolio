@@ -122,33 +122,6 @@ const AWSDataAnalytics = () => {
           <Strong>Glue</Strong> and <Strong>Lake Formation</Strong>.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#aws-athena">Athena</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-redshift">Redshift</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-opensearch">OpenSearch</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-emr">EMR (Elastic MapReduce)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-quicksight">QuickSight</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-glue">Glue</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-lake-formation">Lake Formation</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="aws-athena">Athena</SectionHeading>
         <Paragraph>
           <Strong>AWS Athena</Strong> is a serverless interactive query service

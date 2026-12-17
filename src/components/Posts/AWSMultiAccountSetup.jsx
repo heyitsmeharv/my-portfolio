@@ -137,64 +137,6 @@ const AWSMultiAccountSetup = () => {
           supporting services that make the setup complete.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#why-multi-account">Why Multi-Account?</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-organisations">AWS Organizations</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#account-structure">
-              The 4-Account Structure
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ous">Organisational Units (OUs)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#scps">Service Control Policies (SCPs)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#iam-identity-center">
-              IAM Identity Center (SSO)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#cross-account-roles">
-              Cross-Account Role Assumption
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#initial-setup">Initial Setup</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#terraform-state">Terraform State Backend</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#root-user-security">
-              Root User Security Per Account
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#guardduty-security-hub">
-              GuardDuty & Security Hub
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#budget-alerts">Budget Alerts Per Account</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#tag-policies">Tag Policies</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#cloudtrail">Org-Level CloudTrail</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#control-tower">AWS Control Tower</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="why-multi-account">
           Why Multi-Account?
         </SectionHeading>

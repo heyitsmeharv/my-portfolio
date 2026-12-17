@@ -29,7 +29,6 @@ import {
 import {
   PageTitle,
   SectionHeading,
-  SubSectionHeading,
   Paragraph,
   Strong,
   TextLink,
@@ -74,36 +73,6 @@ const AWSSNS = () => {
             </HeaderIcon>
           </IconWrapper>
         </HeaderRow>
-
-        <Paragraph>
-          In this post I'll be tackling Amazon's Simple Notification Service
-          (SNS).
-        </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#sns-introduction">SNS Introduction</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#how-to-publish">How To Publish</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#security">Security</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#fan-out">SNS and SQS: Fan Out</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#message-filtering">Message Filtering</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
-        <SectionHeading id="sns-introduction">
-          Amazon Simple Notification Service
-        </SectionHeading>
 
         <Paragraph>
           Amazon Simple Notification Service (Amazon SNS) is a fully managed
@@ -218,11 +187,11 @@ const AWSSNS = () => {
           alt="SNS message filtering diagram"
         />
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="sns" label="SNS" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink

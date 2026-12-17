@@ -194,24 +194,6 @@ const AWSServerless = () => {
           <Strong>AWS Step Functions</Strong>.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#what-is-serverless">What Is Serverless?</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-lambda">Lambda</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-api-gateway">API Gateway</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-step-functions">Step Functions</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="what-is-serverless">
           What Is Serverless?
         </SectionHeading>

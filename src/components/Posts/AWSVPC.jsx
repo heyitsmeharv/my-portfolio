@@ -185,82 +185,6 @@ const AWSVPC = () => {
         </HeaderRow>
 
         <Paragraph>
-          In this post we'll be diving into Amazon Virtual Private Cloud (VPC).
-        </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#vpc-introduction">
-              Amazon Virtual Private Cloud
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#cidr">
-              Classless Inter-Domain Routing (CIDR)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-in-aws">VPC in AWS</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#subnets">Subnets</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-igw">Internet Gateway (IGW)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-bastion-hosts">Bastion Hosts</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#nat-gateway">NAT Gateway</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#sg-nacls">Security Groups &amp; NACLs</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-peering">VPC Peering</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-endpoint">VPC Endpoints</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-flow-logs">VPC Flow Logs</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#site-to-site-vpn">Site-to-Site VPN</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#direct-connect">Direct Connect (DX)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#transit-gateway">Transit Gateway</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#traffic-mirroring">Traffic Mirroring</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ipv6">IPv6 in VPC</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#networking-costs">
-              Networking Costs in AWS
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#network-protection">AWS Network Firewall</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#vpc-summary">VPC Summary</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
-        <SectionHeading id="vpc-introduction">
-          Amazon Virtual Private Cloud (VPC)
-        </SectionHeading>
-        <Paragraph>
           A Virtual Private Cloud (VPC) is a logically isolated section of the
           AWS Cloud where you can launch AWS resources (such as EC2 instances)
           within a virtual network that you define. A VPC lets you customise
@@ -1033,11 +957,11 @@ const AWSVPC = () => {
           </TextListItem>
         </TextList>
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="vpc" label="VPC" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink

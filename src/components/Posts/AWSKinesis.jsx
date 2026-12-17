@@ -181,44 +181,6 @@ const AWSKinesis = () => {
           </IconWrapper>
         </HeaderRow>
 
-        <Paragraph>In this post we'll be diving into Amazon Kinesis.</Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#kinesis-overview">Kinesis Overview</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#kinesis-data-streams">
-              Kinesis Data Streams
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#kinesis-data-firehose">
-              Kinesis Data Firehose
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#kinesis-data-analytics">
-              Kinesis Data Analytics
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#data-ordering-for-kinesis-vs-sqs-fifo">
-              Data Ordering for Kinesis vs SQS FIFO
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#kinesis-vs-sqs-vs-sns">
-              Kinesis vs SQS vs SNS
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
-        <SectionHeading id="kinesis-overview">Kinesis Overview</SectionHeading>
-
         <Paragraph>
           Amazon Kinesis is designed to handle real-time data streaming and
           processing. It allows you to collect, process, and analyze large
@@ -594,11 +556,11 @@ const AWSKinesis = () => {
 
         <Table columns={columns3} data={data3} />
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="kinesis" label="Kinesis" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink

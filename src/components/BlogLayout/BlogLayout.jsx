@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { useLocation } from "react-router-dom";
 import LikeButton from "../LikeButton/LikeButton";
+import TableOfContents from "../TableOfContents/TableOfContents";
 import { useVisitorId } from "../../hooks/useVisitorId";
 
 export const PageWrapper = styled.div`
@@ -33,6 +34,7 @@ export const PostTopBar = ({ children }) => {
     <StyledPostTopBar>
       {children}
       {postId && <LikeButton postId={postId} visitorId={visitorId} />}
+      {postId && <TableOfContents key={postId} />}
     </StyledPostTopBar>
   );
 };

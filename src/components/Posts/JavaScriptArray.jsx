@@ -97,10 +97,10 @@ const JavaScriptArray = () => {
           But before we get into that, I'd just like to briefly tackle what an
           array is exactly and share some useful tips. If you're not new to
           JavaScript, you can probably{" "}
-          <TextLink href="#skip">skip this part.</TextLink> Alternatively, you
-          can go straight to the <TextLink href="#use-case">use case</TextLink>{" "}
-          section, which can help you find the helper method that best suits
-          your needs.
+          <TextLink href="#helper-methods">skip this part.</TextLink>{" "}
+          Alternatively, you can go straight to the{" "}
+          <TextLink href="#use-case">use case</TextLink> section, which can help
+          you find the helper method that best suits your needs.
         </Paragraph>
 
         <SectionHeading>What is an Array?</SectionHeading>
@@ -154,7 +154,7 @@ const JavaScriptArray = () => {
           because we want the data to be more readable and understandable.
         </Paragraph>
 
-        <SectionHeading id="skip">Helper Methods</SectionHeading>
+        <SectionHeading id="helper-methods">Helper Methods</SectionHeading>
 
         <Paragraph>
           Here are the helper methods that I'll be covering in this post:

@@ -139,50 +139,9 @@ const AWSDatabases = () => {
         <Paragraph>
           I'll be briefly covering databases which AWS provide as well as the
           key features that each service offer. I've also listed{" "}
-          <TextLink href="#skip">ports at the end</TextLink> to be familiar
-          with.
+          <TextLink href="#list-of-ports">ports at the end</TextLink> to be
+          familiar with.
         </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#database-types">Database Types</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#rds">Amazon RDS</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aurora">Amazon Aurora</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#elasticache">Amazon ElastiCache</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#dynamodb">Amazon DynamoDB</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#s3">Amazon S3</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#documentdb">DocumentDB</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#neptune">Amazon Neptune</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#keyspaces">Amazon Keyspaces</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#qldb">
-              Amazon QLDB (Quantum Ledger Database)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#timestream">Amazon Timestream</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
 
         <SectionHeading id="database-types">Database Types</SectionHeading>
 
@@ -1285,7 +1244,7 @@ const AWSDatabases = () => {
           operational applications, real-time analytics
         </Paragraph>
 
-        <SectionHeading id="skip">List of Ports</SectionHeading>
+        <SectionHeading id="list-of-ports">List of Ports</SectionHeading>
 
         <TextList>
           <TextListItem>FTP: 21</TextListItem>

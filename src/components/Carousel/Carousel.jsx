@@ -356,7 +356,6 @@ const Carousel = ({ items = [], initialIndex = 0 }) => {
                       <img
                         src={item.src}
                         alt={item.alt || item.title || `Slide ${idx + 1}`}
-                        loading="lazy"
                       />
                     </ImageFrame>
                   ) : (

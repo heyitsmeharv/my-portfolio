@@ -70,6 +70,7 @@ const Title = styled.h1`
 `;
 
 const SubTitle = styled.h1`
+  scroll-margin-top: 9rem;
   font-size: 3rem;
   font-weight: bold;
   font-style: italic;

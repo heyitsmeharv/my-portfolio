@@ -148,29 +148,6 @@ const AWSMonitoringAudit = () => {
           together to give you operational visibility and governance.
         </Paragraph>
 
-        <TextList>
-          <TextListItem>
-            <TextLink href="#aws-cloudwatch">CloudWatch</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-eventbridge">EventBridge</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-cloudtrail">CloudTrail</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#aws-config">Config</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#overview">
-              CloudWatch vs CloudTrail vs Config
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="aws-cloudwatch">CloudWatch</SectionHeading>
         <Paragraph>
           <Strong>Amazon CloudWatch</Strong> is AWS's core monitoring and

@@ -77,39 +77,6 @@ const AWSCloudFront = () => {
         </HeaderRow>
 
         <Paragraph>
-          In this post we'll be diving into Amazon CloudFront.
-        </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#cloudfront-overview">CloudFront Overview</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#s3-as-origin">S3 as an Origin</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#alb-as-origin">ALB as an Origin</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#geo-restriction">Geo Restriction</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#price-classes">Price Classes</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#cache-invalidation">Cache Invalidation</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#global-accelerator">Global Accelerator</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
-        <SectionHeading id="cloudfront-overview">AWS CloudFront</SectionHeading>
-
-        <Paragraph>
           Amazon CloudFront is a content delivery network (CDN) service that
           securely delivers data, videos, applications, and APIs to customers
           globally with low latency and high transfer speeds. CloudFront
@@ -392,11 +359,11 @@ const AWSCloudFront = () => {
           </TextListItem>
         </TextList>
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="cloudfront" label="CloudFront" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink

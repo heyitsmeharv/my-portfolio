@@ -466,3 +466,6 @@ export const openLiveDemoText = (language, projectName) => {
 
   return `Open ${projectName} live demo`;
 };
+
+export const contentsText = (language) =>
+  locale(language) === "ES" ? "Contenido" : "Contents";

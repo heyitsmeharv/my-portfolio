@@ -100,62 +100,6 @@ const AWSElasticComputeCloud = () => {
           </IconWrapper>
         </HeaderRow>
 
-        <Paragraph>
-          I'll be touching on these core subjects which covers the majority of
-          EC2's capability:
-        </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#what-is-ec2">EC2 Overview</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#sg">
-              Security and traffic flow using security groups (SG)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#rent">
-              Options for renting virtual machines
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ami">Amazon Machine Images (AMI)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ip">Public and Private IP Addresses</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#placement-group">Placement Groups</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#eni">Networking (ENI)</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#ebs">
-              Storing data on virtual drives with (EBS)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#efs">
-              Create and configure shared file systems (EFS)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#elb">
-              Distributing load across machines (ELB)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#asg">
-              Scaling the services using an auto-scaling group (ASG)
-            </TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
         <SectionHeading id="what-is-ec2">What is an EC2?</SectionHeading>
 
         <Paragraph>

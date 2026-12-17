@@ -23,7 +23,9 @@ export const PageTitle = styled.h1`
   }
 `;
 
-export const SectionHeading = styled.h2`
+// The data attribute is how TableOfContents finds the sections in a post.
+export const SectionHeading = styled.h2.attrs({ "data-section-heading": "" })`
+  scroll-margin-top: 9rem;
   font-size: clamp(2.2rem, 3.2vw, 2.8rem);
   font-weight: 700;
   line-height: 2.4;
@@ -37,6 +39,7 @@ export const SectionHeading = styled.h2`
 `;
 
 export const SubSectionHeading = styled.h3`
+  scroll-margin-top: 9rem;
   font-size: clamp(1.9rem, 2.5vw, 2.3rem);
   font-weight: 600;
   line-height: 2.2;

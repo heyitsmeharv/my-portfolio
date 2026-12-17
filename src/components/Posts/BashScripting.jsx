@@ -280,13 +280,13 @@ const BashScripting = () => {
             </TextLink>
           </TextListItem>
           <TextListItem>
-            <TextLink href="#getting-comfortable-in-the-terminal">
-              Getting Comfortable in the Terminal
+            <TextLink href="#setting-up-your-environment">
+              Setting up Your Environment
             </TextLink>
           </TextListItem>
           <TextListItem>
-            <TextLink href="#setting-up-your-environment">
-              Setting up Your Environment
+            <TextLink href="#getting-comfortable-in-the-terminal">
+              Getting Comfortable in the Terminal
             </TextLink>
           </TextListItem>
           <TextListItem>
@@ -301,7 +301,7 @@ const BashScripting = () => {
           </TextListItem>
           <TextListItem>
             <TextLink href="#setting-up-a-project-folder">
-              Setting up Your Environment
+              A Quick Automation: Setting Up a Project Folder
             </TextLink>
           </TextListItem>
           <TextListItem>

@@ -76,35 +76,6 @@ const AWSSQS = () => {
         </HeaderRow>
 
         <Paragraph>
-          In this post I'll be tackling Amazon's Simple Queue Service (SQS).
-        </Paragraph>
-
-        <TextList>
-          <TextListItem>
-            <TextLink href="#sqs-introduction">SQS Introduction</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#what-is-a-queue">What's a Queue?</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#sqs-security">Security</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#standard-queue">Standard Queue</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#fifo-queue">FIFO Queue</TextLink>
-          </TextListItem>
-          <TextListItem>
-            <TextLink href="#review">Review</TextLink>
-          </TextListItem>
-        </TextList>
-
-        <SectionHeading id="sqs-introduction">
-          Amazon Simple Queue Service
-        </SectionHeading>
-
-        <Paragraph>
           Amazon Simple Queue Service (Amazon SQS) is a fully managed message
           queuing service provided by Amazon Web Services (AWS). It enables the
           decoupling and scaling of microservices, distributed systems, and
@@ -314,11 +285,11 @@ const AWSSQS = () => {
           throughput mode.
         </UpdateNote>
 
-        <SubSectionHeading id="review">Review</SubSectionHeading>
+        <SectionHeading id="review">Review</SectionHeading>
 
         <ReviewTopicCTA deck="sqs" label="SQS" />
 
-        <SubSectionHeading id="references">References</SubSectionHeading>
+        <SectionHeading id="references">References</SectionHeading>
         <TextList>
           <TextListItem>
             <TextLink
