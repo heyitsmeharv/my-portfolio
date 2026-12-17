@@ -1,6 +1,11 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import styled from "styled-components";
-import { animate, useReducedMotion } from "motion/react";
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
 // context
 import { LanguageContext } from "../../context/languageContext";
@@ -13,6 +18,7 @@ const ACTIVE_LINE = 130;
 // Space left above a heading after jumping to it, so it clears the navbar.
 const SCROLL_OFFSET = 90;
 const SCROLL_SECONDS = 1;
+const OPEN_SECONDS = 0.35;
 
 // The post column is 900px wide and centred, so the list lives in the gutter
 // to its left and is hidden when that gutter is too narrow.
@@ -48,11 +54,19 @@ const List = styled.ul`
   scrollbar-width: thin;
 `;
 
+const SubList = styled(motion.ul)`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+`;
+
 const ItemLink = styled.a`
   display: block;
-  padding: 0.7rem 1.2rem;
+  padding: ${({ $nested }) =>
+    $nested ? "0.5rem 1.2rem 0.5rem 2.6rem" : "0.7rem 1.2rem"};
   border-left: 3px solid ${({ theme }) => theme.secondary}50;
-  font-size: 1.4rem;
+  font-size: ${({ $nested }) => ($nested ? "1.3rem" : "1.4rem")};
   font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
@@ -86,6 +100,26 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
+// Gives every heading a unique id, keeping any set in the post.
+const assignIds = (headings) =>
+  headings.forEach((heading) => {
+    if (heading.id) return;
+    const base = slugify(heading.textContent);
+    let id = base;
+    for (let n = 2; document.getElementById(id); n += 1) id = `${base}-${n}`;
+    heading.id = id;
+  });
+
+// Nests each subsection under the section before it.
+const groupSections = (headings) =>
+  headings.reduce((sections, { id, textContent, dataset }) => {
+    if ("sectionHeading" in dataset) {
+      return [...sections, { id, textContent, children: [] }];
+    }
+    sections.at(-1).children.push({ id, textContent });
+    return sections;
+  }, []);
+
 const findActiveId = (headings) => {
   const { scrollHeight, clientHeight } = document.documentElement;
   const isBelowLine = (heading) =>
@@ -107,18 +141,27 @@ const TableOfContents = () => {
   const [activeId, setActiveId] = useState();
   const listRef = useRef(null);
   const scrollRef = useRef(null);
+  const isJumping = useRef(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const headings = [...document.querySelectorAll("[data-section-heading]")];
-    if (!headings.length) return undefined;
+    const all = [
+      ...document.querySelectorAll(
+        "[data-section-heading], [data-subsection-heading]",
+      ),
+    ];
+    // Subsections in the intro have no section to sit under, so leave them out.
+    const first = all.findIndex((el) => "sectionHeading" in el.dataset);
+    if (first === -1) return undefined;
 
-    headings.forEach((heading) => {
-      heading.id = heading.id || slugify(heading.textContent);
-    });
-    setSections(headings.map(({ id, textContent }) => ({ id, textContent })));
+    const headings = all.slice(first);
+    assignIds(headings);
+    setSections(groupSections(headings));
 
-    const update = () => setActiveId(findActiveId(headings));
+    // Skipped during a jump so the sections passed on the way don't open.
+    const update = () => {
+      if (!isJumping.current) setActiveId(findActiveId(headings));
+    };
     const events = ["scroll", "resize", "hashchange"];
 
     update();
@@ -128,15 +171,30 @@ const TableOfContents = () => {
   }, []);
 
   // Keep the current item in view when the list is long enough to scroll.
+  // Waits for subsections to finish opening, as they move the items below.
   useEffect(() => {
-    const list = listRef.current;
-    const item = list?.querySelector("[aria-current]");
-    if (item) list.scrollTop = item.offsetTop - list.clientHeight / 2;
-  }, [activeId]);
+    const timer = setTimeout(() => {
+      const list = listRef.current;
+      const item = list?.querySelector("[aria-current]");
+      if (!item) return;
+
+      const top = item.offsetTop - list.scrollTop;
+      if (top < 0 || top + item.offsetHeight > list.clientHeight) {
+        list.scrollTo({
+          top: item.offsetTop - list.clientHeight / 2,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      }
+    }, OPEN_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, [activeId, reduceMotion]);
 
   // Let the reader take over mid-scroll, and stop if they leave the post.
   useEffect(() => {
-    const stop = () => scrollRef.current?.stop();
+    const stop = () => {
+      scrollRef.current?.stop();
+      isJumping.current = false;
+    };
     const events = ["wheel", "touchstart"];
 
     events.forEach((event) => window.addEventListener(event, stop));
@@ -149,7 +207,10 @@ const TableOfContents = () => {
   // The browser's own smooth scroll starts fast and ends slowly, with no way
   // to change it, so animate the scroll instead.
   const handleClick = (event, id) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    // Plain links already jump straight there when motion is reduced.
+    if (reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey) {
+      return;
+    }
     event.preventDefault();
 
     const { top } = document.getElementById(id).getBoundingClientRect();
@@ -160,11 +221,14 @@ const TableOfContents = () => {
     );
 
     scrollRef.current?.stop();
+    isJumping.current = true;
+    setActiveId(id);
     scrollRef.current = animate(window.scrollY, target, {
-      duration: reduceMotion ? 0 : SCROLL_SECONDS,
+      duration: SCROLL_SECONDS,
       ease: "easeInOut",
       onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
       onComplete: () => {
+        isJumping.current = false;
         window.location.hash = id;
       },
     });
@@ -172,19 +236,45 @@ const TableOfContents = () => {
 
   if (sections.length < 2) return null;
 
+  const renderLink = ({ id, textContent }, nested) => (
+    <ItemLink
+      href={`#${id}`}
+      $nested={nested}
+      aria-current={id === activeId ? "location" : undefined}
+      onClick={(event) => handleClick(event, id)}
+    >
+      {textContent}
+    </ItemLink>
+  );
+
+  const isOpen = ({ id, children }) =>
+    children.length > 0 &&
+    (id === activeId || children.some((child) => child.id === activeId));
+
   return (
     <Nav aria-labelledby="table-of-contents-title">
       <Title id="table-of-contents-title">{contentsText(language)}</Title>
       <List ref={listRef}>
-        {sections.map(({ id, textContent }) => (
-          <li key={id}>
-            <ItemLink
-              href={`#${id}`}
-              aria-current={id === activeId ? "location" : undefined}
-              onClick={(event) => handleClick(event, id)}
-            >
-              {textContent}
-            </ItemLink>
+        {sections.map((section) => (
+          <li key={section.id}>
+            {renderLink(section, false)}
+            <AnimatePresence initial={false}>
+              {isOpen(section) && (
+                <SubList
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : OPEN_SECONDS,
+                    ease: "easeInOut",
+                  }}
+                >
+                  {section.children.map((child) => (
+                    <li key={child.id}>{renderLink(child, true)}</li>
+                  ))}
+                </SubList>
+              )}
+            </AnimatePresence>
           </li>
         ))}
       </List>
