@@ -4,9 +4,7 @@ const TEXT = {
       "I have multiple years of experience delivering large-scale commercial web applications written in React.js and hosted on AWS cloud infrastructure.",
     introductionTextExtended:
       "I'm currently an AWS-certified platform engineer building DevOps and cloud-native solutions.",
-    introductionStandoutLabel: "In a few words",
-    introductionStandoutLabelSecondary: "In a few more",
-    contactMe: "Contact Me",
+    contactMe: "Get in Touch",
     curriculumVitaeButtonText: "Curriculum Vitae",
     contactMeText:
       "Contact me for more information on my work experience, services, and any business enquiries.",
@@ -102,8 +100,6 @@ const TEXT = {
       "Tengo múltiples años de experiencia en la entrega de aplicaciones web comerciales a gran escala, escritas en React.js y alojadas en la infraestructura de la nube de AWS.",
     introductionTextExtended:
       "Actualmente soy un ingeniero de plataforma certificado por AWS que construye soluciones DevOps y nativas de la nube.",
-    introductionStandoutLabel: "En pocas palabras",
-    introductionStandoutLabelSecondary: "En unas cuantas más",
     contactMe: "Cont\u00e1ctame",
     curriculumVitaeButtonText: "Curr\u00edculum vitae",
     contactMeText:
@@ -234,10 +230,6 @@ const t = (language, key) => TEXT[locale(language)][key] || TEXT.EN[key] || "";
 export const introductionText = (language) => t(language, "introductionText");
 export const introductionTextExtended = (language) =>
   t(language, "introductionTextExtended");
-export const introductionStandoutLabel = (language) =>
-  t(language, "introductionStandoutLabel");
-export const introductionStandoutLabelSecondary = (language) =>
-  t(language, "introductionStandoutLabelSecondary");
 export const contactMe = (language) => t(language, "contactMe");
 export const curriculumVitaeButtonText = (language) =>
   t(language, "curriculumVitaeButtonText");

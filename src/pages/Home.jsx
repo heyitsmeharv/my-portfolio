@@ -25,9 +25,9 @@ const Home = () => {
   return (
     <Container>
       <ToastContainer />
-      <Introduction language={language} open={open} setOpen={setOpen} />
+      <Introduction language={language} />
       <ContactMe language={language} open={open} setOpen={setOpen} />
-      <AboutMe language={language} />
+      <AboutMe language={language} open={open} setOpen={setOpen} />
       <ProfessionalExperience language={language} />
       <FeaturedBlogPosts language={language} />
       <FeaturedProjects language={language} />

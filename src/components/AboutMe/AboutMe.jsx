@@ -5,11 +5,11 @@ import FadeUp from "../../animations/FadeUp";
 import {
   aboutMe,
   aboutMeText,
+  contactMe,
   introductionText,
   introductionTextExtended,
-  introductionStandoutLabel,
-  introductionStandoutLabelSecondary,
 } from "../../helpers/i18nText";
+import { ContactMeButton } from "../Button/Button";
 
 const Container = styled.section`
   width: 100%;
@@ -53,82 +53,51 @@ const Text = styled.p`
   letter-spacing: 0.2px;
 `;
 
-const Standout = styled.div`
-  margin: 0 0 3rem;
+const Body = styled.div`
   animation: ${FadeUp} 0.5s ease 0.5s both;
 `;
 
-const Body = styled.div`
-  animation: ${FadeUp} 0.5s ease 0.85s both;
-`;
+/* min-height holds the space while the button is morphed into the contact card. */
+const ActionRow = styled.div`
+  min-height: 5rem;
+  margin-top: 3rem;
 
-const StandoutLabel = styled.p`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 0 1.4rem;
-  font-size: 1.3rem;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.link};
-
-  &::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: ${({ theme }) => theme.link};
+  @media only screen and (max-width: 768px) {
+    display: flex;
+    justify-content: center;
   }
 `;
 
-const StandoutText = styled.p`
-  margin: 0;
-  font-size: clamp(1.8rem, 1.4rem + 1vw, 2.2rem);
-  font-weight: 200;
-  line-height: 1.6;
-  letter-spacing: 0.2px;
-  color: ${({ theme }) => theme.mutedText};
-  text-wrap: balance;
-
-  strong {
-    font-weight: 700;
-    color: ${({ theme }) => theme.text};
-  }
+const AboutContactButton = styled(ContactMeButton)`
+  margin-top: 0;
+  margin-right: 0;
+  height: 5rem;
+  border-radius: 4px;
+  padding: 0 2.4rem;
 `;
 
-const standoutText = (language) =>
-  language === "EN" ? (
-    <>
-      <strong>Leading</strong> development teams, <strong>modernising</strong>{" "}
-      infrastructure, and <strong>delivering</strong> scalable internal tools
-      across diverse industries.
-    </>
-  ) : (
-    <>
-      <strong>Lidero</strong> equipos de desarrollo, <strong>modernizo</strong>{" "}
-      infraestructuras y <strong>desarrollo</strong> herramientas internas
-      escalables para diversos sectores.
-    </>
-  );
-
-const AboutMe = ({ language }) => (
+const AboutMe = ({ language, open, setOpen }) => (
   <Container id="about">
     <Inner>
       <Title>{aboutMe(language)}</Title>
       <Separator />
-      <Standout>
-        <StandoutLabel>{introductionStandoutLabel(language)}</StandoutLabel>
-        <StandoutText>{standoutText(language)}</StandoutText>
-      </Standout>
       <Body>
-        <StandoutLabel>
-          {introductionStandoutLabelSecondary(language)}
-        </StandoutLabel>
         <Text>{aboutMeText(language)}</Text>
         <br />
         <Text>{introductionText(language)}</Text>
         <br />
         <Text>{introductionTextExtended(language)}</Text>
+        <ActionRow>
+          {!open && (
+            <AboutContactButton
+              layoutId="contact-morph"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setOpen(true)}
+            >
+              {contactMe(language)}
+            </AboutContactButton>
+          )}
+        </ActionRow>
       </Body>
     </Inner>
   </Container>

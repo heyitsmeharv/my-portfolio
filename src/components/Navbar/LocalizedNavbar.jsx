@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from "react";
 import styled, { css } from "styled-components";
 import { useLocation } from "react-router-dom";
+import { Github } from "@styled-icons/boxicons-logos/Github";
+import { LinkedinSquare } from "@styled-icons/boxicons-logos/LinkedinSquare";
 
 import {
   aboutText,
   blogText,
   closeNavigationMenuText,
   experienceText,
+  githubProfileLabel,
   githubText,
   homeText,
+  linkedinProfileLabel,
   openNavigationMenuText,
   primaryNavigationText,
   projectsText,
@@ -61,7 +65,7 @@ const NavLinks = styled.div`
   align-items: center;
   gap: 0.2rem;
 
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 960px) {
     display: none;
   }
 `;
@@ -71,7 +75,7 @@ const NavControls = styled.div`
   align-items: center;
   gap: 0.6rem;
 
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 960px) {
     display: none;
   }
 `;
@@ -100,6 +104,31 @@ const Divider = styled.span`
   background: ${({ theme }) => theme.secondary};
   opacity: 0.5;
   margin-right: 10px;
+`;
+
+const SocialLinks = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+const SocialIconLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  color: ${({ theme }) => theme.text};
+  transition: background 0.15s;
+
+  &:hover {
+    background: ${({ theme }) => theme.secondary}25;
+  }
+
+  svg {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
 `;
 
 const ThemeDot = styled.button.attrs({ type: "button" })`
@@ -162,7 +191,7 @@ const HamburgerBtn = styled.button.attrs({ type: "button" })`
   cursor: pointer;
   padding: 0.6rem;
 
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 960px) {
     display: flex;
   }
 `;
@@ -212,7 +241,7 @@ const MobileMenu = styled.div`
   gap: 0.2rem;
   z-index: 99;
 
-  @media only screen and (min-width: 769px) {
+  @media only screen and (min-width: 961px) {
     display: none;
   }
 
@@ -234,6 +263,12 @@ const MobileLangRow = styled.div`
   gap: 0.4rem;
   margin-top: 1rem;
   padding-top: 1rem;
+  border-top: 1px solid ${({ theme }) => theme.secondary}30;
+`;
+
+const MobileSocialRow = styled.div`
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
   border-top: 1px solid ${({ theme }) => theme.secondary}30;
 `;
 
@@ -269,6 +304,29 @@ const LocalizedNavbar = ({
   }, [pathname]);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const socialLinks = (
+    <SocialLinks>
+      <SocialIconLink
+        href="https://github.com/heyitsmeharv"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={githubProfileLabel(currentLanguage)}
+        title="GitHub"
+      >
+        <Github />
+      </SocialIconLink>
+      <SocialIconLink
+        href="https://www.linkedin.com/in/heyitsmeharv/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={linkedinProfileLabel(currentLanguage)}
+        title="LinkedIn"
+      >
+        <LinkedinSquare />
+      </SocialIconLink>
+    </SocialLinks>
+  );
 
   const desktopLinks = isHome ? (
     <>
@@ -338,6 +396,8 @@ const LocalizedNavbar = ({
       <NavInner>
         <NavLinks>{desktopLinks}</NavLinks>
         <NavControls>
+          {socialLinks}
+          <Divider aria-hidden="true" />
           <LangButton
             onClick={() => toggleLanguage("EN")}
             aria-label={switchLanguageToEnglishText(currentLanguage)}
@@ -384,6 +444,7 @@ const LocalizedNavbar = ({
       </NavInner>
       <MobileMenu id="mobile-navigation" $open={isMenuOpen}>
         {mobileLinks}
+        <MobileSocialRow>{socialLinks}</MobileSocialRow>
         <MobileLangRow>
           <LangButton
             onClick={() => {

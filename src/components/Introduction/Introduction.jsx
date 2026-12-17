@@ -1,21 +1,14 @@
 import React, { useState } from "react";
 import styled, { keyframes } from "styled-components";
 
-import { Github } from "@styled-icons/boxicons-logos/Github";
-import { LinkedinSquare } from "@styled-icons/boxicons-logos/LinkedinSquare";
-
 import SlideInBottom from "../../animations/SlideInBottom";
 import ProfileImg from "../../resources/images/Profile.jpg";
 import {
-  contactMe,
-  githubProfileLabel,
-  linkedinProfileLabel,
   locationText,
   openToWorkText,
   notOpenToWorkText,
   roleTitleText,
 } from "../../helpers/i18nText";
-import { ContactMeButton } from "../Button/Button";
 
 const HeroSection = styled.section`
   width: 100%;
@@ -68,8 +61,8 @@ const ProfileImageFrame = styled.div`
   background: ${({ theme }) => theme.surface || theme.secondary};
 
   @media only screen and (max-width: 768px) {
-    width: 16rem;
-    height: 16rem;
+    width: 20rem;
+    height: 20rem;
   }
 `;
 
@@ -121,15 +114,17 @@ const ProfileImage = styled.img`
   transition: opacity 0.25s ease;
 
   @media only screen and (max-width: 768px) {
-    width: 16rem;
-    height: 16rem;
+    width: 20rem;
+    height: 20rem;
   }
 `;
 
-const InfoWrapper = styled.div`
+const Profile = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  align-items: center;
+  flex-shrink: 0;
+  text-align: center;
 `;
 
 const pulseGreen = keyframes`
@@ -154,6 +149,9 @@ const OpenToWorkBadge = styled.span`
   font-weight: 700;
   width: fit-content;
   letter-spacing: 0.2px;
+  /* Pulls the badge up over the bottom edge of the photo. */
+  position: relative;
+  margin-top: -1.6rem;
   animation: ${(props) => (props.openToWork ? pulseGreen : null)} 2s ease-in-out
     infinite;
 
@@ -166,170 +164,86 @@ const OpenToWorkBadge = styled.span`
     display: inline-block;
     flex-shrink: 0;
   }
-
-  @media only screen and (max-width: 768px) {
-    align-self: center;
-  }
 `;
 
 const Name = styled.h1`
-  font-size: 5rem;
+  margin-top: 1.6rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -1px;
-
-  @media only screen and (max-width: 768px) {
-    font-size: 3.6rem;
-  }
-
-  @media only screen and (max-width: 400px) {
-    font-size: 3rem;
-  }
+  line-height: 1.2;
 `;
 
-const RoleTitle = styled.h2`
-  font-size: 2rem;
-  font-weight: 400;
-  color: ${({ theme }) => theme.mutedText || theme.secondary};
-`;
-
-const Location = styled.p`
+const Details = styled.p`
+  margin-top: 0.6rem;
   font-size: 1.5rem;
+  line-height: 1.5;
   color: ${({ theme }) => theme.mutedText || theme.secondary};
 `;
 
 const Tagline = styled.p`
-  font-size: 1.5rem;
-  line-height: 1.75;
-  color: ${({ theme }) => theme.mutedText || theme.secondary};
-  max-width: 54ch;
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(3rem, 4.5vw, 5rem);
+  font-weight: 200;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: ${({ theme }) => theme.mutedText};
+  text-wrap: balance;
 
-  @media only screen and (max-width: 768px) {
-    max-width: 100%;
+  strong {
+    font-weight: 700;
+    color: ${({ theme }) => theme.text};
   }
 `;
 
-const SocialRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+const taglineText = (language) =>
+  language === "EN" ? (
+    <>
+      <strong>Leading</strong> development teams, <strong>modernising</strong>{" "}
+      infrastructure, and <strong>delivering</strong> scalable internal tools
+      across diverse industries.
+    </>
+  ) : (
+    <>
+      <strong>Lidero</strong> equipos de desarrollo, <strong>modernizo</strong>{" "}
+      infraestructuras y <strong>desarrollo</strong> herramientas internas
+      escalables para diversos sectores.
+    </>
+  );
 
-  @media only screen and (max-width: 768px) {
-    justify-content: center;
-  }
-`;
-
-const SocialIconLink = styled.a`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.secondary};
-  color: ${({ theme }) => theme.text};
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-  text-decoration: none;
-
-  &:hover {
-    background: ${({ theme }) => theme.text};
-    color: ${({ theme }) => theme.primary};
-    border-color: ${({ theme }) => theme.text};
-  }
-`;
-
-const GithubIcon = styled(Github)`
-  width: 2rem;
-  height: 2rem;
-`;
-
-const LinkedInIcon = styled(LinkedinSquare)`
-  width: 2rem;
-  height: 2rem;
-`;
-
-const ActionRow = styled.div`
-  display: flex;
-  gap: 1.2rem;
-  margin-top: 0.5rem;
-
-  @media only screen and (max-width: 768px) {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-`;
-
-const HeroContactButton = styled(ContactMeButton)`
-  margin-top: 0;
-  margin-right: 0;
-  height: 5rem;
-  border-radius: 4px;
-  padding: 0 2.4rem;
-`;
-
-const Introduction = ({ language, open, setOpen }) => {
+const Introduction = ({ language }) => {
   const openToWork = true;
   const [profileLoaded, setProfileLoaded] = useState(false);
 
   return (
     <HeroSection id="home">
       <Inner>
-        <ProfileImageFrame aria-busy={!profileLoaded}>
-          <ProfileImageLoader $loaded={profileLoaded} aria-hidden="true" />
-          <ProfileImage
-            src={ProfileImg}
-            alt="Adam Harvey"
-            $loaded={profileLoaded}
-            onLoad={() => setProfileLoaded(true)}
-            onError={() => setProfileLoaded(true)}
-            decoding="async"
-            fetchpriority="high"
-          />
-        </ProfileImageFrame>
-        <InfoWrapper>
+        <Profile>
+          <ProfileImageFrame aria-busy={!profileLoaded}>
+            <ProfileImageLoader $loaded={profileLoaded} aria-hidden="true" />
+            <ProfileImage
+              src={ProfileImg}
+              alt="Adam Harvey"
+              $loaded={profileLoaded}
+              onLoad={() => setProfileLoaded(true)}
+              onError={() => setProfileLoaded(true)}
+              decoding="async"
+              fetchpriority="high"
+            />
+          </ProfileImageFrame>
           <OpenToWorkBadge openToWork={openToWork}>
             {openToWork
               ? openToWorkText(language)
               : notOpenToWorkText(language)}
           </OpenToWorkBadge>
           <Name>Adam Harvey</Name>
-          <RoleTitle>{roleTitleText(language)}</RoleTitle>
-          <Location>{locationText(language)}</Location>
-          <SocialRow>
-            <SocialIconLink
-              href="https://github.com/heyitsmeharv"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={githubProfileLabel(language)}
-              title="GitHub"
-            >
-              <GithubIcon />
-            </SocialIconLink>
-            <SocialIconLink
-              href="https://www.linkedin.com/in/heyitsmeharv/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={linkedinProfileLabel(language)}
-              title="LinkedIn"
-            >
-              <LinkedInIcon />
-            </SocialIconLink>
-          </SocialRow>
-          <ActionRow>
-            {!open && (
-              <HeroContactButton
-                layoutId="contact-morph"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setOpen(true)}
-              >
-                {contactMe(language)}
-              </HeroContactButton>
-            )}
-          </ActionRow>
-        </InfoWrapper>
+          <Details>
+            {roleTitleText(language)}
+            <br />
+            {locationText(language)}
+          </Details>
+        </Profile>
+        <Tagline>{taglineText(language)}</Tagline>
       </Inner>
     </HeroSection>
   );
