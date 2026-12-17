@@ -8,8 +8,6 @@ import { tagColors } from "../helpers/tagColors";
 import {
   allText,
   filterProjectsByTagText,
-  nextProjectPageText,
-  previousProjectPageText,
   projectsPageStatusText,
 } from "../helpers/i18nText";
 
@@ -17,17 +15,25 @@ import {
 import { LanguageContext } from "../context/languageContext";
 
 // components
+import PageNumbers from "../components/Pagination/PageNumbers";
 import Project from "../components/Project/Project";
 
 // animations
 import SlideInBottom from "../animations/SlideInBottom";
 
-const PER_PAGE = 4;
+const PER_PAGE = 6;
 
 const Container = styled.div`
-  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 6.5rem - 1px);
+  padding-top: 1.4rem;
   background: ${({ theme }) => theme.primary};
   animation: ${SlideInBottom} 0.5s forwards;
+
+  @media only screen and (max-width: 585px) {
+    min-height: calc(100vh - 5.5rem - 1px);
+  }
 `;
 
 const PageHeading = styled.h1`
@@ -40,8 +46,7 @@ const FilterBar = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.8rem;
-  margin-bottom: 3.2rem;
+  padding: 0 1.4rem;
 `;
 
 const FilterButton = styled.button`
@@ -55,7 +60,12 @@ const FilterButton = styled.button`
   font-size: 1.3rem;
   font-family: inherit;
   font-weight: 600;
+  margin: 6px;
   cursor: pointer;
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    font-size: 1.6rem;
+  }
   transition:
     background 0.2s,
     color 0.2s;
@@ -66,56 +76,36 @@ const FilterButton = styled.button`
   }
 `;
 
-const CarouselWrapper = styled.div`
-  display: flex;
-  align-items: center;
+// Two equal rows share the height left over on desktop, and the project images
+// stretch or shrink to fit, so the page numbers stay on screen
+const Grid = styled(motion.div)`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  flex: 1 0 auto;
   gap: 1.6rem;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-`;
+  padding: 1.6rem 2rem;
 
-const ArrowButton = styled.button`
-  flex-shrink: 0;
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  border: 2px solid ${({ theme }) => theme.buttonColour};
-  background: transparent;
-  color: ${({ theme }) => theme.text};
-  font-size: 0;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover:not(:disabled) {
-    background: ${({ theme }) => theme.buttonColour};
-    color: ${({ theme }) => theme.buttonText};
+  @media only screen and (min-height: 1060px) {
+    gap: 2.4rem;
   }
 
-  &:disabled {
-    opacity: 0.2;
-    cursor: default;
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    max-width: 1900px;
+    gap: 3.2rem;
   }
 
-  &::after {
-    content: attr(data-symbol);
-    font-size: 2.4rem;
+  @media only screen and (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    align-content: start;
   }
-`;
 
-const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.4rem;
-  flex: 1;
-
-  @media only screen and (max-width: 585px) {
-    grid-template-columns: 1fr;
+  @media only screen and (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -128,7 +118,7 @@ const pageVariants = {
 export default function Projects() {
   const language = useContext(LanguageContext);
   const [activeFilter, setActiveFilter] = useState("All");
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(1);
   const [direction, setDirection] = useState(1);
 
   const allTags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
@@ -139,22 +129,23 @@ export default function Projects() {
       : projects.filter((p) => p.tags.includes(activeFilter));
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
-  const pageItems = filtered.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   const handleFilter = (tag) => {
     setActiveFilter(tag);
-    setPage(0);
+    setPage(1);
   };
 
-  const goNext = () => {
-    setDirection(1);
-    setPage((p) => p + 1);
+  const changePage = (nextPage) => {
+    setDirection(nextPage > page ? 1 : -1);
+    setPage(nextPage);
   };
 
-  const goPrev = () => {
-    setDirection(-1);
-    setPage((p) => p - 1);
-  };
+  const pageStatus = projectsPageStatusText(
+    language,
+    page,
+    Math.max(totalPages, 1),
+  );
 
   return (
     <Container>
@@ -173,63 +164,43 @@ export default function Projects() {
           </FilterButton>
         ))}
       </FilterBar>
-      <CarouselWrapper aria-live="polite">
-        <ArrowButton
-          data-symbol="<"
-          type="button"
-          onClick={goPrev}
-          disabled={page === 0}
-          aria-label={previousProjectPageText(language)}
+      <AnimatePresence custom={direction} mode="wait">
+        <Grid
+          key={`${activeFilter}-${page}`}
+          aria-label={pageStatus}
+          custom={direction}
+          variants={pageVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.25 }}
         >
-          ‹
-        </ArrowButton>
-        <AnimatePresence custom={direction} mode="wait">
-          <motion.div
-            key={`${activeFilter}-${page}`}
-            aria-label={projectsPageStatusText(
-              language,
-              page + 1,
-              Math.max(totalPages, 1),
-            )}
-            custom={direction}
-            variants={pageVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.25 }}
-            style={{ flex: 1 }}
-          >
-            <Grid>
-              {pageItems.map((p, i) => (
-                <motion.div
-                  key={p.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: i * 0.07 }}
-                >
-                  <Project
-                    name={p.name}
-                    description={p.description}
-                    image={p.image}
-                    github={p.github}
-                    link={p.link}
-                    tags={p.tags}
-                  />
-                </motion.div>
-              ))}
-            </Grid>
-          </motion.div>
-        </AnimatePresence>
-        <ArrowButton
-          data-symbol=">"
-          type="button"
-          onClick={goNext}
-          disabled={page >= totalPages - 1}
-          aria-label={nextProjectPageText(language)}
-        >
-          ›
-        </ArrowButton>
-      </CarouselWrapper>
+          {pageItems.map((p, i) => (
+            <motion.div
+              key={p.name}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: i * 0.07 }}
+            >
+              <Project
+                fill
+                name={p.name}
+                description={p.description}
+                image={p.image}
+                github={p.github}
+                link={p.link}
+                tags={p.tags}
+              />
+            </motion.div>
+          ))}
+        </Grid>
+      </AnimatePresence>
+      <PageNumbers
+        currentPage={page}
+        totalPages={totalPages}
+        onPageChange={changePage}
+        label={pageStatus}
+      />
     </Container>
   );
 }

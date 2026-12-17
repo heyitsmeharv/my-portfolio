@@ -70,8 +70,6 @@ const TEXT = {
       "Sorry, but there's no match for your search.",
     clearText: "Clear",
     filterProjectsByTagText: "Filter projects by tag",
-    previousProjectPageText: "Previous project page",
-    nextProjectPageText: "Next project page",
     viewCvText: "View CV",
     contactMessageValidationText:
       "Please complete the required fields before sending.",
@@ -166,8 +164,6 @@ const TEXT = {
       "Lo siento, no hay coincidencias para tu b\u00fasqueda.",
     clearText: "Borrar",
     filterProjectsByTagText: "Filtrar proyectos por etiqueta",
-    previousProjectPageText: "P\u00e1gina anterior de proyectos",
-    nextProjectPageText: "P\u00e1gina siguiente de proyectos",
     viewCvText: "Ver CV",
     contactMessageValidationText:
       "Completa los campos obligatorios antes de enviar el mensaje.",
@@ -317,10 +313,6 @@ export const blogNoResultsDescriptionText = (language) =>
 export const clearText = (language) => t(language, "clearText");
 export const filterProjectsByTagText = (language) =>
   t(language, "filterProjectsByTagText");
-export const previousProjectPageText = (language) =>
-  t(language, "previousProjectPageText");
-export const nextProjectPageText = (language) =>
-  t(language, "nextProjectPageText");
 export const viewCvText = (language) => t(language, "viewCvText");
 export const contactMessageValidationText = (language) =>
   t(language, "contactMessageValidationText");
