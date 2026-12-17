@@ -105,8 +105,11 @@ const PageWrapper = styled.div`
 
 const SearchBarWrapper = styled.div.attrs({ role: "search" })`
   display: flex;
+  align-items: center;
   position: relative;
-  padding: 1rem 4rem;
+  width: calc(100% - 4rem);
+  max-width: 56rem;
+  margin: 2rem auto 1rem;
 `;
 
 const PageHeading = styled.h1`
@@ -117,32 +120,58 @@ const PageHeading = styled.h1`
 
 const StyledSearchBar = styled.input`
   width: 100%;
-  height: 50px;
-  padding: 0 45px;
-  font-size: 1.5rem;
+  height: 4.4rem;
+  padding: 0 4.8rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: ${({ theme }) => theme.text};
+  background: ${({ theme }) => theme.surface};
+  border: 2px solid ${({ theme }) => theme.secondary};
+  border-radius: 999px;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: ${({ theme }) => theme.mutedText};
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus {
+    border-color: ${({ theme }) => theme.text};
+  }
 `;
 
 const StyledSearchIcon = styled(Search)`
   position: absolute;
-  align-self: center;
-  color: ${({ theme }) => theme.icon};
-  width: 3.5rem;
-  padding: 0 8px;
+  left: 1.8rem;
+  width: 1.8rem;
+  color: ${({ theme }) => theme.mutedText};
+  pointer-events: none;
 `;
 
 const StyledCloseIcon = styled(StyledClose)`
-  color: ${({ theme }) => theme.icon};
+  margin: 0;
+  color: inherit;
 `;
 
 const StyledCloseButton = styled.button.attrs({ type: "button" })`
   position: absolute;
-  right: 40px;
-  height: 50px;
-  width: 60px;
+  right: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
   border: none;
+  border-radius: 50%;
   background: none;
-  :hover {
-    cursor: pointer;
+  color: ${({ theme }) => theme.mutedText};
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: ${({ theme }) => theme.text};
   }
 `;
 
@@ -1786,9 +1815,18 @@ export default function Blog() {
   }, [search, activeFilter]);
 
   const searchDebounceRef = useRef(null);
+  const searchInputRef = useRef(null);
+
+  // The clear button unmounts once the search is empty, so hand focus back
+  const handleSearchClear = () => {
+    setCurrentPage(1);
+    setSearch("");
+    searchInputRef.current?.focus();
+  };
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
+    setCurrentPage(1);
     setSearch(value);
     clearTimeout(searchDebounceRef.current);
     if (value.trim().length >= 2) {
@@ -1818,19 +1856,21 @@ export default function Blog() {
       <SearchBarWrapper>
         <StyledSearchIcon aria-hidden="true" />
         <StyledSearchBar
+          ref={searchInputRef}
           aria-label={searchBlogPostsText(language)}
           placeholder={searchPlaceholderText(language)}
           type="text"
           onChange={handleSearchChange}
           value={search}
         />
-        <StyledCloseButton
-          onClick={() => setSearch("")}
-          aria-label={clearSearchText(language)}
-        >
-          {" "}
-          <StyledCloseIcon />
-        </StyledCloseButton>
+        {search && (
+          <StyledCloseButton
+            onClick={handleSearchClear}
+            aria-label={clearSearchText(language)}
+          >
+            <StyledCloseIcon aria-hidden="true" />
+          </StyledCloseButton>
+        )}
       </SearchBarWrapper>
       <StyledPillButtonWrapper
         role="toolbar"
