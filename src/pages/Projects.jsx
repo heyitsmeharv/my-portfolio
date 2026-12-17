@@ -19,7 +19,7 @@ import PageNumbers from "../components/Pagination/PageNumbers";
 import Project from "../components/Project/Project";
 
 // animations
-import SlideInBottom from "../animations/SlideInBottom";
+import SlideInTop from "../animations/SlideInTop";
 
 const PER_PAGE = 6;
 
@@ -29,7 +29,8 @@ const Container = styled.div`
   min-height: calc(100vh - 6.5rem - 1px);
   padding-top: 1.4rem;
   background: ${({ theme }) => theme.primary};
-  animation: ${SlideInBottom} 0.5s forwards;
+  /* Stops sliding content from flashing scrollbars */
+  overflow: clip;
 
   @media only screen and (max-width: 585px) {
     min-height: calc(100vh - 5.5rem - 1px);
@@ -47,6 +48,7 @@ const FilterBar = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   padding: 0 1.4rem;
+  animation: ${SlideInTop} 0.5s forwards;
 `;
 
 const FilterButton = styled.button`
@@ -109,8 +111,10 @@ const Grid = styled(motion.div)`
   }
 `;
 
+// Direction is 0 on first load, when only the cards animate in
 const pageVariants = {
-  enter: (dir) => ({ x: dir > 0 ? 60 : -60, opacity: 0 }),
+  enter: (dir) =>
+    dir === 0 ? { x: 0, opacity: 1 } : { x: dir > 0 ? 60 : -60, opacity: 0 },
   center: { x: 0, opacity: 1 },
   exit: (dir) => ({ x: dir > 0 ? -60 : 60, opacity: 0 }),
 };
@@ -119,7 +123,7 @@ export default function Projects() {
   const language = useContext(LanguageContext);
   const [activeFilter, setActiveFilter] = useState("All");
   const [page, setPage] = useState(1);
-  const [direction, setDirection] = useState(1);
+  const [direction, setDirection] = useState(0);
 
   const allTags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
 
@@ -132,6 +136,7 @@ export default function Projects() {
   const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   const handleFilter = (tag) => {
+    setDirection(1);
     setActiveFilter(tag);
     setPage(1);
   };
