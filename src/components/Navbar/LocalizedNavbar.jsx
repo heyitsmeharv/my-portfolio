@@ -193,8 +193,15 @@ const HamLine = styled.span`
 `;
 
 const MobileMenu = styled.div`
-  display: ${({ $open }) => ($open ? "flex" : "none")};
+  display: flex;
   flex-direction: column;
+  /* Wipes down from the navbar. visibility keeps the closed menu out of the
+     tab order, and is delayed on close so the animation can finish first. */
+  clip-path: ${({ $open }) => ($open ? "inset(0)" : "inset(0 0 100% 0)")};
+  visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
+  transition:
+    clip-path 0.25s ease-out,
+    visibility 0s ${({ $open }) => ($open ? "0s" : "0.25s")};
   position: absolute;
   top: 100%;
   left: 0;
@@ -207,6 +214,10 @@ const MobileMenu = styled.div`
 
   @media only screen and (min-width: 769px) {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
 
