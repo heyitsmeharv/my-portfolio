@@ -23,7 +23,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -51,7 +52,6 @@ import {
 } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import Table from "../Table/Table";
 import { CodeBlockWithCopy } from "../Code/Code";
@@ -123,11 +123,9 @@ const AWSBackupTagging = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Backups with Tags</PageTitle>
           <IconWrapper>
@@ -773,6 +771,7 @@ const AWSBackupTagging = () => {
           build on something that works than to try and implement something that
           is impossible to maintain across a multi-environment setup.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

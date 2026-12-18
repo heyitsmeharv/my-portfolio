@@ -13,7 +13,8 @@ import { AWSSVG, AWSSQSSVG } from "../../resources/styles/icons";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -35,7 +36,6 @@ import {
 } from "../Typography/Typography";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // images
@@ -58,11 +58,9 @@ const AWSSQS = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Simple Queue Service (SQS)</PageTitle>
           <IconWrapper>
@@ -328,6 +326,7 @@ const AWSSQS = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

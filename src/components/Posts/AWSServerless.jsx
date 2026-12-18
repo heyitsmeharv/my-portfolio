@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -48,7 +49,6 @@ import APIGatewayExample from "../../resources/images/blog/AWSServerless/aws_ser
 import StepFunctionExample from "../../resources/images/blog/AWSServerless/aws_serverless_step_function_example.jpeg";
 
 // components
-import BackButton from "../Button/BackButton";
 import Table from "../Table/Table";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
@@ -164,11 +164,9 @@ const AWSServerless = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Serverless</PageTitle>
           <IconWrapper>
@@ -511,6 +509,7 @@ const AWSServerless = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

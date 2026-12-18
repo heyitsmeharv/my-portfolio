@@ -8,13 +8,13 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import { CodeBlockWithCopy } from "../Code/Code";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -243,11 +243,9 @@ const GitHubCICD = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>GitHub CI/CD</PageTitle>
           <IconWrapper>
@@ -550,6 +548,7 @@ const GitHubCICD = () => {
           That concludes this short blog post on what GitHub Actions is and how
           it can be used to develop a CI/CD pipeline.
         </Paragraph>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

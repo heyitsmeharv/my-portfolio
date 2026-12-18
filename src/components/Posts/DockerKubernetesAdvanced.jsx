@@ -8,7 +8,6 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
@@ -16,7 +15,8 @@ import Carousel from "../Carousel/Carousel";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -255,11 +255,9 @@ const DockerKubernetesAdvanced = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>
             Docker & Kubernetes: Security, StatefulSets, and Cluster Management
@@ -843,6 +841,7 @@ curl http://localhost:8080/counter`}
           seen: declare the desired state, Kubernetes reconciles it, and you
           inspect the result to understand what actually happened.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

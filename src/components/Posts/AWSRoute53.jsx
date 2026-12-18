@@ -11,11 +11,11 @@ import SlideInBottom from "../../animations/SlideInBottom";
 import { AWSSVG, AWSRoute53SVG } from "../../resources/styles/icons";
 
 // layout
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -68,11 +68,9 @@ const AWSRoute53 = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle id="aws-route53-title">AWS Route 53</PageTitle>
           <IconWrapper>
@@ -655,6 +653,7 @@ const AWSRoute53 = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

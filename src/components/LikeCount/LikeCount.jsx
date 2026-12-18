@@ -8,14 +8,18 @@ const Wrapper = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid ${({ theme }) => theme.secondary}50;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.secondary}20;
   color: ${({ theme }) => theme.mutedText || theme.secondary};
-  font-size: 1.3rem;
-  font-weight: 600;
-  opacity: 0.7;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
 
   svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
     flex-shrink: 0;
   }
 `;
@@ -33,6 +37,8 @@ const Spinner = styled(motion.span)`
 
 const LikeCount = ({ postId }) => {
   const count = useLikeCount(postId);
+  if (count === 0) return null;
+
   return (
     <Wrapper aria-label={`${count ?? 0} like${count === 1 ? "" : "s"}`}>
       <HandThumbsUp aria-hidden="true" />

@@ -16,13 +16,13 @@ import {
 } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -85,11 +85,9 @@ const AWSIdentityAccessManagement = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Identity and Access Management (IAM)</PageTitle>
           <IconWrapper>
@@ -615,6 +613,7 @@ const AWSIdentityAccessManagement = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

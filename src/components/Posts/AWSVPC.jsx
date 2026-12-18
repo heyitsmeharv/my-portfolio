@@ -13,7 +13,8 @@ import { AWSSVG, AWSVPCSVG } from "../../resources/styles/icons";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -37,7 +38,6 @@ import {
 } from "../Typography/Typography";
 
 // components
-import BackButton from "../Button/BackButton";
 import Table from "../Table/Table";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
@@ -167,11 +167,9 @@ const AWSVPC = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Virtual Private Cloud (VPC)</PageTitle>
           <IconWrapper>
@@ -1054,6 +1052,7 @@ const AWSVPC = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

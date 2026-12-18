@@ -11,14 +11,14 @@ import SlideInBottom from "../../animations/SlideInBottom";
 import { JavascriptSVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import ArrayExplorer from "../ArrayExplorer/ArrayExplorer";
 import { CodeBlockWithCopy } from "../Code/Code";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -72,11 +72,9 @@ const JavaScriptArray = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>JavaScript Arrays</PageTitle>
           <IconWrapper>
@@ -446,6 +444,7 @@ const JavaScriptArray = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

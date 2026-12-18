@@ -8,14 +8,14 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -1115,11 +1115,9 @@ const IaCTerraform = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Infrastructure as Code (IaC) with Terraform</PageTitle>
           <IconWrapper>
@@ -2012,6 +2010,7 @@ const IaCTerraform = () => {
             the target you're trying to run
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

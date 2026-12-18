@@ -8,13 +8,13 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import { CodeBlockWithCopy } from "../Code/Code";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -102,11 +102,9 @@ const ConventionalCommits = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Semantic Versioning with Conventional Commits</PageTitle>
           <IconWrapper>
@@ -538,6 +536,7 @@ const ConventionalCommits = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

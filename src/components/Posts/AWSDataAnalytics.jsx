@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -62,7 +63,6 @@ import LakeFormation from "../../resources/images/blog/AWSDataAnalytics/aws_data
 import { partitionsInAthena, columnarFormat } from "../../helpers/codeblocks";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 import { CodeBlockWithCopy } from "../Code/Code";
 
@@ -79,11 +79,9 @@ const AWSDataAnalytics = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Data and Analytics</PageTitle>
           <IconWrapper>
@@ -631,6 +629,7 @@ const AWSDataAnalytics = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

@@ -10,14 +10,13 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
 } from "../BlogLayout/BlogLayout";
 
 // typography
 import { PageTitle, Paragraph } from "../Typography/Typography";
-
-import BackButton from "../Button/BackButton";
 
 const AnimatedPostContainer = styled(BasePostContainer)`
   animation: ${SlideInBottom} 0.5s forwards;
@@ -32,10 +31,9 @@ const TheStart = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <PageTitle>The Start</PageTitle>
         <Paragraph>
           For a long time I've wanted to have a personal space where I can write
@@ -44,6 +42,7 @@ const TheStart = () => {
           experiences, and to be able to reflect as I build up a library of
           knowledge that I can refer back to in the future.
         </Paragraph>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

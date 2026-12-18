@@ -49,6 +49,11 @@ const TEXT = {
     readMoreText: "Read more",
     comingSoonText: "Coming soon",
     notPublishedText: "Not published",
+    backToBlogText: "All posts",
+    likePromptTitleText: "Did you like this post?",
+    likeButtonText: "Yes, I liked it",
+    likedButtonText: "Thanks for the like",
+    unlikeButtonLabel: "Remove your like",
     notificationsText: "Notifications",
     cookiesAnalyticsTitleText: "Analytics preferences",
     cookiesAnalyticsDescriptionText:
@@ -143,6 +148,11 @@ const TEXT = {
     readMoreText: "Leer m\u00e1s",
     comingSoonText: "Pr\u00f3ximamente",
     notPublishedText: "No publicado",
+    backToBlogText: "Todos los art\u00edculos",
+    likePromptTitleText: "\u00bfTe ha gustado este art\u00edculo?",
+    likeButtonText: "S\u00ed, me ha gustado",
+    likedButtonText: "Gracias por el me gusta",
+    unlikeButtonLabel: "Quitar tu me gusta",
     notificationsText: "Notificaciones",
     cookiesAnalyticsTitleText: "Preferencias de anal\u00edtica",
     cookiesAnalyticsDescriptionText:
@@ -280,6 +290,12 @@ export const readPostText = (language) => t(language, "readPostText");
 export const readMoreText = (language) => t(language, "readMoreText");
 export const comingSoonText = (language) => t(language, "comingSoonText");
 export const notPublishedText = (language) => t(language, "notPublishedText");
+export const backToBlogText = (language) => t(language, "backToBlogText");
+export const likePromptTitleText = (language) =>
+  t(language, "likePromptTitleText");
+export const likeButtonText = (language) => t(language, "likeButtonText");
+export const likedButtonText = (language) => t(language, "likedButtonText");
+export const unlikeButtonLabel = (language) => t(language, "unlikeButtonLabel");
 export const notificationsText = (language) => t(language, "notificationsText");
 export const cookiesAnalyticsTitleText = (language) =>
   t(language, "cookiesAnalyticsTitleText");

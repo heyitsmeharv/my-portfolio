@@ -15,10 +15,10 @@ import {
 } from "../../resources/styles/icons";
 
 // layout
-import BackButton from "../Button/BackButton";
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -136,11 +136,9 @@ const AWS3 = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer as="article" aria-labelledby="aws-s3-title">
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle id="aws-s3-title">
             Amazon Simple Storage Service (S3)
@@ -2162,6 +2160,7 @@ const AWS3 = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

@@ -11,13 +11,13 @@ import SlideInBottom from "../../animations/SlideInBottom";
 import { AWSSVG, AWSSNSSVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -57,11 +57,9 @@ const AWSSNS = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Simple Notification Service (SNS)</PageTitle>
           <IconWrapper>
@@ -231,6 +229,7 @@ const AWSSNS = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

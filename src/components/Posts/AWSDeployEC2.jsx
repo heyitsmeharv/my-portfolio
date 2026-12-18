@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -39,7 +40,6 @@ import {
 import { AWSSVG, AWSEC2SVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import Carousel from "../Carousel/Carousel";
 import { CodeBlockWithCopy } from "../Code/Code";
@@ -113,11 +113,9 @@ const AWSDeployEC2 = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Deploying to EC2</PageTitle>
           <IconWrapper>
@@ -959,6 +957,7 @@ const AWSDeployEC2 = () => {
           EC2 but the services around which support it, and that it helps you
           get started with deploying to EC2 instances.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

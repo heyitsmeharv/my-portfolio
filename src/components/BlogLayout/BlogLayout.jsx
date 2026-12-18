@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
+import { createPortal } from "react-dom";
 import styled from "styled-components";
-import { useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import LikeButton from "../LikeButton/LikeButton";
 import TableOfContents from "../TableOfContents/TableOfContents";
 import { useVisitorId } from "../../hooks/useVisitorId";
+import { LanguageContext } from "../../context/languageContext";
+import { backToBlogText, likePromptTitleText } from "../../helpers/i18nText";
 
 export const PageWrapper = styled.div`
   padding: 2.5rem 1.5rem;
@@ -16,26 +19,89 @@ export const PageWrapper = styled.div`
   }
 `;
 
-const StyledPostTopBar = styled.div`
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto 1.5rem;
-  display: flex;
+const usePostId = () => {
+  const { pathname } = useLocation();
+  return pathname.startsWith("/blog/") ? pathname.slice(6) : null;
+};
+
+const StyledBackLink = styled(NavLink)`
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.mutedText || theme.secondary};
+  text-decoration: none;
+  transition: color 0.2s;
+
+  span {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  &:hover {
+    color: ${({ theme }) => theme.text};
+  }
+
+  &:hover span {
+    transform: translateX(-4px);
+  }
 `;
 
-export const PostTopBar = ({ children }) => {
-  const { pathname } = useLocation();
-  const visitorId = useVisitorId();
-  const postId = pathname.startsWith("/blog/") ? pathname.slice(6) : null;
+// "← All posts" as the first line inside the post container. Also mounts the
+// table of contents for the post.
+export const PostBackLink = ({ to = "/blog" }) => {
+  const language = useContext(LanguageContext);
+  const postId = usePostId();
 
   return (
-    <StyledPostTopBar>
-      {children}
-      {postId && <LikeButton postId={postId} visitorId={visitorId} />}
-      {postId && <TableOfContents key={postId} />}
-    </StyledPostTopBar>
+    <>
+      <StyledBackLink exact to={to}>
+        <span aria-hidden="true">←</span>
+        {backToBlogText(language)}
+      </StyledBackLink>
+      {/* The contents list is position: fixed. The post container animates
+          with a transform, which would pin it to the container instead of
+          the viewport, so render it straight into the body. */}
+      {postId && createPortal(<TableOfContents key={postId} />, document.body)}
+    </>
+  );
+};
+
+const StyledLikePrompt = styled.section`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid ${({ theme }) => theme.secondary}50;
+  text-align: center;
+`;
+
+const LikePromptTitle = styled.h2`
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text};
+`;
+
+// "Did you like this post?" with the like button, as the last thing in a post
+export const PostLikePrompt = () => {
+  const language = useContext(LanguageContext);
+  const visitorId = useVisitorId();
+  const postId = usePostId();
+
+  if (!postId) return null;
+
+  return (
+    <StyledLikePrompt aria-labelledby="post-like-prompt">
+      <LikePromptTitle id="post-like-prompt">
+        {likePromptTitleText(language)}
+      </LikePromptTitle>
+      <LikeButton postId={postId} visitorId={visitorId} />
+    </StyledLikePrompt>
   );
 };
 

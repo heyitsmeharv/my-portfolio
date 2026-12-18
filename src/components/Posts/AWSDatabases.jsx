@@ -10,14 +10,14 @@ import SlideInBottom from "../../animations/SlideInBottom";
 import { AWSSVG, AWSRDSSVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Table from "../Table/Table";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -119,11 +119,9 @@ const AWSDatabases = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Databases</PageTitle>
           <IconWrapper>
@@ -1349,6 +1347,7 @@ const AWSDatabases = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

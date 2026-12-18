@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -49,7 +50,6 @@ import {
 } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Table from "../Table/Table";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
@@ -119,11 +119,9 @@ const AWSSecurityEncryption = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Security & Encryption</PageTitle>
           <IconWrapper>
@@ -914,6 +912,7 @@ const AWSSecurityEncryption = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

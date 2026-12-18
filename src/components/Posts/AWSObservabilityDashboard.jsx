@@ -9,7 +9,6 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
@@ -17,7 +16,8 @@ import Carousel from "../Carousel/Carousel";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -243,11 +243,9 @@ const AWSObservabilityDashboard = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Observability Dashboard</PageTitle>
           <IconWrapper>
@@ -639,6 +637,7 @@ const AWSObservabilityDashboard = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

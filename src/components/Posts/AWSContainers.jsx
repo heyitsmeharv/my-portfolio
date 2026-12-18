@@ -18,7 +18,8 @@ import {
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -42,7 +43,6 @@ import {
 } from "../Typography/Typography";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // images
@@ -69,11 +69,9 @@ const AWSContainers = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Containers (ECS, EKS, Fargate)</PageTitle>
           <IconWrapper>
@@ -532,6 +530,7 @@ const AWSContainers = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

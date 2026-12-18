@@ -8,7 +8,6 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
@@ -20,7 +19,8 @@ import dashboardTwoPng from "../../resources/images/blog/Quiet-lyAnalytics/Dashb
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -289,11 +289,9 @@ const QuietlyAnalytics = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Building Your Own Analytics Stack</PageTitle>
           <IconWrapper>
@@ -733,6 +731,7 @@ const QuietlyAnalytics = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

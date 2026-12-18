@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -35,7 +36,6 @@ import {
 import { AWSSVG, AWSSSMSVG, AWSEC2SVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 
 // screenshots
@@ -81,11 +81,9 @@ const AWSPatchManagement = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Patch Management</PageTitle>
           <IconWrapper>
@@ -720,6 +718,7 @@ const AWSPatchManagement = () => {
           doubt. But as always, if it's a topic I'm interested in, I'm inclined
           to want to write about it.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

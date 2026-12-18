@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom.js";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -42,7 +43,6 @@ import {
 } from "../../resources/styles/icons.jsx";
 
 // components
-import BackButton from "../Button/BackButton.jsx";
 import Table from "../Table/Table.jsx";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA.jsx";
 import { CodeBlockWithCopy } from "../Code/Code.jsx";
@@ -118,11 +118,9 @@ const AWSMonitoringAudit = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Monitoring & Audit</PageTitle>
           <IconWrapper>
@@ -720,6 +718,7 @@ const AWSMonitoringAudit = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

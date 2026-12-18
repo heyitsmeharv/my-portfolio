@@ -91,6 +91,19 @@ const StyledTitle = styled.h2`
   }
 `;
 
+// Title on the left, likes pill pinned to the right edge of the same row
+const TitleLine = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+`;
+
+const TitleLikes = styled.span`
+  flex-shrink: 0;
+  white-space: nowrap;
+`;
+
 const TagIcons = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -213,9 +226,16 @@ const BlogPost = ({
       )}
       <Row>
         <Badge type={type} />
-        <MetaText>{date}</MetaText>
+        <MetaText>{readingTimeText(language, readingTime)}</MetaText>
       </Row>
-      <StyledTitle id={`blog-post-${navigate}`}>{title}</StyledTitle>
+      <TitleLine>
+        <StyledTitle id={`blog-post-${navigate}`}>{title}</StyledTitle>
+        {published && (
+          <TitleLikes>
+            <LikeCount postId={navigate} />
+          </TitleLikes>
+        )}
+      </TitleLine>
       <TagIcons aria-label={tagsForItemText(language, title)}>
         {tags
           ?.filter((tag) => tag.icon || tag.name === "Misc")
@@ -246,8 +266,7 @@ const BlogPost = ({
         ) : (
           <MetaText>{comingSoonText(language)}</MetaText>
         )}
-        <MetaText>{readingTimeText(language, readingTime)}</MetaText>
-        {published && <LikeCount postId={navigate} />}
+        <MetaText>{date}</MetaText>
       </Footer>
     </Container>
   );

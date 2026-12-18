@@ -8,13 +8,13 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
 } from "../BlogLayout/BlogLayout";
 
@@ -46,11 +46,9 @@ const OutputUnderstanding = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <PageTitle>When Output Outruns Understanding</PageTitle>
 
         <Paragraph>
@@ -248,6 +246,7 @@ const OutputUnderstanding = () => {
           shift, but maybe the answer is to make comprehension a visible part of
           the work - which is something I will endeavour to do when blogging.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

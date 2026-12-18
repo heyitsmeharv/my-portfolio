@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -33,7 +34,6 @@ import {
 import { AWSSVG, AWSVPCSVG, AWSEC2SVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import BeforeAndAfter from "../Visuals/BeforeAndAfter";
 import Exchange from "../Visuals/Exchange";
@@ -58,11 +58,9 @@ const AWSVPCNetworkingDeepDive = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS VPC Networking Deep Dive</PageTitle>
           <IconWrapper>
@@ -1000,6 +998,7 @@ const AWSVPCNetworkingDeepDive = () => {
           and has no way of getting it there. That's the difference between the
           connection being refused or timing out.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

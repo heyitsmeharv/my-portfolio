@@ -66,7 +66,7 @@ export const LinkArrow = styled.span.attrs({
   }
 `;
 
-const sectionLink = css`
+export const sectionLink = css`
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;

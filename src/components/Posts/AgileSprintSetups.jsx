@@ -11,7 +11,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -35,7 +36,6 @@ import {
 import { JIRASVG, ConfluenceSVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import { CodeBlockWithCopy } from "../Code/Code";
 
@@ -94,11 +94,9 @@ const AgileSprintSetups = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Agile & Sprint Setups</PageTitle>
           <IconWrapper>
@@ -571,6 +569,7 @@ const AgileSprintSetups = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

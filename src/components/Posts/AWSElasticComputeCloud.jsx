@@ -11,13 +11,13 @@ import SlideInBottom from "../../animations/SlideInBottom";
 import { AWSSVG, AWSEC2SVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -83,11 +83,9 @@ const AWSElasticComputeCloud = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton />
-      </PostTopBar>
-
       <AnimatedPostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Elastic Compute Cloud (EC2)</PageTitle>
           <IconWrapper>
@@ -1201,6 +1199,7 @@ const AWSElasticComputeCloud = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </AnimatedPostContainer>
     </PageWrapper>
   );

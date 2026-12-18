@@ -8,7 +8,6 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import BackButton from "../Button/BackButton";
 import Banner from "../Banner/Banner";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
@@ -16,7 +15,8 @@ import Carousel from "../Carousel/Carousel";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -1900,11 +1900,9 @@ const DockerKubernetes = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Introduction to Docker & Kubernetes</PageTitle>
           <IconWrapper>
@@ -5125,6 +5123,7 @@ kubectl rollout status deployment/node-api`}
           </TextLink>
           . The concepts here are the foundation they all build on.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

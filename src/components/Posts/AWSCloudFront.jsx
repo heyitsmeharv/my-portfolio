@@ -13,7 +13,8 @@ import { AWSSVG, AWSCloudfrontSVG } from "../../resources/styles/icons";
 // shared layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -43,7 +44,6 @@ import CloudFrontCacheInvalidation from "../../resources/images/blog/AWSCloudFro
 import CloudFrontGlobalAccelerator from "../../resources/images/blog/AWSCloudFront/cloudfront_global_accelerator.jpeg";
 
 // buttons
-import BackButton from "../Button/BackButton";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA";
 
 const PostContainer = styled(BasePostContainer)`
@@ -59,11 +59,9 @@ const AWSCloudFront = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS CloudFront</PageTitle>
           <IconWrapper>
@@ -412,6 +410,7 @@ const AWSCloudFront = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

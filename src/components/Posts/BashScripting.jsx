@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -36,7 +37,6 @@ import {
 import { BashSVG, DevOpsSVG } from "../../resources/styles/icons";
 
 // components
-import BackButton from "../Button/BackButton";
 import Table from "../Table/Table";
 import { CodeBlockWithCopy } from "../Code/Code";
 
@@ -241,11 +241,9 @@ const BashScripting = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Getting Started with Bash Scripting</PageTitle>
           <IconWrapper>
@@ -1237,6 +1235,7 @@ const BashScripting = () => {
           Run it from cron every few minutes, and you've got a simple uptime
           monitor written entirely in Bash.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

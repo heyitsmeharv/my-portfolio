@@ -11,7 +11,8 @@ import SlideInBottom from "../../animations/SlideInBottom";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -46,7 +47,6 @@ import {
 import aws_organisations from "../../resources/images/blog/AWSMultiAccountSetup/aws_organisations.png";
 
 // components
-import BackButton from "../Button/BackButton";
 import { CodeBlockWithCopy } from "../Code/Code";
 import Carousel from "../Carousel/Carousel";
 
@@ -101,11 +101,9 @@ const AWSMultiAccountSetup = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>AWS Multi-Account Setup</PageTitle>
           <IconWrapper>
@@ -910,6 +908,7 @@ const AWSMultiAccountSetup = () => {
           definitely open to changing my mind and will always be interested to
           see how others approach the same problem.
         </Paragraph>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );

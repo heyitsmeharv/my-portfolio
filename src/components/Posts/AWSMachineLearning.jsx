@@ -10,7 +10,8 @@ import SlideInBottom from "../../animations/SlideInBottom.js";
 // layout
 import {
   PageWrapper,
-  PostTopBar,
+  PostBackLink,
+  PostLikePrompt,
   PostContainer as BasePostContainer,
   HeaderRow,
   IconWrapper,
@@ -54,7 +55,6 @@ import PersonalizeExample from "../../resources/images/blog/AWSMachineLearning/a
 import { SSMLExample } from "../../helpers/codeblocks.js";
 
 // components
-import BackButton from "../Button/BackButton.jsx";
 import Table from "../Table/Table.jsx";
 import ReviewTopicCTA from "../Flashcards/ReviewTopicCTA.jsx";
 import { CodeBlockWithCopy } from "../Code/Code.jsx";
@@ -105,11 +105,9 @@ const AWSMachineLearning = () => {
 
   return (
     <PageWrapper>
-      <PostTopBar>
-        <BackButton to="/blog" />
-      </PostTopBar>
-
       <PostContainer>
+        <PostBackLink />
+
         <HeaderRow>
           <PageTitle>Amazon Machine Learning</PageTitle>
           <IconWrapper>
@@ -542,6 +540,7 @@ const AWSMachineLearning = () => {
             </TextLink>
           </TextListItem>
         </TextList>
+        <PostLikePrompt />
       </PostContainer>
     </PageWrapper>
   );
