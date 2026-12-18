@@ -87,6 +87,10 @@ import {
   ConventionalCommitsSVG,
   JIRASVG,
   ConfluenceSVG,
+  NetlifySVG,
+  AWSCodePipelineSVG,
+  AWSCodeBuildSVG,
+  AWSCodeDeploySVG,
 } from "../resources/styles/icons";
 
 // animations
@@ -362,7 +366,7 @@ export default function Blog() {
       {
         title: "JavaScript Objects",
         readingTime: "approx 5 minutes",
-        type: "Theory",
+        type: "Journal",
         date: "04/05/2023",
         tags: [
           {
@@ -379,7 +383,7 @@ export default function Blog() {
       {
         title: "AWS IAM",
         readingTime: "approx 8 minutes",
-        type: "Study",
+        type: "Technical Notes",
         date: "26/10/2023",
         tags: [
           {
@@ -407,7 +411,7 @@ export default function Blog() {
       {
         title: "AWS EC2",
         readingTime: "approx 25 minutes",
-        type: "Study",
+        type: "Technical Notes",
         date: "02/11/2023",
         tags: [
           {
@@ -425,7 +429,7 @@ export default function Blog() {
       {
         title: "AWS Databases",
         readingTime: "approx 20 minutes",
-        type: "Study",
+        type: "Technical Notes",
         date: "20/12/2023",
         tags: [
           {
@@ -443,7 +447,7 @@ export default function Blog() {
       {
         title: "AWS Route53",
         readingTime: "approx 16 minutes",
-        type: "Study",
+        type: "Technical Notes",
         date: "24/05/2024",
         tags: [
           {
@@ -461,7 +465,7 @@ export default function Blog() {
       {
         title: "AWS S3",
         readingTime: "approx 25 mins",
-        type: "Study",
+        type: "Journal",
         date: "28/05/2024",
         tags: [
           {
@@ -496,7 +500,7 @@ export default function Blog() {
       {
         title: "AWS CloudFront",
         readingTime: "approx 7 mins",
-        type: "Study",
+        type: "Journal",
         date: "24/07/2024",
         tags: [
           {
@@ -518,7 +522,7 @@ export default function Blog() {
       {
         title: "AWS SQS",
         readingTime: "approx 5 mins",
-        type: "Study",
+        type: "Journal",
         date: "05/08/2024",
         tags: [
           {
@@ -540,7 +544,7 @@ export default function Blog() {
       {
         title: "AWS SNS",
         readingTime: "approx 4 mins",
-        type: "Study",
+        type: "Journal",
         date: "06/08/2024",
         tags: [
           {
@@ -562,7 +566,7 @@ export default function Blog() {
       {
         title: "AWS Kinesis",
         readingTime: "approx 6 mins",
-        type: "Study",
+        type: "Journal",
         date: "28/08/2024",
         tags: [
           {
@@ -580,7 +584,7 @@ export default function Blog() {
       {
         title: "AWS Containers",
         readingTime: "approx 10 mins",
-        type: "Study",
+        type: "Journal",
         date: "06/08/2024",
         tags: [
           {
@@ -608,7 +612,7 @@ export default function Blog() {
       {
         title: "AWS VPC",
         readingTime: "approx 30 mins",
-        type: "Study",
+        type: "Journal",
         date: "11/08/2024",
         tags: [
           {
@@ -630,7 +634,7 @@ export default function Blog() {
       {
         title: "AWS Data and Analytics",
         readingTime: "approx 8 mins",
-        type: "Study",
+        type: "Journal",
         date: "04/09/2024",
         tags: [
           {
@@ -667,7 +671,7 @@ export default function Blog() {
       {
         title: "AWS Serverless",
         readingTime: "approx 6 mins",
-        type: "Study",
+        type: "Journal",
         date: "12/01/2025",
         tags: [
           {
@@ -695,7 +699,7 @@ export default function Blog() {
       {
         title: "AWS Machine Learning",
         readingTime: "approx 5 mins",
-        type: "Study",
+        type: "Journal",
         date: "15/01/2025",
         tags: [
           {
@@ -730,7 +734,7 @@ export default function Blog() {
       {
         title: "AWS Monitoring & Audit",
         readingTime: "approx 8 mins",
-        type: "Study",
+        type: "Journal",
         date: "17/01/2025",
         tags: [
           {
@@ -758,7 +762,7 @@ export default function Blog() {
       {
         title: "AWS Security & Encryption",
         readingTime: "approx 10 mins",
-        type: "Study",
+        type: "Journal",
         date: "03/02/2025",
         tags: [
           {
@@ -828,7 +832,7 @@ export default function Blog() {
       {
         title: "GitHub CI/CD",
         readingTime: "approx 5 mins",
-        type: "Theory",
+        type: "Journal",
         date: "10/12/2025",
         tags: [
           { name: "DevOps" },
@@ -875,7 +879,7 @@ export default function Blog() {
       {
         title: "Semantic Versioning with Conventional Commits",
         readingTime: "approx 5 mins",
-        type: "Theory",
+        type: "Journal",
         date: "05/01/2026",
         tags: [
           {
@@ -982,7 +986,7 @@ export default function Blog() {
       {
         title: "Lambda Powertools & Middy",
         readingTime: "approx 20 mins",
-        type: "Theory",
+        type: "Journal",
         date: "01/05/2026",
         tags: [
           {
@@ -1004,7 +1008,7 @@ export default function Blog() {
       {
         title: "AWS Multi-Account Setup",
         readingTime: "approx 20 minutes",
-        type: "Theory",
+        type: "Journal",
         date: "19/05/2026",
         tags: [
           {
@@ -1031,7 +1035,7 @@ export default function Blog() {
       {
         title: "AWS Patch Management",
         readingTime: "approx 20 minutes",
-        type: "Theory",
+        type: "Journal",
         date: "15/06/2026",
         tags: [
           {
@@ -1080,7 +1084,7 @@ export default function Blog() {
       {
         title: "AWS VPC Networking Deep Dive",
         readingTime: "approx 18 mins",
-        type: "Theory",
+        type: "Journal",
         date: "10/08/2026",
         tags: [
           {
@@ -1098,7 +1102,7 @@ export default function Blog() {
       {
         title: "Agile & Sprint Setups",
         readingTime: "approx 15 mins",
-        type: "Theory",
+        type: "Journal",
         date: "11/09/2026",
         tags: [
           { name: "DevOps", background: "#2d3436" },
@@ -1116,7 +1120,7 @@ export default function Blog() {
       {
         title: "AWS Backups with Tags",
         readingTime: "approx 20 minutes",
-        type: "Theory",
+        type: "Journal",
         date: "16/12/2026",
         tags: [
           {
@@ -1134,6 +1138,46 @@ export default function Blog() {
         intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores What does almost every AWS resource have in common? You can assign tags...`,
         navigate: "aws-backup-tagging",
         published: true,
+      },
+      {
+        title: "Migrating to AWS",
+        readingTime: "N/A",
+        type: "Practical",
+        date: "18/12/2026",
+        tags: [
+          { name: "Netlify", background: "#00C7B7", icon: <NetlifySVG /> },
+          {
+            name: "AWS",
+            background: "#FF9900",
+            icon: <AWSWhiteBackgroundSVG />,
+          },
+          { name: "S3", background: "#FF9900", icon: <AWSS3SVG /> },
+          { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
+          {
+            name: "CloudFront",
+            background: "#FF9900",
+            icon: <AWSCloudfrontSVG />,
+          },
+          { name: "Route53", background: "#FF9900", icon: <AWSRoute53SVG /> },
+          {
+            name: "CodePipeline",
+            background: "#FF9900",
+            icon: <AWSCodePipelineSVG />,
+          },
+          {
+            name: "CodeBuild",
+            background: "#FF9900",
+            icon: <AWSCodeBuildSVG />,
+          },
+          {
+            name: "CodeDeploy",
+            background: "#FF9900",
+            icon: <AWSCodeDeploySVG />,
+          },
+        ],
+        intro: `This idea has been on my mind for a while and I'm finally getting around to it. I want to migrate my portfolio off of Netlify and onto AWS. Hopefully, this will provide a practical methodical approach that can be referenced when looking to repeat the process for other projects.`,
+        navigate: "migrating-to-aws",
+        published: false,
       },
     ].reverse(),
   );
@@ -1156,7 +1200,7 @@ export default function Blog() {
     {
       title: "JavaScript Arrays",
       readingTime: "approx 10 minutes",
-      type: "Theory",
+      type: "Journal",
       date: "12/04/2023",
       tags: [
         { name: "JavaScript", background: "#F4BF36", icon: <JavascriptSVG /> },
@@ -1171,7 +1215,7 @@ export default function Blog() {
     {
       title: "JavaScript Objects",
       readingTime: "approx 5 minutes",
-      type: "Theory",
+      type: "Journal",
       date: "04/05/2023",
       tags: [
         { name: "JavaScript", background: "#F4BF36", icon: <JavascriptSVG /> },
@@ -1184,7 +1228,7 @@ export default function Blog() {
     {
       title: "AWS IAM",
       readingTime: "approx 8 minutes",
-      type: "Study",
+      type: "Technical Notes",
       date: "26/10/2023",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1208,7 +1252,7 @@ export default function Blog() {
     {
       title: "AWS EC2",
       readingTime: "approx 25 minutes",
-      type: "Study",
+      type: "Technical Notes",
       date: "02/11/2023",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1222,7 +1266,7 @@ export default function Blog() {
     {
       title: "AWS Databases",
       readingTime: "approx 20 minutes",
-      type: "Study",
+      type: "Technical Notes",
       date: "20/12/2023",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1236,7 +1280,7 @@ export default function Blog() {
     {
       title: "AWS Route53",
       readingTime: "approx 16 minutes",
-      type: "Study",
+      type: "Technical Notes",
       date: "24/05/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1250,7 +1294,7 @@ export default function Blog() {
     {
       title: "AWS S3",
       readingTime: "approx 25 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "28/05/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1277,7 +1321,7 @@ export default function Blog() {
     {
       title: "AWS CloudFront",
       readingTime: "approx 7 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "24/07/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1295,7 +1339,7 @@ export default function Blog() {
     {
       title: "AWS SQS",
       readingTime: "approx 5 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "05/08/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1313,7 +1357,7 @@ export default function Blog() {
     {
       title: "AWS SNS",
       readingTime: "approx 4 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "06/08/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1331,7 +1375,7 @@ export default function Blog() {
     {
       title: "AWS Kinesis",
       readingTime: "approx 6 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "28/08/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1345,7 +1389,7 @@ export default function Blog() {
     {
       title: "AWS Containers",
       readingTime: "approx 10 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "06/08/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1369,7 +1413,7 @@ export default function Blog() {
     {
       title: "AWS VPC",
       readingTime: "approx 30 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "11/08/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1387,7 +1431,7 @@ export default function Blog() {
     {
       title: "AWS Data and Analytics",
       readingTime: "approx 8 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "04/09/2024",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1420,7 +1464,7 @@ export default function Blog() {
     {
       title: "AWS Serverless",
       readingTime: "approx 6 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "12/01/2025",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1444,7 +1488,7 @@ export default function Blog() {
     {
       title: "AWS Machine Learning",
       readingTime: "approx 5 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "15/01/2025",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1471,7 +1515,7 @@ export default function Blog() {
     {
       title: "AWS Monitoring & Audit",
       readingTime: "approx 8 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "17/01/2025",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1495,7 +1539,7 @@ export default function Blog() {
     {
       title: "AWS Security & Encryption",
       readingTime: "approx 10 mins",
-      type: "Study",
+      type: "Technical Notes",
       date: "03/02/2025",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1553,7 +1597,7 @@ export default function Blog() {
     {
       title: "GitHub CI/CD",
       readingTime: "approx 5 mins",
-      type: "Theory",
+      type: "Journal",
       date: "10/12/2025",
       tags: [
         { name: "DevOps" },
@@ -1596,7 +1640,7 @@ export default function Blog() {
     {
       title: "Semantic Versioning with Conventional Commits",
       readingTime: "approx 5 mins",
-      type: "Theory",
+      type: "Journal",
       date: "05/01/2026",
       tags: [
         {
@@ -1651,8 +1695,7 @@ export default function Blog() {
     //     { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
     //     { name: "IAM", background: "#FF9900", icon: <AWSIAMSVG /> },
     //     { name: "Bash", background: "#2d3436", icon: <BashSVG /> },
-    //   ],
-    //   intro: `I've written a lot of theory posts about AWS security services - IAM, KMS, CloudTrail, VPC, Secrets Manager. I covered how they work, what the controls are, why they matter. I used this project as an excuse to
+    //   ]ro: `I've written a lot of journal posts about AWS security services - IAM, KMS, CloudTrail, VPC, Secrets Manager. I covered how they work, what the controls are, why they matter. I used this project as an excuse to
     //   see if I could build something useful which encapsulates the above...`,
     //   navigate: "aws-sec-audit",
     //   published: true,
@@ -1683,7 +1726,7 @@ export default function Blog() {
     {
       title: "Lambda Powertools & Middy",
       readingTime: "approx 20 mins",
-      type: "Theory",
+      type: "Journal",
       date: "01/05/2026",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1697,7 +1740,7 @@ export default function Blog() {
     {
       title: "AWS Multi-Account Setup",
       readingTime: "approx 20 minutes",
-      type: "Theory",
+      type: "Journal",
       date: "19/05/2026",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1720,7 +1763,7 @@ export default function Blog() {
     {
       title: "AWS Patch Management",
       readingTime: "approx 20 minutes",
-      type: "Theory",
+      type: "Journal",
       date: "15/06/2026",
       tags: [
         {
@@ -1765,7 +1808,7 @@ export default function Blog() {
     {
       title: "AWS VPC Networking Deep Dive",
       readingTime: "approx 18 mins",
-      type: "Theory",
+      type: "Journal",
       date: "10/08/2026",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1779,7 +1822,7 @@ export default function Blog() {
     {
       title: "Agile & Sprint Setups",
       readingTime: "approx 15 mins",
-      type: "Theory",
+      type: "Journal",
       date: "11/09/2026",
       tags: [
         { name: "DevOps", background: "#2d3436" },
@@ -1797,7 +1840,7 @@ export default function Blog() {
     {
       title: "AWS Backups with Tags",
       readingTime: "approx 20 minutes",
-      type: "Theory",
+      type: "Journal",
       date: "16/12/2026",
       tags: [
         { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
@@ -1811,6 +1854,38 @@ export default function Blog() {
       intro: `This post covers how it's possible to backup AWS resources by using a tagging convention and how to enforce it across multiple accounts. It also covers how to monitor for missing backups and how to test restores What does almost every AWS resource have in common? You can assign tags...`,
       navigate: "aws-backup-tagging",
       published: true,
+    },
+    {
+      title: "Migrating to AWS",
+      readingTime: "N/A",
+      type: "Practical",
+      date: "18/12/2026",
+      tags: [
+        { name: "Netlify", background: "#00C7B7", icon: <NetlifySVG /> },
+        { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
+        { name: "S3", background: "#FF9900", icon: <AWSS3SVG /> },
+        { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
+        {
+          name: "CloudFront",
+          background: "#FF9900",
+          icon: <AWSCloudfrontSVG />,
+        },
+        { name: "Route53", background: "#FF9900", icon: <AWSRoute53SVG /> },
+        {
+          name: "CodePipeline",
+          background: "#FF9900",
+          icon: <AWSCodePipelineSVG />,
+        },
+        { name: "CodeBuild", background: "#FF9900", icon: <AWSCodeBuildSVG /> },
+        {
+          name: "CodeDeploy",
+          background: "#FF9900",
+          icon: <AWSCodeDeploySVG />,
+        },
+      ],
+      intro: `This idea has been on my mind for a while and I'm finally getting around to it. I want to migrate my portfolio off of Netlify and onto AWS. Hopefully, this will provide a practical methodical approach that can be referenced when looking to repeat the process for other projects.`,
+      navigate: "migrating-to-aws",
+      published: false,
     },
   ].reverse();
 

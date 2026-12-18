@@ -80,6 +80,7 @@ import AWSDeployEC2 from "./components/Posts/AWSDeployEC2.jsx";
 import AWSVPCNetworkingDeepDive from "./components/Posts/AWSVPCNetworkingDeepDive.jsx";
 import AgileSprintSetups from "./components/Posts/AgileSprintSetups.jsx";
 import AWSBackupTagging from "./components/Posts/AWSBackupTagging.jsx";
+import MigratingToAWS from "./components/Posts/MigratingToAWS.jsx";
 import { posts } from "./helpers/posts";
 import {
   blogText,
@@ -452,6 +453,11 @@ const App = () => {
                           exact
                           path="/blog/aws-backup-tagging"
                           component={AWSBackupTagging}
+                        />
+                        <Route
+                          exact
+                          path="/blog/migrating-to-aws"
+                          component={MigratingToAWS}
                         />
                         <Route component={NotFound} />
                       </Switch>

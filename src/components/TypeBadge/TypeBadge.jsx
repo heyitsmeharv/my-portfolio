@@ -6,8 +6,8 @@ import { postTypeText } from "../../helpers/i18nText";
 
 export const TYPE_COLORS = {
   Practical: { bg: "#FFC349", text: "#000000" },
-  Study: { bg: "#063B00", text: "#FFFFFF" },
-  Theory: { bg: "#EC6530", text: "#FFFFFF" },
+  "Technical Notes": { bg: "#063B00", text: "#FFFFFF" },
+  Journal: { bg: "#EC6530", text: "#FFFFFF" },
   Reflection: { bg: "#249D8F", text: "#FFFFFF" },
 };
 

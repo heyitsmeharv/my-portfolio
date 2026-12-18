@@ -222,13 +222,13 @@ const THEME_TEXT = {
 
 const POST_TYPE_TEXT = {
   EN: {
-    Theory: "Theory",
-    Study: "Study",
+    Journal: "Journal",
+    "Technical Notes": "Technical Notes",
     Practical: "Practical",
   },
   ES: {
-    Theory: "Teor\u00eda",
-    Study: "Estudio",
+    Journal: "Diario",
+    "Technical Notes": "Notas T\u00e9cnicas",
     Practical: "Pr\u00e1ctico",
   },
 };
