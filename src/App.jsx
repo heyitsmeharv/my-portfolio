@@ -36,6 +36,7 @@ import NotFound from "./pages/NotFound";
 
 // components
 import Navbar from "./components/Navbar/LocalizedNavbar";
+import Footer from "./components/Footer/Footer";
 import ContactMe from "./components/ContactMe/ContactMe";
 import Flashcards from "./components/Flashcards/Flashcards.jsx";
 import SummarySheet from "./components/Flashcards/SummarySheet.jsx";
@@ -455,6 +456,7 @@ const App = () => {
                         <Route component={NotFound} />
                       </Switch>
                     </AppMain>
+                    <Footer language={language} />
                   </RouteEffects>
                 );
               }}

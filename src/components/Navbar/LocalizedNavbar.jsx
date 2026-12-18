@@ -1,23 +1,18 @@
 import React, { useContext, useEffect, useState } from "react";
 import styled, { css } from "styled-components";
-import { useLocation } from "react-router-dom";
-import { Github } from "@styled-icons/boxicons-logos/Github";
-import { LinkedinSquare } from "@styled-icons/boxicons-logos/LinkedinSquare";
-import { Envelope } from "@styled-icons/boxicons-solid/Envelope";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   aboutText,
   blogText,
   closeNavigationMenuText,
-  contactMe,
   experienceText,
-  githubProfileLabel,
   githubText,
   homeText,
-  linkedinProfileLabel,
   openNavigationMenuText,
   primaryNavigationText,
   projectsText,
+  roleTitleText,
   skillsText,
   switchLanguageToEnglishText,
   switchLanguageToSpanishText,
@@ -25,7 +20,13 @@ import {
   themeLabelText,
 } from "../../helpers/i18nText";
 import { StyledNavLink } from "../Button/Button";
+import SocialLinks from "../SocialLinks/SocialLinks";
 import { ContactContext } from "../../context/contactContext";
+
+/* Below this width the links and controls collapse into the hamburger menu,
+   and the footer's icon buttons move up into the navbar. */
+export const COLLAPSE_AT = "1280px";
+const EXPAND_FROM = "1281px";
 
 const Nav = styled.nav`
   position: sticky;
@@ -36,16 +37,89 @@ const Nav = styled.nav`
 `;
 
 const NavInner = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
   padding: 0 clamp(1.5rem, 4vw, 4rem);
   height: 6.5rem;
-  display: flex;
+  /* Name pinned left. The middle column is the same 1100px as the page
+     content (1200px less its padding), so links line up with the content's
+     left edge and controls with its right. The side columns share what's
+     left, and the first never gets narrower than the name. */
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(auto, 110rem) 1fr;
   align-items: center;
-  justify-content: space-between;
+  column-gap: 2rem;
+
+  /* Just name and actions: two columns, so no empty middle gap. */
+  @media only screen and (max-width: ${COLLAPSE_AT}) {
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+  }
 
   @media only screen and (max-width: 585px) {
     height: 5.5rem;
+  }
+`;
+
+/* Same label style as the old hero heading: spaced capitals, bold name,
+   muted title, navbar divider between them. */
+const brandStyles = css`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  grid-column: 1;
+  justify-self: start;
+  text-decoration: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+
+  @media only screen and (max-width: 585px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    /* Tighter spacing so name, icons and menu fit on a 360px phone. */
+    letter-spacing: 0.12em;
+  }
+`;
+
+const BrandAnchor = styled.a`
+  ${brandStyles}
+`;
+
+const BrandRouterLink = styled(Link)`
+  ${brandStyles}
+`;
+
+const BrandName = styled.span`
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.text};
+`;
+
+const BrandRole = styled.span`
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: ${({ theme }) => theme.mutedText || theme.secondary};
+
+  @media only screen and (max-width: 585px) {
+    font-size: 1.1rem;
+  }
+`;
+
+const BrandDivider = styled.span`
+  width: 1px;
+  height: 2rem;
+  background: ${({ theme }) => theme.secondary};
+  opacity: 0.5;
+
+  @media only screen and (max-width: 585px) {
+    display: none;
+  }
+`;
+
+const HideWhenCollapsed = css`
+  @media only screen and (max-width: ${COLLAPSE_AT}) {
+    display: none;
   }
 `;
 
@@ -63,24 +137,25 @@ const navLinkStyles = css`
   }
 `;
 
+const DesktopRow = styled.div`
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  ${HideWhenCollapsed}
+`;
+
 const NavLinks = styled.div`
   display: flex;
   align-items: center;
   gap: 0.2rem;
-
-  @media only screen and (max-width: 960px) {
-    display: none;
-  }
 `;
 
 const NavControls = styled.div`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-
-  @media only screen and (max-width: 960px) {
-    display: none;
-  }
 `;
 
 const AnchorLink = styled.a`
@@ -107,50 +182,6 @@ const Divider = styled.span`
   background: ${({ theme }) => theme.secondary};
   opacity: 0.5;
   margin-right: 10px;
-`;
-
-const SocialLinks = styled.div`
-  display: flex;
-  align-items: center;
-`;
-
-const SocialIconLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  color: ${({ theme }) => theme.text};
-  transition: background 0.15s;
-
-  &:hover {
-    background: ${({ theme }) => theme.secondary}25;
-  }
-
-  svg {
-    width: 2.2rem;
-    height: 2.2rem;
-  }
-`;
-
-const ContactButton = styled(SocialIconLink).attrs({
-  as: "button",
-  type: "button",
-})`
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-`;
-
-/* Sits beside the hamburger so it stays reachable with the menu closed. */
-const MobileContactButton = styled(ContactButton)`
-  display: none;
-
-  @media only screen and (max-width: 960px) {
-    display: inline-flex;
-  }
 `;
 
 const ThemeDot = styled.button.attrs({ type: "button" })`
@@ -203,8 +234,26 @@ const LangButton = styled.button.attrs({ type: "button" })`
   }
 `;
 
-const HamburgerBtn = styled.button.attrs({ type: "button" })`
+/* Icon buttons and hamburger, shown in place of the desktop row. */
+const MobileActions = styled.div`
   display: none;
+  grid-column: 2;
+  justify-self: end;
+  align-items: center;
+  gap: 0.4rem;
+
+  /* Space the icon buttons away from the hamburger. */
+  > :first-child {
+    margin-right: 1.2rem;
+  }
+
+  @media only screen and (max-width: ${COLLAPSE_AT}) {
+    display: flex;
+  }
+`;
+
+const HamburgerBtn = styled.button.attrs({ type: "button" })`
+  display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
@@ -212,10 +261,6 @@ const HamburgerBtn = styled.button.attrs({ type: "button" })`
   border: none;
   cursor: pointer;
   padding: 0.6rem;
-
-  @media only screen and (max-width: 960px) {
-    display: flex;
-  }
 `;
 
 const HamLine = styled.span`
@@ -263,7 +308,7 @@ const MobileMenu = styled.div`
   gap: 0.2rem;
   z-index: 99;
 
-  @media only screen and (min-width: 961px) {
+  @media only screen and (min-width: ${EXPAND_FROM}) {
     display: none;
   }
 
@@ -285,12 +330,6 @@ const MobileLangRow = styled.div`
   gap: 0.4rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid ${({ theme }) => theme.secondary}30;
-`;
-
-const MobileSocialRow = styled.div`
-  margin-top: 0.8rem;
-  padding-top: 0.8rem;
   border-top: 1px solid ${({ theme }) => theme.secondary}30;
 `;
 
@@ -328,37 +367,19 @@ const LocalizedNavbar = ({
   const closeMenu = () => setIsMenuOpen(false);
 
   const { setContactSource } = useContext(ContactContext);
-  const contactButtonProps = {
-    onClick: () => {
-      closeMenu();
-      setContactSource("navbar");
-    },
-    "aria-label": contactMe(currentLanguage),
-    "aria-haspopup": "dialog",
-    title: contactMe(currentLanguage),
-  };
 
-  const socialLinks = (
-    <SocialLinks>
-      <SocialIconLink
-        href="https://github.com/heyitsmeharv"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={githubProfileLabel(currentLanguage)}
-        title="GitHub"
-      >
-        <Github />
-      </SocialIconLink>
-      <SocialIconLink
-        href="https://www.linkedin.com/in/heyitsmeharv/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={linkedinProfileLabel(currentLanguage)}
-        title="LinkedIn"
-      >
-        <LinkedinSquare />
-      </SocialIconLink>
-    </SocialLinks>
+  const brandContent = (
+    <>
+      <BrandName>Adam Harvey</BrandName>
+      <BrandDivider aria-hidden="true" />
+      <BrandRole>{roleTitleText(currentLanguage)}</BrandRole>
+    </>
+  );
+
+  const brand = isHome ? (
+    <BrandAnchor href="#home">{brandContent}</BrandAnchor>
+  ) : (
+    <BrandRouterLink to="/">{brandContent}</BrandRouterLink>
   );
 
   const desktopLinks = isHome ? (
@@ -427,65 +448,69 @@ const LocalizedNavbar = ({
   return (
     <Nav aria-label={primaryNavigationText(currentLanguage)}>
       <NavInner>
-        <NavLinks>{desktopLinks}</NavLinks>
-        <NavControls>
-          <SocialLinks>
-            <ContactButton {...contactButtonProps}>
-              <Envelope />
-            </ContactButton>
-            {socialLinks}
-          </SocialLinks>
-          <Divider aria-hidden="true" />
-          <LangButton
-            onClick={() => toggleLanguage("EN")}
-            aria-label={switchLanguageToEnglishText(currentLanguage)}
-            aria-pressed={currentLanguage === "EN"}
-            title="English"
+        {brand}
+        <DesktopRow>
+          <NavLinks>{desktopLinks}</NavLinks>
+          <NavControls>
+            <LangButton
+              onClick={() => toggleLanguage("EN")}
+              aria-label={switchLanguageToEnglishText(currentLanguage)}
+              aria-pressed={currentLanguage === "EN"}
+              title="English"
+            >
+              EN
+            </LangButton>
+            <LangButton
+              onClick={() => toggleLanguage("ES")}
+              aria-label={switchLanguageToSpanishText(currentLanguage)}
+              aria-pressed={currentLanguage === "ES"}
+              title="Espanol"
+            >
+              ES
+            </LangButton>
+            <Divider aria-hidden="true" />
+            {THEMES.map((themeOption) => (
+              <ThemeDot
+                key={themeOption.name}
+                $colour={themeOption.colour}
+                $border={themeOption.border}
+                onClick={() => toggleTheme(themeOption.name)}
+                aria-label={switchToThemeText(
+                  currentLanguage,
+                  themeOption.name,
+                )}
+                aria-pressed={currentTheme === themeOption.name}
+                title={themeLabelText(currentLanguage, themeOption.name)}
+              />
+            ))}
+          </NavControls>
+        </DesktopRow>
+        <MobileActions>
+          <SocialLinks
+            language={currentLanguage}
+            onContact={() => {
+              closeMenu();
+              setContactSource("navbar");
+            }}
+          />
+          <HamburgerBtn
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={
+              isMenuOpen
+                ? closeNavigationMenuText(currentLanguage)
+                : openNavigationMenuText(currentLanguage)
+            }
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
-            EN
-          </LangButton>
-          <LangButton
-            onClick={() => toggleLanguage("ES")}
-            aria-label={switchLanguageToSpanishText(currentLanguage)}
-            aria-pressed={currentLanguage === "ES"}
-            title="Espanol"
-          >
-            ES
-          </LangButton>
-          <Divider aria-hidden="true" />
-          {THEMES.map((themeOption) => (
-            <ThemeDot
-              key={themeOption.name}
-              $colour={themeOption.colour}
-              $border={themeOption.border}
-              onClick={() => toggleTheme(themeOption.name)}
-              aria-label={switchToThemeText(currentLanguage, themeOption.name)}
-              aria-pressed={currentTheme === themeOption.name}
-              title={themeLabelText(currentLanguage, themeOption.name)}
-            />
-          ))}
-        </NavControls>
-        <HamburgerBtn
-          onClick={() => setIsMenuOpen((open) => !open)}
-          aria-label={
-            isMenuOpen
-              ? closeNavigationMenuText(currentLanguage)
-              : openNavigationMenuText(currentLanguage)
-          }
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          <HamLine $open={isMenuOpen} />
-          <HamLine $open={isMenuOpen} />
-          <HamLine $open={isMenuOpen} />
-        </HamburgerBtn>
-        <MobileContactButton {...contactButtonProps}>
-          <Envelope />
-        </MobileContactButton>
+            <HamLine $open={isMenuOpen} />
+            <HamLine $open={isMenuOpen} />
+            <HamLine $open={isMenuOpen} />
+          </HamburgerBtn>
+        </MobileActions>
       </NavInner>
       <MobileMenu id="mobile-navigation" $open={isMenuOpen}>
         {mobileLinks}
-        <MobileSocialRow>{socialLinks}</MobileSocialRow>
         <MobileLangRow>
           <LangButton
             onClick={() => {
