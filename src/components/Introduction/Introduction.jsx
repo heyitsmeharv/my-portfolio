@@ -4,7 +4,6 @@ import styled, { keyframes } from "styled-components";
 import SlideInBottom from "../../animations/SlideInBottom";
 import ProfileImg from "../../resources/images/Profile.jpg";
 import {
-  locationText,
   openToWorkText,
   notOpenToWorkText,
   roleTitleText,
@@ -166,23 +165,85 @@ const OpenToWorkBadge = styled.span`
   }
 `;
 
-const Name = styled.h1`
-  margin-top: 1.6rem;
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1.2;
+const Content = styled.div`
+  flex: 1;
+  min-width: 0;
 `;
 
-const Details = styled.p`
-  margin-top: 0.6rem;
-  font-size: 1.5rem;
-  line-height: 1.5;
+const Heading = styled.div`
+  display: flex;
+  align-items: center;
+  column-gap: 1.4rem;
+  row-gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+
+  /* Below ~1000px the text column beside the photo is too narrow to fit
+     name and title on one line, so stack them. */
+  @media only screen and (max-width: 1000px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media only screen and (max-width: 768px) {
+    align-items: center;
+  }
+`;
+
+const Name = styled.h1`
+  font-size: clamp(1.8rem, 1.8vw, 2.2rem);
+  font-weight: 700;
+  white-space: nowrap;
+  color: ${({ theme }) => theme.text};
+
+  /* letter-spacing leaves a gap after the last letter; cancel it so
+     centred text lines up with the divider. */
+  margin-right: -0.2em;
+`;
+
+const Role = styled.p`
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font-size: clamp(1.6rem, 1.5vw, 1.8rem);
+  font-weight: 400;
+  white-space: nowrap;
   color: ${({ theme }) => theme.mutedText || theme.secondary};
+  margin-right: -0.2em;
+
+  /* Same vertical divider as the navbar. */
+  &::before {
+    content: "";
+    width: 1px;
+    height: 2rem;
+    background: ${({ theme }) => theme.secondary};
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  @media only screen and (max-width: 1000px) {
+    &::before {
+      display: none;
+    }
+  }
+`;
+
+/* Same underline as the section headings (About Me, Experience, ...). */
+const Separator = styled.div`
+  width: 4rem;
+  height: 3px;
+  background: ${({ theme }) => theme.text};
+  margin: 0.8rem 0 3rem;
+  border-radius: 2px;
+
+  @media only screen and (max-width: 768px) {
+    margin-left: auto;
+    margin-right: auto;
+  }
 `;
 
 const Tagline = styled.p`
-  flex: 1;
-  min-width: 0;
   font-size: clamp(3rem, 4.5vw, 5rem);
   font-weight: 200;
   line-height: 1.2;
@@ -236,14 +297,15 @@ const Introduction = ({ language }) => {
               ? openToWorkText(language)
               : notOpenToWorkText(language)}
           </OpenToWorkBadge>
-          <Name>Adam Harvey</Name>
-          <Details>
-            {roleTitleText(language)}
-            <br />
-            {locationText(language)}
-          </Details>
         </Profile>
-        <Tagline>{taglineText(language)}</Tagline>
+        <Content>
+          <Heading>
+            <Name>Adam Harvey</Name>
+            <Role>{roleTitleText(language)}</Role>
+          </Heading>
+          <Separator aria-hidden="true" />
+          <Tagline>{taglineText(language)}</Tagline>
+        </Content>
       </Inner>
     </HeroSection>
   );
