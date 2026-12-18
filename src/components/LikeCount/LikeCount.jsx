@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
 import styled from "styled-components";
 import { motion } from "motion/react";
-import { HandThumbsUp } from "@styled-icons/bootstrap/HandThumbsUp";
 import { useLikeCount } from "../../hooks/useLikes";
+import { LanguageContext } from "../../context/languageContext";
+import { likeCountText } from "../../helpers/i18nText";
 
 const Wrapper = styled.span`
   display: inline-flex;
@@ -36,12 +37,12 @@ const Spinner = styled(motion.span)`
 `;
 
 const LikeCount = ({ postId }) => {
+  const language = useContext(LanguageContext);
   const count = useLikeCount(postId);
   if (count === 0) return null;
 
   return (
-    <Wrapper aria-label={`${count ?? 0} like${count === 1 ? "" : "s"}`}>
-      <HandThumbsUp aria-hidden="true" />
+    <Wrapper>
       {count === null ? (
         <Spinner
           animate={{ rotate: 360 }}
@@ -49,7 +50,7 @@ const LikeCount = ({ postId }) => {
           aria-hidden="true"
         />
       ) : (
-        <>{count}</>
+        likeCountText(language, count)
       )}
     </Wrapper>
   );

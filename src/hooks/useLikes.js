@@ -6,10 +6,16 @@ export const endpoint = import.meta.env.VITE_LIKES_ENDPOINT;
 const url = typeof window !== "undefined" ? window.location.hostname : "";
 const localHosts = "localhost";
 const likesDisabled = localHosts.includes(url);
+// Dev-only toggle: set VITE_FAKE_LIKES=true in .env.local
+const fakeLikes = import.meta.env.VITE_FAKE_LIKES === "true";
 
 export function useLikeCount(postId) {
   const [count, setCount] = useState(null);
   useEffect(() => {
+    if (fakeLikes) {
+      setCount(getStoredLikes()[postId] ? 1 : 0);
+      return;
+    }
     if (likesDisabled) {
       setCount(0);
       return;
@@ -47,6 +53,10 @@ export function useLikes(postId, visitorId) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (fakeLikes) {
+      setCount(getStoredLikes()[postId] ? 1 : 0);
+      return;
+    }
     if (likesDisabled) {
       setCount(0);
       return;
@@ -58,7 +68,14 @@ export function useLikes(postId, visitorId) {
       .catch(() => setCount(0));
   }, [postId]);
 
+  const toggleFakeLike = (value) => {
+    setLiked(value);
+    setCount(value ? 1 : 0);
+    setStoredLike(postId, value);
+  };
+
   const handleLike = async () => {
+    if (fakeLikes) return toggleFakeLike(true);
     if (likesDisabled) return;
     if (liked || loading || !visitorId || !endpoint) return;
     setLoading(true);
@@ -83,6 +100,7 @@ export function useLikes(postId, visitorId) {
   };
 
   const handleUnlike = async () => {
+    if (fakeLikes) return toggleFakeLike(false);
     if (likesDisabled) return;
     if (!liked || loading || !visitorId || !endpoint) return;
     setLoading(true);

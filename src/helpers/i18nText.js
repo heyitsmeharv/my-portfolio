@@ -54,6 +54,8 @@ const TEXT = {
     likeButtonText: "Yes, I liked it",
     likedButtonText: "Thanks for the like",
     unlikeButtonLabel: "Remove your like",
+    likeSingularText: "like",
+    likePluralText: "likes",
     notificationsText: "Notifications",
     cookiesAnalyticsTitleText: "Analytics preferences",
     cookiesAnalyticsDescriptionText:
@@ -153,6 +155,8 @@ const TEXT = {
     likeButtonText: "S\u00ed, me ha gustado",
     likedButtonText: "Gracias por el me gusta",
     unlikeButtonLabel: "Quitar tu me gusta",
+    likeSingularText: "me gusta",
+    likePluralText: "me gusta",
     notificationsText: "Notificaciones",
     cookiesAnalyticsTitleText: "Preferencias de anal\u00edtica",
     cookiesAnalyticsDescriptionText:
@@ -296,6 +300,8 @@ export const likePromptTitleText = (language) =>
 export const likeButtonText = (language) => t(language, "likeButtonText");
 export const likedButtonText = (language) => t(language, "likedButtonText");
 export const unlikeButtonLabel = (language) => t(language, "unlikeButtonLabel");
+export const likeCountText = (language, count) =>
+  `${count} ${t(language, count === 1 ? "likeSingularText" : "likePluralText")}`;
 export const notificationsText = (language) => t(language, "notificationsText");
 export const cookiesAnalyticsTitleText = (language) =>
   t(language, "cookiesAnalyticsTitleText");
