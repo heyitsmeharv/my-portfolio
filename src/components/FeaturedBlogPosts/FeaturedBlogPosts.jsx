@@ -13,6 +13,7 @@ import {
 } from "../../helpers/i18nText";
 import { posts } from "../../helpers/posts";
 import { LinkArrow, SectionNavLink } from "../Button/Button";
+import ComingSoonPosts from "../ComingSoonPosts/ComingSoonPosts";
 import LikeCount from "../LikeCount/LikeCount";
 import TypeBadge from "../TypeBadge/TypeBadge";
 
@@ -91,6 +92,14 @@ const Header = styled.div`
   margin-bottom: 0.8rem;
   flex-wrap: wrap;
   gap: 1rem;
+`;
+
+const TitleGroup = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
 `;
 
 const Title = styled.h2`
@@ -259,12 +268,16 @@ const LocalizedFeaturedBlogPosts = ({ language }) => {
   const featured = posts
     .filter((post) => post.published)
     .slice(0, FEATURED_COUNT);
+  const upcoming = posts.filter((post) => !post.published);
 
   return (
     <Container id="blog">
       <Inner>
         <Header>
-          <Title>{latestPostsText(language)}</Title>
+          <TitleGroup>
+            <Title>{latestPostsText(language)}</Title>
+            <ComingSoonPosts posts={upcoming} />
+          </TitleGroup>
           <SectionNavLink to="/blog">
             {viewAllPostsText(language)}
             <LinkArrow />

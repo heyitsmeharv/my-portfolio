@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import { motion } from "motion/react";
 
 import { Journal } from "@styled-icons/bootstrap/Journal";
+import { Pencil } from "@styled-icons/bootstrap/Pencil";
 import { LanguageContext } from "../../context/languageContext";
 import { Analytics } from "../../helpers/analytics";
 import {
@@ -35,13 +36,21 @@ const Container = styled(motion.article)`
   ${({ $disabled }) =>
     $disabled &&
     css`
-      opacity: 0.6;
+      border-style: dashed;
+
+      > * {
+        opacity: 0.6;
+      }
     `}
 
-  &:hover {
-    border-color: ${({ theme }) => theme.secondary};
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  }
+  ${({ $disabled }) =>
+    !$disabled &&
+    css`
+      &:hover {
+        border-color: ${({ theme }) => theme.secondary};
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+    `}
 
   @media only screen and (min-height: 1060px) {
     gap: 1.4rem;
@@ -133,17 +142,35 @@ const StyledJournal = styled(Journal)`
   fill: ${({ theme }) => theme.text};
 `;
 
-const ComingSoonBanner = styled.div`
-  position: absolute;
-  top: 40%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 2.4rem;
-  font-weight: bold;
+// Takes the reading time's place on posts that aren't published yet
+const DraftIcon = styled.span`
+  display: inline-flex;
+  color: ${({ theme }) => theme.mutedText || theme.secondary};
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  @media only screen and (min-width: 1800px) and (min-height: 1250px) {
+    svg {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+  }
+`;
+
+// Takes the read more link's place on posts that aren't published yet
+const ComingSoonPill = styled.span`
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border: 1px solid ${({ theme }) => theme.secondary}50;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.secondary}20;
   color: ${({ theme }) => theme.text};
-  border: 2px solid ${({ theme }) => theme.text};
-  rotate: -10deg;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
 `;
 
 // Shows less of the intro on shorter screens so both rows of cards fit
@@ -221,12 +248,19 @@ const BlogPost = ({
       aria-labelledby={`blog-post-${navigate}`}
       {...motionProps}
     >
-      {!published && (
-        <ComingSoonBanner>{notPublishedText(language)}</ComingSoonBanner>
-      )}
       <Row>
         <Badge type={type} />
-        <MetaText>{readingTimeText(language, readingTime)}</MetaText>
+        {published ? (
+          <MetaText>{readingTimeText(language, readingTime)}</MetaText>
+        ) : (
+          <DraftIcon
+            role="img"
+            aria-label={notPublishedText(language)}
+            title={notPublishedText(language)}
+          >
+            <Pencil />
+          </DraftIcon>
+        )}
       </Row>
       <TitleLine>
         <StyledTitle id={`blog-post-${navigate}`}>{title}</StyledTitle>
@@ -264,7 +298,7 @@ const BlogPost = ({
             {readMoreText(language)} <LinkArrow />
           </ReadMore>
         ) : (
-          <MetaText>{comingSoonText(language)}</MetaText>
+          <ComingSoonPill>{comingSoonText(language)}</ComingSoonPill>
         )}
         <MetaText>{date}</MetaText>
       </Footer>
