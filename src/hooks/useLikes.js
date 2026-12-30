@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { Analytics } from "../helpers/analytics";
+import { isLiveSite } from "../helpers/site";
 
 const LIKES_KEY = "portfolio_likes";
 export const endpoint = import.meta.env.VITE_LIKES_ENDPOINT;
-const url = typeof window !== "undefined" ? window.location.hostname : "";
-const localHosts = "localhost";
-const likesDisabled = localHosts.includes(url);
+// Only the live site reads and writes real likes.
+const likesDisabled = !isLiveSite;
 // Dev-only toggle: set VITE_FAKE_LIKES=true in .env.local
 const fakeLikes = import.meta.env.VITE_FAKE_LIKES === "true";
+// Off the live site, the like prompt is hidden rather than shown not working.
+export const likesAvailable = fakeLikes || !likesDisabled;
 
 export function useLikeCount(postId) {
   const [count, setCount] = useState(null);

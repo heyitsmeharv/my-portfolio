@@ -38,3 +38,15 @@ variable "tags" {
   description = "Tags to apply to all created AWS resources."
   default     = {}
 }
+
+variable "domain_name" {
+  type        = string
+  description = "The site's root domain."
+  default     = "heyitsmeharv.com"
+}
+
+variable "site_environment" {
+  type        = map(string)
+  description = "VITE_ variables for the site build. Vite writes these into the public JavaScript, so nothing secret belongs here."
+  default     = {}
+}

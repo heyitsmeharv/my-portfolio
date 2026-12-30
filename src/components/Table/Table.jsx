@@ -1,5 +1,5 @@
-import React from 'react';
-import styled from 'styled-components';
+import React from "react";
+import styled from "styled-components";
 
 const StyledTable = styled.table`
   border-collapse: collapse;
@@ -13,7 +13,6 @@ const StyledTableHeading = styled.th`
   font-weight: bold;
   text-align: center;
   padding: 1rem;
-
 `;
 
 const StyledTableData = styled.td`
@@ -27,24 +26,24 @@ const Table = ({ columns, data, categoryValues }) => {
   const renderTableHeader = () => {
     return (
       <tr>
-        {columns.map(column => (
+        {columns.map((column) => (
           <StyledTableHeading key={column}>{column}</StyledTableHeading>
         ))}
       </tr>
     );
-  }
+  };
 
   const renderTableData = () => {
     return data.map((item, index) => {
       return (
         <tr key={index}>
-          {columns.map(column => (
+          {columns.map((column) => (
             <StyledTableData key={column}>{item[column]}</StyledTableData>
           ))}
         </tr>
       );
     });
-  }
+  };
 
   return (
     <StyledTable className="table">
@@ -52,6 +51,6 @@ const Table = ({ columns, data, categoryValues }) => {
       <tbody>{renderTableData()}</tbody>
     </StyledTable>
   );
-}
+};
 
 export default Table;

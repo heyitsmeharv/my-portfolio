@@ -85,6 +85,8 @@ const TEXT = {
     messageSentSuccessfullyText:
       "Message accepted. Delivery can still take a moment.",
     unableToSendMessageText: "Unable to send your message right now.",
+    contactLiveOnlyText:
+      "The contact form only sends messages from www.heyitsmeharv.com.",
     successText: "Success",
     errorText: "Error",
     sentEmailSuccessText: "Message accepted for delivery.",
@@ -187,6 +189,8 @@ const TEXT = {
     messageSentSuccessfullyText:
       "Mensaje aceptado. La entrega puede tardar unos instantes.",
     unableToSendMessageText: "No se ha podido enviar tu mensaje ahora mismo.",
+    contactLiveOnlyText:
+      "El formulario de contacto solo envía mensajes desde www.heyitsmeharv.com.",
     successText: "\u00c9xito",
     errorText: "Error",
     sentEmailSuccessText: "Mensaje aceptado para su entrega.",
@@ -349,6 +353,8 @@ export const messageSentSuccessfullyText = (language) =>
   t(language, "messageSentSuccessfullyText");
 export const unableToSendMessageText = (language) =>
   t(language, "unableToSendMessageText");
+export const contactLiveOnlyText = (language) =>
+  t(language, "contactLiveOnlyText");
 export const successText = (language) => t(language, "successText");
 export const errorText = (language) => t(language, "errorText");
 export const sentEmailSuccessText = (language) =>

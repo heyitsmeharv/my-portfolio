@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-import SlideInBottom from '../../animations/SlideInBottom';
+import SlideInBottom from "../../animations/SlideInBottom";
 
 const Container = styled.div`
   display: flex;

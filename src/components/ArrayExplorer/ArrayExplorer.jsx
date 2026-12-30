@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import styled from "styled-components";
 
 // components
-import Select from 'react-select';
+import Select from "react-select";
 
 // helpers
-import { options } from './options';
+import { options } from "./options";
 
 // animations
 import SlideInLeft from "../../animations/SlideInLeft";
@@ -14,21 +14,21 @@ const StyledSelect = styled(Select)`
   font-size: clamp(1.6rem, 1.8vw, 1.9rem);
   & .Select__menu {
     color: ${({ theme }) => theme.text};
-    background:  ${({ theme }) => theme.secondary};
+    background: ${({ theme }) => theme.secondary};
   }
 
   & .Select__option {
-    background:  ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.text};
     &:hover {
-      background:  ${({ theme }) => theme.secondary};
+      background: ${({ theme }) => theme.secondary};
       color: ${({ theme }) => theme.text};
     }
   }
 
   // BUG: NESTED OPTIONS MEANS THE SELECT STATE IS GLOBAL - TEMP FIX
   & .Select__option--is-focused {
-    background:  ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.text};
     &:hover {
       background: ${({ theme }) => theme.secondary};
@@ -36,7 +36,7 @@ const StyledSelect = styled(Select)`
     }
   }
   & .Select__option--is-selected {
-    background:  ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.text};
     &:hover {
       background: ${({ theme }) => theme.secondary};
@@ -66,7 +66,7 @@ const HelperText = styled.span`
 `;
 
 const SolutionBlock = styled.pre`
-  font-family: 'monospace';
+  font-family: "monospace";
   font-size: 2rem;
   background: ${({ theme }) => theme.secondary};
   color: ${({ theme }) => theme.text};
@@ -87,16 +87,16 @@ const ArrayExplorer = () => {
   const handleSelectChange = (selected, option) => {
     switch (option) {
       case "first":
-        setSelectedOptions(selected)
+        setSelectedOptions(selected);
         setSecondSelectedOptions([]);
         setThirdSelectedOptions([]);
         break;
       case "second":
-        setSecondSelectedOptions(selected)
+        setSecondSelectedOptions(selected);
         setThirdSelectedOptions([]);
         break;
       case "third":
-        setThirdSelectedOptions(selected)
+        setThirdSelectedOptions(selected);
         break;
       default:
     }
@@ -105,32 +105,35 @@ const ArrayExplorer = () => {
   return (
     <>
       <StyledSelect
-        classNamePrefix={'Select'}
+        classNamePrefix={"Select"}
         options={options}
         value={selectedOptions}
-        onChange={s => handleSelectChange(s, 'first')}
+        onChange={(s) => handleSelectChange(s, "first")}
       />
-      {Object.keys(selectedOptions).length !== 0 ?
+      {Object.keys(selectedOptions).length !== 0 ? (
         <>
           <Text>{selectedOptions.secondSelectText}</Text>
           <StyledSelect
-            classNamePrefix={'Select'}
+            classNamePrefix={"Select"}
             options={selectedOptions.secondOptions}
             value={secondSelectedOptions}
-            onChange={s => handleSelectChange(s, 'second')}
+            onChange={(s) => handleSelectChange(s, "second")}
           />
-          {Object.keys(secondSelectedOptions).length !== 0 && secondSelectedOptions.thirdOptions ?
+          {Object.keys(secondSelectedOptions).length !== 0 &&
+          secondSelectedOptions.thirdOptions ? (
             <>
               <Text>{secondSelectedOptions.thirdSelectText}</Text>
               <StyledSelect
-                classNamePrefix={'Select'}
+                classNamePrefix={"Select"}
                 options={secondSelectedOptions.thirdOptions}
                 value={thirdSelectedOptions}
-                onChange={s => handleSelectChange(s, 'third')}
+                onChange={(s) => handleSelectChange(s, "third")}
               />
             </>
-            : ''}
-          {secondSelectedOptions.usage && secondSelectedOptions.output ?
+          ) : (
+            ""
+          )}
+          {secondSelectedOptions.usage && secondSelectedOptions.output ? (
             <Container>
               <Text>Method</Text>
               <Spacer />
@@ -145,9 +148,11 @@ const ArrayExplorer = () => {
               <Text>Output</Text>
               <SolutionBlock>{secondSelectedOptions.output}</SolutionBlock>
             </Container>
-            : ''}
+          ) : (
+            ""
+          )}
 
-          {thirdSelectedOptions.usage && thirdSelectedOptions.output ?
+          {thirdSelectedOptions.usage && thirdSelectedOptions.output ? (
             <Container>
               <Text>Method</Text>
               <Spacer />
@@ -162,12 +167,16 @@ const ArrayExplorer = () => {
               <Text>Output</Text>
               <SolutionBlock>{thirdSelectedOptions.output}</SolutionBlock>
             </Container>
-            : ''}
+          ) : (
+            ""
+          )}
           <Spacer />
         </>
-        : ''}
+      ) : (
+        ""
+      )}
     </>
   );
-}
+};
 
 export default ArrayExplorer;

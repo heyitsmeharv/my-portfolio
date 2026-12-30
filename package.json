@@ -4,9 +4,6 @@
   "private": true,
   "dependencies": {
     "@quiet-ly/analytics": "^0.4.1",
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.3.2",
-    "@testing-library/user-event": "^7.1.2",
     "architexter": "^0.0.4",
     "canvas-confetti": "^1.5.1",
     "human-date": "^1.4.0",
@@ -32,10 +29,10 @@
     "prepare": "husky",
     "release": "commit-and-tag-version",
     "test": "vitest run",
-    "test:watch": "vitest"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check ."
   },
   "browserslist": {
     "production": [
@@ -52,17 +49,26 @@
   "devDependencies": {
     "@commitlint/cli": "^20.4.3",
     "@commitlint/config-conventional": "^20.4.3",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^5.2.0",
     "commit-and-tag-version": "^12.6.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.3.2",
     "prettier": "^3.8.1",
     "vite": "^7.3.2",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,md,yml,yaml}": [
       "prettier --write"
     ]
+  },
+  "overrides": {
+    "d3-color": "^3.1.0"
   }
 }

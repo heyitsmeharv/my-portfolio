@@ -1,4 +1,4 @@
-import styled from 'styled-components'
+import styled from "styled-components";
 import {
   compose,
   space,
@@ -15,8 +15,7 @@ import {
   minWidth,
   height,
   minHeight,
-} from 'styled-system'
-
+} from "styled-system";
 
 const styledSystem = (tag) => {
   return styled(tag)(
@@ -36,7 +35,7 @@ const styledSystem = (tag) => {
       height,
       minHeight,
     ),
-  )
-}
+  );
+};
 
-export default styledSystem
+export default styledSystem;

@@ -5,12 +5,12 @@
  * work without changes.
  */
 import { Analytics as QuietlyAnalytics } from "@quiet-ly/analytics";
+import { isLiveSite } from "./site";
 
 const endpoint = import.meta.env.VITE_QUIET_LY_ENDPOINT ?? "";
 const appId = import.meta.env.VITE_QUIET_LY_APP_ID ?? "portfolio";
-const url = typeof window !== "undefined" ? window.location.hostname : "";
-const localHosts = "localhost";
-const analyticsDisabled = localHosts.includes(url);
+// Only the live site sends analytics, so testing never shows up in the numbers.
+const analyticsDisabled = !isLiveSite;
 
 export const _analyticsInstance = new QuietlyAnalytics({
   endpoint,

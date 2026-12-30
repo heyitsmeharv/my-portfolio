@@ -67,7 +67,6 @@ import {
   AWSWhiteBackgroundSVG,
   AWSCodePipelineSVG,
   AWSCodeBuildSVG,
-  AWSCodeDeploySVG,
 } from "../resources/styles/icons";
 
 // Defined oldest-to-newest; exported newest-first via .reverse()
@@ -702,16 +701,13 @@ const allPosts = [
       { name: "Netlify", background: "#00C7B7", icon: <NetlifySVG /> },
       { name: "AWS", background: "#FF9900", icon: <AWSWhiteBackgroundSVG /> },
       { name: "S3", background: "#FF9900", icon: <AWSS3SVG /> },
-      { name: "EC2", background: "#FF9900", icon: <AWSEC2SVG /> },
       { name: "CloudFront", background: "#FF9900", icon: <AWSCloudfrontSVG /> },
-      { name: "Route53", background: "#FF9900", icon: <AWSRoute53SVG /> },
       {
         name: "CodePipeline",
         background: "#FF9900",
         icon: <AWSCodePipelineSVG />,
       },
       { name: "CodeBuild", background: "#FF9900", icon: <AWSCodeBuildSVG /> },
-      { name: "CodeDeploy", background: "#FF9900", icon: <AWSCodeDeploySVG /> },
     ],
     intro: `This idea has been on my mind for a while and I'm finally getting around to it. I want to migrate my portfolio off of Netlify and onto AWS. Hopefully, this will provide a practical methodical approach that can be referenced when looking to repeat the process for other projects.`,
     navigate: "migrating-to-aws",

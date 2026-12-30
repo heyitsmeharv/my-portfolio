@@ -8,6 +8,7 @@ import { ContactMeSendButton } from "../Button/Button";
 
 import { CheckSVG, ErrorSVG } from "../../resources/styles/icons";
 import { Analytics } from "../../helpers/analytics";
+import { isLiveSite } from "../../helpers/site";
 import {
   contactMe,
   contactMeText,
@@ -26,6 +27,7 @@ import {
   sentEmailFailureText,
   sentEmailSuccessText,
   requestReferenceText,
+  contactLiveOnlyText,
 } from "../../helpers/i18nText";
 
 /* ── Overlay scrim ─────────────────────────────────── */
@@ -308,6 +310,13 @@ const ContactMe = ({ language, source, onClose }) => {
     if (!formRef.current?.reportValidity()) {
       setError(true);
       setStatusMessage(contactMessageValidationText(language));
+      return;
+    }
+
+    // Beta and localhost never send real emails.
+    if (!isLiveSite) {
+      setError(false);
+      setStatusMessage(contactLiveOnlyText(language));
       return;
     }
 

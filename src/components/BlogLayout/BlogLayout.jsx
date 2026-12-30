@@ -5,6 +5,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import LikeButton from "../LikeButton/LikeButton";
 import TableOfContents from "../TableOfContents/TableOfContents";
 import { useVisitorId } from "../../hooks/useVisitorId";
+import { likesAvailable } from "../../hooks/useLikes";
 import { LanguageContext } from "../../context/languageContext";
 import { backToBlogText, likePromptTitleText } from "../../helpers/i18nText";
 
@@ -93,7 +94,7 @@ export const PostLikePrompt = () => {
   const visitorId = useVisitorId();
   const postId = usePostId();
 
-  if (!postId) return null;
+  if (!postId || !likesAvailable) return null;
 
   return (
     <StyledLikePrompt aria-labelledby="post-like-prompt">

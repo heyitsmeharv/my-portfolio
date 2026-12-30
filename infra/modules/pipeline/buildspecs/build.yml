@@ -1,0 +1,26 @@
+# Runs in the Build stage, after Test has passed. Input: SourceArtifact. Output: BuildArtifact (dist/).
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    # The source zip has no .git folder, so skip installing Git hooks.
+    HUSKY: "0"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - npm ci
+
+  build:
+    commands:
+      - npm run build
+      # COMMIT_ID comes from the pipeline (#{SourceVariables.CommitId}).
+      - printf '{"commit":"%s"}\n' "$COMMIT_ID" > dist/version.json
+
+artifacts:
+  base-directory: dist
+  files:
+    - "**/*"

@@ -13,9 +13,10 @@ export function createHandler(client = new DynamoDBClient({})) {
     const method = event.requestContext?.http?.method ?? "GET";
 
     try {
-      if (method === "GET")    return await handleGet(event, client, TABLE_NAME);
-      if (method === "POST")   return await handlePost(event, client, TABLE_NAME);
-      if (method === "DELETE") return await handleDelete(event, client, TABLE_NAME);
+      if (method === "GET") return await handleGet(event, client, TABLE_NAME);
+      if (method === "POST") return await handlePost(event, client, TABLE_NAME);
+      if (method === "DELETE")
+        return await handleDelete(event, client, TABLE_NAME);
       return respond(404, { error: "Not found" });
     } catch (err) {
       console.error(err);
@@ -40,7 +41,7 @@ async function handleGet(event, client, TABLE_NAME) {
       KeyConditionExpression: "PK = :pk",
       ExpressionAttributeValues: marshall({ ":pk": `POST#${postId}` }),
       Select: "COUNT",
-    })
+    }),
   );
 
   return respond(200, { count: resp.Count ?? 0 });
@@ -51,7 +52,9 @@ async function handlePost(event, client, TABLE_NAME) {
   const { postId, visitorId } = body;
 
   if (!postId || !visitorId) {
-    return respond(400, { error: "Missing required fields: postId, visitorId" });
+    return respond(400, {
+      error: "Missing required fields: postId, visitorId",
+    });
   }
 
   try {
@@ -67,7 +70,7 @@ async function handlePost(event, client, TABLE_NAME) {
         }),
         ConditionExpression:
           "attribute_not_exists(PK) AND attribute_not_exists(SK)",
-      })
+      }),
     );
   } catch (err) {
     if (err.name === "ConditionalCheckFailedException") {
@@ -84,7 +87,9 @@ async function handleDelete(event, client, TABLE_NAME) {
   const { postId, visitorId } = body;
 
   if (!postId || !visitorId) {
-    return respond(400, { error: "Missing required fields: postId, visitorId" });
+    return respond(400, {
+      error: "Missing required fields: postId, visitorId",
+    });
   }
 
   await client.send(
@@ -94,7 +99,7 @@ async function handleDelete(event, client, TABLE_NAME) {
         PK: `POST#${postId}`,
         SK: `VISITOR#${visitorId}`,
       }),
-    })
+    }),
   );
 
   return respond(200, { ok: true });

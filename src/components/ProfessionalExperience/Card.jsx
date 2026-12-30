@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-import SlideInBottom from '../../animations/SlideInBottom';
+import SlideInBottom from "../../animations/SlideInBottom";
 
 const Container = styled.div`
   width: 450px;
@@ -19,7 +19,7 @@ const Container = styled.div`
     min-width: 170px;
   }
   :hover {
-    transition: border .5s ease;
+    transition: border 0.5s ease;
     border: 2px solid ${({ theme }) => theme.text};
   }
 `;

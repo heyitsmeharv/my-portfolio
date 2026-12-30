@@ -18,7 +18,7 @@ const Dot = styled.div`
   height: 10px;
   margin: 0 5px;
   animation: ${BounceAnimation} 0.5s linear infinite;
-  animation-delay: ${props => props.delay};
+  animation-delay: ${(props) => props.delay};
 `;
 
 const Loader = () => {
@@ -28,7 +28,7 @@ const Loader = () => {
       <Dot delay=".1s" />
       <Dot delay=".2s" />
     </DotWrapper>
-  )
-}
+  );
+};
 
 export default Loader;

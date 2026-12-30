@@ -9,9 +9,11 @@ export const useLanguageMode = () => {
   };
 
   const toggleLanguage = (language) => {
-    switch(language) {
-      case "EN": return setMode("EN");
-      case "ES": return setMode("ES");
+    switch (language) {
+      case "EN":
+        return setMode("EN");
+      case "ES":
+        return setMode("ES");
     }
   };
 

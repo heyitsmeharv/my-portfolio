@@ -6,7 +6,7 @@ import { WarningSVG, InfoSVG } from "../../resources/styles/icons";
 
 const variants = {
   info: css`
-    background: rgba(60, 140, 255, 0.10);
+    background: rgba(60, 140, 255, 0.1);
     border-color: rgba(60, 140, 255, 0.35);
     color: rgba(60, 140, 255);
   `,

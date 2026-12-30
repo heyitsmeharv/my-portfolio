@@ -1,0 +1,27 @@
+# Runs in each deploy stage, straight after the deploy. Input: SourceArtifact
+# (the tests). The pipeline sets SITE_HOST, CLOUDFRONT_DOMAIN and COMMIT_ID,
+# and SKIP_BETA_ONLY on live. A failure fails the stage: on beta that stops
+# the pipeline before live is touched, and on live it triggers the rollback.
+#
+# Uses the Ubuntu image, because Playwright can only install Chromium's
+# system libraries on Ubuntu or Debian.
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    # The source zip has no .git folder, so skip installing Git hooks.
+    HUSKY: "0"
+    CI: "true"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - npm ci
+      - npx playwright install --with-deps chromium
+
+  build:
+    commands:
+      - npm run test:e2e

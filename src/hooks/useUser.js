@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { nanoid } from "nanoid"
+import { nanoid } from "nanoid";
 
 export const useUser = () => {
   const [userId, setUserId] = useState(null);

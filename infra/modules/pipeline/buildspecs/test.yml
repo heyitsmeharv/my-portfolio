@@ -1,0 +1,19 @@
+# Runs in the Test stage, before anything is built. Input: SourceArtifact.
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    # The source zip has no .git folder, so skip installing Git hooks.
+    HUSKY: "0"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - npm ci
+
+  build:
+    commands:
+      - npm test
