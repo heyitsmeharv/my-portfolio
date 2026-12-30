@@ -965,7 +965,7 @@ const defaultArr = [
   },
   {
     title: "Migrating to AWS",
-    readingTime: "N/A",
+    readingTime: "approx 25 minutes",
     type: "Practical",
     date: "18/12/2026",
     tags: [
@@ -993,7 +993,7 @@ const defaultArr = [
     ],
     intro: `This idea has been on my mind for a while and I'm finally getting around to it. I want to migrate my portfolio off of Netlify and onto AWS. Hopefully, this will provide a practical methodical approach that can be referenced when looking to repeat the process for other projects.`,
     navigate: "migrating-to-aws",
-    published: false,
+    published: true,
   },
 ].reverse();
 
@@ -1839,7 +1839,7 @@ export default function Blog() {
       },
       {
         title: "Migrating to AWS",
-        readingTime: "N/A",
+        readingTime: "approx 25 minutes",
         type: "Practical",
         date: "18/12/2026",
         tags: [
@@ -1875,7 +1875,7 @@ export default function Blog() {
         ],
         intro: `This idea has been on my mind for a while and I'm finally getting around to it. I want to migrate my portfolio off of Netlify and onto AWS. Hopefully, this will provide a practical methodical approach that can be referenced when looking to repeat the process for other projects.`,
         navigate: "migrating-to-aws",
-        published: false,
+        published: true,
       },
     ].reverse(),
   );

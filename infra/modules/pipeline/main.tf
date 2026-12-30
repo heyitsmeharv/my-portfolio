@@ -260,7 +260,6 @@ resource "aws_codepipeline" "this" {
             ProjectName = aws_codebuild_project.this["e2e"].name
             EnvironmentVariables = jsonencode([
               { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
-              { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
               { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
             ])
           }

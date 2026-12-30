@@ -1,5 +1,5 @@
 # Runs in the Beta stage, straight after the deploy. Input: SourceArtifact
-# (the tests). The pipeline sets SITE_HOST, CLOUDFRONT_DOMAIN and COMMIT_ID.
+# (the tests). The pipeline sets SITE_HOST and COMMIT_ID.
 # A failure fails the stage, so the pipeline stops before live is touched.
 #
 # Uses the Ubuntu image, because Playwright can only install Chromium's

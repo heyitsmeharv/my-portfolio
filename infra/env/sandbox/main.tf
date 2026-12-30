@@ -82,14 +82,13 @@ module "pipeline" {
 
   deploy_targets = [
     {
-      name              = "beta"
-      bucket_name       = module.site_beta.bucket_name
-      bucket_arn        = module.site_beta.bucket_arn
-      distribution_id   = module.site_beta.distribution_id
-      distribution_arn  = module.site_beta.distribution_arn
-      run_tests         = true
-      site_host         = "beta.${var.domain_name}"
-      cloudfront_domain = module.site_beta.domain_name
+      name             = "beta"
+      bucket_name      = module.site_beta.bucket_name
+      bucket_arn       = module.site_beta.bucket_arn
+      distribution_id  = module.site_beta.distribution_id
+      distribution_arn = module.site_beta.distribution_arn
+      run_tests        = true
+      site_host        = "beta.${var.domain_name}"
     },
     {
       name                = "live"

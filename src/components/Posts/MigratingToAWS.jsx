@@ -48,7 +48,8 @@ import Banner from "../Banner/Banner";
 
 // images
 import dnsValidationRecords from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_dns_update.png";
-import githubConnection from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_github_connection_2.png";
+import githubConnectionPending from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_github_connection.png";
+import githubConnectionAvailable from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_github_connection_2.png";
 import snsSubscribe from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_sns_subscription.png";
 import pipelineRun from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_pipeline.png";
 
@@ -153,7 +154,7 @@ const distribution = `resource "aws_cloudfront_distribution" "site" {
   default_root_object = "index.html"
   is_ipv6_enabled     = true
   http_version        = "http2and3"
-  price_class         = "PriceClass_100"
+  price_class         = "PriceClass_All"
   web_acl_id          = aws_wafv2_web_acl.site.arn
 
   origin {
@@ -324,23 +325,24 @@ const siteLive = `module "site_live" {
   flat_rate_plan  = true
 }`;
 
-const canonicalHostCode = `code = join("\\n", [
-  "var CANONICAL_HOST = \${jsonencode(var.canonical_host)};",
-  file("\${path.module}/spa-rewrite.js"),
-])`;
+const wwwRedirect = `// Terraform adds this line: www.heyitsmeharv.com on live, null on beta
+var CANONICAL_HOST = "www.heyitsmeharv.com";
 
-const canonicalRedirect = `var host = request.headers.host ? request.headers.host.value : "";
+function handler(event) {
+  var request = event.request;
+  var host = request.headers.host.value;
 
-if (CANONICAL_HOST && host !== CANONICAL_HOST) {
-  return {
-    statusCode: 301,
-    statusDescription: "Moved Permanently",
-    headers: {
-      location: {
-        value: "https://" + CANONICAL_HOST + request.uri + queryString(request.querystring),
+  // Asked for a different address? Send them to www instead.
+  if (CANONICAL_HOST && host !== CANONICAL_HOST) {
+    return {
+      statusCode: 301,
+      headers: {
+        location: { value: "https://" + CANONICAL_HOST + request.uri },
       },
-    },
-  };
+    };
+  }
+
+  // Otherwise, carry on and serve the page as normal
 }`;
 
 const canonicalRedirectTest = `www.heyitsmeharv.com/blog/aws-s3     -> /index.html
@@ -556,23 +558,19 @@ const testAction = `dynamic "action" {
       ProjectName = aws_codebuild_project.this["e2e"].name
       EnvironmentVariables = jsonencode([
         { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
-        { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
         { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
       ])
     }
   }
 }`;
 
-const playwrightConfig = `const { SITE_HOST, CLOUDFRONT_DOMAIN } = process.env;
+const playwrightConfig = `const { SITE_HOST } = process.env;
 
 export default defineConfig({
   testDir: "tests",
   retries: 2,
   use: {
     baseURL: \`https://\${SITE_HOST}\`,
-    launchOptions: {
-      args: [\`--host-resolver-rules=MAP \${SITE_HOST} \${CLOUDFRONT_DOMAIN}\`],
-    },
   },
 });`;
 
@@ -587,12 +585,11 @@ const versionTest = `test("version.json is this build, not an older cached one",
 
 const deployTargets = `deploy_targets = [
   {
-    name              = "beta"
-    bucket_name       = module.site_beta.bucket_name
-    distribution_id   = module.site_beta.distribution_id
-    run_tests         = true
-    site_host         = "beta.heyitsmeharv.com"
-    cloudfront_domain = module.site_beta.domain_name
+    name            = "beta"
+    bucket_name     = module.site_beta.bucket_name
+    distribution_id = module.site_beta.distribution_id
+    run_tests       = true
+    site_host       = "beta.heyitsmeharv.com"
   },
   {
     name                = "live"
@@ -646,11 +643,11 @@ const MigratingToAWS = () => {
         <Paragraph>
           This idea has been on my mind for a while and I'm finally getting
           around to it. I want to migrate my portfolio off of Netlify and onto
-          AWS, and a good excuse to build my own deployment pipeline. This is by
-          no means perfect or the only way to do it, it's just the way I've gone
-          about it, from my own professional experience and research. Hopefully
-          it's something I can come back to reference when doing other migration
-          work for other projects.
+          AWS, and it's a good excuse to build my own deployment pipeline. This
+          is by no means perfect or the only way to do it, it's just the way
+          I've gone about it, from my own professional experience and research.
+          Hopefully it's something I can come back to reference when doing other
+          migration work for other projects.
         </Paragraph>
 
         <SectionHeading>Why Move Away From Netlify</SectionHeading>
@@ -752,10 +749,10 @@ const MigratingToAWS = () => {
         </Paragraph>
         <Paragraph>
           Everything in the artifact bucket is kept for 30 days, then a
-          lifecycle rule deletes it. I went with 30 days because it's long
-          enough to roll back to any recent release, and if I ever need to go
-          back further than a month, I can check out the commit from GitHub and
-          build it again.
+          lifecycle rule deletes it. I went with this period because the
+          retention is more than long enough to roll back to any recent release,
+          and if I ever need to go back further than a month, I can check out
+          the commit from GitHub and build it again.
         </Paragraph>
 
         <SubSectionHeading>Step 3: Test</SubSectionHeading>
@@ -843,8 +840,8 @@ const MigratingToAWS = () => {
         <Paragraph>
           AWS CloudFront comes with a Distribution domain name which looks
           something like{" "}
-          <InlineHighlight>d1234abcd.cloudfront.net</InlineHighlight> . I would
-          like to carry over my custom DNS so that requires some
+          <InlineHighlight>d1234abcd.cloudfront.net</InlineHighlight>. I would
+          like to carry over my custom domain so that requires some
           reconfiguration. There are two kinds of records that I'll need to add
           in my domain provider, Namecheap.
         </Paragraph>
@@ -1284,8 +1281,9 @@ const MigratingToAWS = () => {
             domain. The certificate already covers both.
           </TextListItem>
           <TextListItem>
-            <InlineHighlight>canonical_host</InlineHighlight> - only one of them
-            serves the site. The other redirects to it.
+            <InlineHighlight>canonical_host</InlineHighlight> - the main
+            address. Only this one serves the site, and the other redirects to
+            it.
           </TextListItem>
           <TextListItem>
             No <InlineHighlight>noindex</InlineHighlight>, so search engines can
@@ -1295,37 +1293,42 @@ const MigratingToAWS = () => {
           </TextListItem>
         </TextList>
 
-        <SubSectionHeading>Redirecting the Bare Domain</SubSectionHeading>
+        <SubSectionHeading>Redirecting the Domain</SubSectionHeading>
 
         <Paragraph>
           On Netlify, <InlineHighlight>heyitsmeharv.com</InlineHighlight>{" "}
           redirected to <InlineHighlight>www</InlineHighlight>, and I wanted to
-          keep that. Serving the same site on two addresses would split search
-          rankings and analytics between them. The routing function already runs
-          on every request, so it might as well do the redirect too. Terraform
-          puts the host name in as the first line of the function:
+          keep that. If both addresses showed the site, Google could treat them
+          as two copies of the same site and split the search ranking between
+          them, and my analytics would be split too. So one address has to be
+          the main one.
         </Paragraph>
 
-        <CodeBlockWithCopy compact code={canonicalHostCode} />
-
         <Paragraph>
-          Beta passes nothing, so its line is{" "}
-          <InlineHighlight>var CANONICAL_HOST = null;</InlineHighlight> and the
-          function behaves exactly as before. On live, any request for a
-          different host gets a 301 to the same path on{" "}
-          <InlineHighlight>www</InlineHighlight>, before anything else happens:
+          I use a CloudFront Function that runs on every request to handle the
+          page routing, so I added the redirect to that.
         </Paragraph>
 
-        <CodeBlockWithCopy compact code={canonicalRedirect} />
+        <CodeBlockWithCopy compact code={wwwRedirect} />
 
         <Paragraph>
-          CloudFront Functions get the query string as an object, so a small
-          helper puts it back together. Without it, a link with tracking
-          parameters on the bare domain would lose them on the way to{" "}
-          <InlineHighlight>www</InlineHighlight>. The distribution's own{" "}
-          <InlineHighlight>cloudfront.net</InlineHighlight> address is a
-          different host too, so it also redirects, and there's only ever one
-          address serving the site:
+          On live, Terraform sets{" "}
+          <InlineHighlight>CANONICAL_HOST</InlineHighlight> to{" "}
+          <InlineHighlight>www.heyitsmeharv.com</InlineHighlight> when it
+          creates the function. If a request comes in for any other address, the
+          function doesn't serve the page. It sends back a 301, which tells the
+          browser (and Google) that the page has been moved, and points it at
+          the same page on <InlineHighlight>www</InlineHighlight>. On beta it's
+          set to <InlineHighlight>null</InlineHighlight>, so the check is
+          skipped.
+        </Paragraph>
+
+        <Paragraph>
+          Any parameters are also kept - anything after{" "}
+          <InlineHighlight>?</InlineHighlight> in the address, so nothing gets
+          lost. The distribution's own{" "}
+          <InlineHighlight>cloudfront.net</InlineHighlight> address counts as a
+          different address too, so that redirects as well:
         </Paragraph>
 
         <CodeBlockWithCopy compact code={canonicalRedirectTest} />
@@ -1334,8 +1337,8 @@ const MigratingToAWS = () => {
 
         <Paragraph>
           The site calls three of my APIs from the browser: likes, analytics and
-          the contact form, all of which I want to avoid testing showing up in
-          the analytics. Without that change, the APIs only accept requests from{" "}
+          the contact form, all of which I don't want the beta environment being
+          able to change any of them. The APIs only accept requests from{" "}
           <InlineHighlight>www.heyitsmeharv.com</InlineHighlight>, so on beta
           every call would fail with a CORS error.
         </Paragraph>
@@ -1377,21 +1380,17 @@ const MigratingToAWS = () => {
         <SectionHeading>Building the Pipeline</SectionHeading>
 
         <Paragraph>
-          Each step above is a stage in one CodePipeline. I didn't want one big
-          CodeBuild job doing everything, so every stage that does any work has
-          its own CodeBuild project with its own IAM role, and each role can
-          only touch what its stage needs. Only the build can write the{" "}
+          Every stage that does any work has its own CodeBuild project with its
+          own IAM role, and each role can only touch what its stage needs. Only
+          the build can write the{" "}
           <InlineHighlight>BuildArtifact</InlineHighlight>, and beta and live
           each have their own deploy project that can only write to its own
           bucket, so a beta deploy can't touch live. It also means every step
           gets its own CloudWatch log group, kept for 30 days, so when something
-          fails I know exactly where to look.
+          fails I can look through the logs and check why.
         </Paragraph>
 
-        <Paragraph>
-          This is what it looks like in the console after its first successful
-          run:
-        </Paragraph>
+        <Paragraph>Here is an example of a successful run:</Paragraph>
 
         <PostImage
           src={pipelineRun}
@@ -1407,33 +1406,39 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={githubConnectionCode} />
 
         <Paragraph>
-          Terraform can create the connection, but it can't finish it. It starts
-          as <InlineHighlight>Pending</InlineHighlight>, and someone has to sign
-          in to GitHub once to approve it. I only gave it access to this one
-          repository. After that, the connection shows as{" "}
-          <InlineHighlight>Available</InlineHighlight>:
+          Terraform can create the connection, but I'll need to authorise it in
+          GitHub. It shows as <InlineHighlight>Pending</InlineHighlight>.
         </Paragraph>
 
         <PostImage
-          src={githubConnection}
+          src={githubConnectionPending}
+          alt="The my-portfolio GitHub connection showing as Pending in the Developer Tools Connections page"
+        />
+
+        <Paragraph>
+          Once it's been approved in GitHub (grant access to the repository) it
+          should show as <InlineHighlight>Available</InlineHighlight>:
+        </Paragraph>
+
+        <PostImage
+          src={githubConnectionAvailable}
           alt="The my-portfolio GitHub connection showing as Available in the Developer Tools Connections page"
         />
 
         <Paragraph>
           CodePipeline needs somewhere to keep each run's artifacts, so it has
           its own private bucket. A lifecycle rule deletes everything after 30
-          days, including the release copies covered further down:
+          days.
         </Paragraph>
 
         <CodeBlockWithCopy compact code={artifactBucket} />
 
         <Paragraph>
-          I went with a V2 pipeline, which only charges for the minutes its
-          actions run, with the first 100 minutes each month free. The trigger
-          starts it on every push to <InlineHighlight>master</InlineHighlight>,
-          except pushes that only change{" "}
-          <InlineHighlight>infra/</InlineHighlight>, because I'd rather
-          infrastructure changes go through Terraform than the pipeline:
+          The trigger starts it on every push to{" "}
+          <InlineHighlight>master</InlineHighlight>, except pushes that only
+          change <InlineHighlight>infra/</InlineHighlight>, because I'd rather
+          infrastructure changes go through my CLI for now rather than the
+          pipeline:
         </Paragraph>
 
         <CodeBlockWithCopy compact code={pipelineSource} />
@@ -1441,8 +1446,7 @@ const MigratingToAWS = () => {
         <TextList>
           <TextListItem>
             <InlineHighlight>OutputArtifactFormat = "CODE_ZIP"</InlineHighlight>{" "}
-            - the commit's files, zipped, without the Git history. Nothing later
-            needs the history.
+            - the commit's files zipped up.
           </TextListItem>
           <TextListItem>
             <InlineHighlight>namespace = "SourceVariables"</InlineHighlight> -
@@ -1503,8 +1507,7 @@ const MigratingToAWS = () => {
         <TextList>
           <TextListItem>
             <InlineHighlight>BUILD_GENERAL1_SMALL</InlineHighlight> - the
-            smallest build server. CodeBuild's free tier covers 100 minutes a
-            month on it, and a static site doesn't need more.
+            smallest build server.
           </TextListItem>
           <TextListItem>
             <InlineHighlight>amazonlinux-x86_64-standard:5.0</InlineHighlight> -
@@ -1544,19 +1547,6 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={deployBuildspec} />
 
         <Paragraph>
-          The order is what keeps the site working during a deploy. The new
-          JavaScript and CSS go up first. Vite puts a hash of each file's
-          contents in its name, so they don't replace anything that's in use.{" "}
-          <InlineHighlight>index.html</InlineHighlight> goes up last, so the
-          moment it changes, every file it points at is already there. The
-          second sync also deletes files that are no longer in the build, but it
-          skips <InlineHighlight>assets/</InlineHighlight>. Someone who opened
-          the site before the deploy may still load a lazy-loaded page from the
-          old build, and that file has to still exist. Old assets are a few
-          megabytes per deploy, which costs next to nothing to store.
-        </Paragraph>
-
-        <Paragraph>
           Each kind of file gets a different cache lifetime:
         </Paragraph>
 
@@ -1584,25 +1574,10 @@ const MigratingToAWS = () => {
           before CloudFront checks its cache, so every page on the site is
           cached as that one file. Invalidating it clears them all.{" "}
           <InlineHighlight>version.json</InlineHighlight> is invalidated so the
-          tests that follow see the new one. The first 1,000 invalidation paths
-          each month are free, and this uses two per deploy. The step waits for
-          the invalidation to finish, because otherwise the tests could run
-          against the old copy.
+          tests that follow see the new one.
         </Paragraph>
 
         <SubSectionHeading>Proving It Works</SubSectionHeading>
-
-        <Paragraph>
-          On a single-page app, a 200 from the home page doesn't prove much.
-          Every route returns <InlineHighlight>index.html</InlineHighlight> with
-          a 200, even if the JavaScript it needs is missing, or if CloudFront is
-          still serving last week's build. My first go at this was a shell
-          script that used <InlineHighlight>curl</InlineHighlight> to check a
-          few URLs. It worked, but it could only tell me the files were there,
-          not whether anything actually worked when you clicked on it. So I
-          swapped it for end-to-end tests with Playwright, which opens the site
-          in a real browser and uses it the way a visitor would.
-        </Paragraph>
 
         <Paragraph>
           The tests run as a second action in the Beta stage, straight after the
@@ -1653,33 +1628,13 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={versionTest} />
 
         <Paragraph>
-          There was one problem to solve before any of it could work. The
-          pipeline runs before my DNS points at CloudFront, so the browser can't
-          reach <InlineHighlight>beta.heyitsmeharv.com</InlineHighlight> by name
-          yet. Chromium has a{" "}
-          <InlineHighlight>--host-resolver-rules</InlineHighlight> flag that
-          sends a host name to a different address, so the browser connects to
-          the stage's own <InlineHighlight>cloudfront.net</InlineHighlight>{" "}
-          address but still asks for the real host name. The certificate and the
-          host name are still checked, as they would be for a visitor:
-        </Paragraph>
-
-        <CodeBlockWithCopy compact code={playwrightConfig} />
-
-        <Paragraph>
           The tests also block every request that isn't to the site itself, so a
           slow third-party script can't fail a deploy.{" "}
           <InlineHighlight>retries: 2</InlineHighlight> is there for the same
           reason, so a blip on the network gets another go.
         </Paragraph>
 
-        <Paragraph>
-          At first I had the same tests running on live as well, straight after
-          its deploy. Then I realised that was overkill. Live gets the exact
-          files beta has just tested, so clicking through everything a second
-          time wasn't going to find anything new, and it would make every run
-          longer. So the tests only run on beta, and live just deploys.
-        </Paragraph>
+        <CodeBlockWithCopy compact code={playwrightConfig} />
 
         <SubSectionHeading>
           Promoting to Live and Rolling Back
@@ -1690,8 +1645,8 @@ const MigratingToAWS = () => {
           stage for each, in order. Each gets its own deploy project, but they
           run the same buildspec. Beta sets{" "}
           <InlineHighlight>run_tests</InlineHighlight>, which adds the Test
-          action and needs the host name and CloudFront address to test against.
-          Live doesn't, and has a setting of its own instead:
+          action and needs the address to test against. Live doesn't, and has a
+          setting of its own instead:
         </Paragraph>
 
         <CodeBlockWithCopy compact code={deployTargets} />
@@ -1707,29 +1662,15 @@ const MigratingToAWS = () => {
           If the deploy fails on live, CodePipeline runs the stage again with
           the artifacts from the last run that got through it, so live goes back
           to the last good build on its own. Beta doesn't roll back. A failure
-          there just stops the pipeline before live is touched. The very first
-          run has nothing to roll back to, so I'll need to keep an eye on that
-          one.
-        </Paragraph>
-
-        <Paragraph>
-          Some bad releases will pass every check, like a typo in a post or a
-          broken layout. For those, the console has a{" "}
-          <Strong>Start rollback</Strong> button on the Live stage, which does
-          the same thing on demand. It's the closest thing to Netlify's
-          one-click rollback. It can only go back as far as the artifact
-          bucket's 30-day lifecycle rule, because that's where the old builds
-          live.
+          there just stops the pipeline before live is touched.
         </Paragraph>
 
         <SubSectionHeading>Notifications</SubSectionHeading>
 
         <Paragraph>
-          Netlify emailed me when a deploy failed. CodePipeline can send
-          notifications to an SNS topic, but its built-in notification rules
-          send the raw event as JSON, which isn't something I want to read in my
-          inbox. EventBridge sees the same events and can rewrite them before
-          they reach SNS, so the email arrives as plain text instead.
+          Netlify had the ability to send emails upon successful or failed
+          deployments. CodePipeline can send notifications to an SNS topic so
+          that's easily replicated.
         </Paragraph>
 
         <Paragraph>
@@ -1768,7 +1709,7 @@ const MigratingToAWS = () => {
           Cost was the thing I cared about most, and the whole setup is built
           around free tiers, so it should cost me nothing or close to it, the
           same as Netlify. For the next steps, it might be worth covering
-          porting to ECS with a load balancer and setting up x-ray tracing and
+          porting to ECS with a load balancer and setting up X-Ray tracing and
           canaries. Pending costs of course!
         </Paragraph>
 
