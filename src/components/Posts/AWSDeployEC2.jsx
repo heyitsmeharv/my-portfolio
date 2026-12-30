@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -18,10 +18,7 @@ import {
   HeaderIcon,
   PostImage,
 } from "../BlogLayout/BlogLayout";
-import {
-  ProjectArchitecture,
-  EngineeringDecisions,
-} from "../BlogLayout/ProjectExplanation";
+import {} from "../BlogLayout/ProjectExplanation";
 
 // typography
 import {

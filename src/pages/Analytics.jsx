@@ -1,4 +1,3 @@
-import React from "react";
 import { AnalyticsDashboard } from "@quiet-ly/analytics/dashboard";
 
 const endpoint = import.meta.env.VITE_QUIET_LY_ENDPOINT ?? "";

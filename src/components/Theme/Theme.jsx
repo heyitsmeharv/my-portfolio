@@ -1,4 +1,3 @@
-import React from "react";
 import styled from "styled-components";
 import { Analytics } from "../../helpers/analytics";
 
@@ -21,7 +20,7 @@ const ThemeButton = styled.button`
   }
 `;
 
-const Theme = ({ theme, toggleTheme }) => {
+const Theme = ({ toggleTheme }) => {
   const themes = [
     { name: "light", colour: "#fff", border: "#000" },
     { name: "dark", colour: "#000", border: "#fff" },

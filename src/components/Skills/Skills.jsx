@@ -1,16 +1,13 @@
-import React from "react";
 import styled from "styled-components";
 
 import SlideInBottom from "../../animations/SlideInBottom";
 import { skillsText, skillsListText, certsText } from "../../helpers/i18nText";
 import awscp from "../../resources/images/aws-certified-cloud-practitioner.png";
-import awssaa from "../../resources/images/aws-certified-solutions-architect-associate.png";
 
 import {
   AWSWhiteBackgroundSVG,
   GraphqlSVG,
   ReactjsSVG,
-  ExpressSVG,
   JavascriptSVG,
   TypeScriptSVG,
   NodejsSVG,
@@ -23,24 +20,13 @@ import {
   DockerSVG,
   GitHubSVG,
   GitSVG,
-  SassSVG,
-  StyledComponentsSVG,
-  HerokuSVG,
   CPlusPlusSVG,
   CSharpSVG,
-  ElectronJSSVG,
-  RaspberryPiSVG,
   JIRASVG,
   BitBucketSVG,
   ConfluenceSVG,
-  MaterialUISVG,
-  NetlifySVG,
-  SocketIOSVG,
   ServerlessSVG,
   TerraformSVG,
-  CypressSVG,
-  ESLintSVG,
-  PrettierSVG,
   BashSVG,
   AzureDevOpsSVG,
 } from "../../resources/styles/icons";

@@ -1,6 +1,6 @@
 # Runs once per deploy stage. Inputs: SourceArtifact (this file) and
 # BuildArtifact (the site). The pipeline sets BUCKET and DISTRIBUTION_ID.
-# The Playwright tests (e2e.yml) check the site once this has finished.
+# On beta, the Playwright tests (e2e.yml) check the site once this finishes.
 version: 0.2
 
 env:
@@ -32,7 +32,8 @@ phases:
         --cache-control "no-cache"
 
       # 4. Every route is served from /index.html, so this covers the whole
-      #    site. The wait means the tests that follow see the new build.
+      #    site. The wait means beta's tests see the new build, and the
+      #    success email only goes out once live is serving it.
       - >-
         INVALIDATION_ID=$(aws cloudfront create-invalidation
         --distribution-id "$DISTRIBUTION_ID"

@@ -138,13 +138,17 @@ export default function ConsentGate({ children }) {
         onAccept: () => {
           try {
             localStorage.setItem("consent", "accepted");
-          } catch {}
+          } catch {
+            // Storage can be blocked. The choice still applies for this visit.
+          }
           setConsent("accepted");
         },
         onDecline: () => {
           try {
             localStorage.setItem("consent", "declined");
-          } catch {}
+          } catch {
+            // Storage can be blocked. The choice still applies for this visit.
+          }
           setConsent("declined");
         },
       }),
@@ -173,13 +177,17 @@ export function ManageCookies() {
           Analytics.stop();
           try {
             localStorage.setItem("consent", "declined");
-          } catch {}
+          } catch {
+            // Storage can be blocked. The choice still applies for this visit.
+          }
           setGranted(false);
         } else {
           Analytics.start();
           try {
             localStorage.setItem("consent", "accepted");
-          } catch {}
+          } catch {
+            // Storage can be blocked. The choice still applies for this visit.
+          }
           setGranted(true);
         }
       },

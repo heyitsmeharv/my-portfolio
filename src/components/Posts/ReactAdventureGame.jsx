@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -84,12 +84,6 @@ const SubTitleSmall = styled.h1`
 const Text = styled.span`
   color: ${({ theme }) => theme.text};
   font-size: 2rem;
-`;
-
-const BoldText = styled.b`
-  color: ${({ theme }) => theme.text};
-  font-size: 2rem;
-  font-weight: bold;
 `;
 
 const StyledCodeSpan = styled.code`

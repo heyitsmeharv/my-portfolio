@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -24,7 +24,6 @@ import {
 import {
   ProjectArchitecture,
   EngineeringDecisions,
-  ProjectChallenges,
   ProjectNextSteps,
 } from "../BlogLayout/ProjectExplanation";
 

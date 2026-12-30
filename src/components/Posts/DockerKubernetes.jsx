@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -53,26 +53,11 @@ import nodeApiRedisPng from "../../resources/images/blog/DockerKubernetes/node-a
 import dockerTaggingPng from "../../resources/images/blog/DockerKubernetes/docker-tagging.png";
 import dockerTaggingCliPng from "../../resources/images/blog/DockerKubernetes/docker-tagging-cli.png";
 
-const dockerDocs = "https://docs.docker.com/";
 const dockerInstallation = "https://docs.docker.com/get-started/get-docker/";
 
-const k8sDocs = "https://kubernetes.io/docs/home/";
-const k8sOverview = "https://kubernetes.io/docs/concepts/overview/";
 const k8sKubectl =
   "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/";
 const k8sMinikube = "https://kubernetes.io/docs/tutorials/hello-minikube/";
-const k8sDeployments =
-  "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/";
-const k8sServices =
-  "https://kubernetes.io/docs/concepts/services-networking/service/";
-const k8sConfigMaps =
-  "https://kubernetes.io/docs/concepts/configuration/configmap/";
-const k8sSecrets = "https://kubernetes.io/docs/concepts/configuration/secret/";
-const k8sDebug = "https://kubernetes.io/docs/tasks/debug/";
-
-const playgroundRepo =
-  "https://github.com/heyitsmeharv/docker-k8s-virtual-shell";
-
 // const verifyDocker = `docker version`;
 // const helloContainer = `docker run --rm -it alpine sh`;
 // const insideContainer = `# inside the container

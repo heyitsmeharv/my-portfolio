@@ -1,14 +1,10 @@
-import React from "react";
-
 // components
 import { SocialMediaButton } from "../SocialMediaButtons/SocialMediaButtons";
 import { Analytics } from "../../helpers/analytics";
 
 // icons
 import {
-  StyledFacebookCircle,
   StyledLinkedinSquare,
-  StyledTwitter,
   StyledGithub,
 } from "../../resources/styles/icons";
 
@@ -40,6 +36,7 @@ const SocialMedia = () => {
           >
             <a
               target="_blank"
+              rel="noreferrer"
               href={button.link}
               onClick={() =>
                 Analytics.track("social_link_clicked", {

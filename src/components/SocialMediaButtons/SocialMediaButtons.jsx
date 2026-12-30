@@ -1,5 +1,5 @@
-import styled, { css, keyframes } from "styled-components";
-import { motion, AnimatePresence } from "motion/react";
+import styled, { css } from "styled-components";
+import { motion } from "motion/react";
 import { size } from "../../helpers/breakpoints";
 
 import {

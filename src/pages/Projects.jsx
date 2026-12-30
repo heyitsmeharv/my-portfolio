@@ -37,12 +37,6 @@ const Container = styled.div`
   }
 `;
 
-const PageHeading = styled.h1`
-  max-width: 1200px;
-  margin: 0 auto 2.4rem;
-  font-size: clamp(3rem, 4vw, 4rem);
-`;
-
 const FilterBar = styled.div`
   display: flex;
   flex-wrap: wrap;

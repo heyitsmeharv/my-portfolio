@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -42,18 +42,8 @@ import {
 // icons
 import { DockerSVG, KubernetesSVG } from "../../resources/styles/icons";
 
-const k8sDocs = "https://kubernetes.io/docs/home/";
 const k8sPodSecurityDocs =
   "https://kubernetes.io/docs/concepts/security/pod-security-standards/";
-const k8sStatefulSetDocs =
-  "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/";
-const k8sPVCDocs =
-  "https://kubernetes.io/docs/concepts/storage/persistent-volumes/";
-const k8sNamespacesDocs =
-  "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/";
-const k8sResourceQuotaDocs =
-  "https://kubernetes.io/docs/concepts/policy/resource-quotas/";
-
 // ─── Security ────────────────────────────────────────────────────────────────
 
 const k8sPssNamespaceLabels = `# Apply Pod Security Admission labels to the demo namespace

@@ -1,10 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import styled from "styled-components";
 import hdate from "human-date";
 
 import CommentBox from "./CommentBox";
-
-import Loader from "../Loader/Loader";
 
 // helpers
 import { comment, commentText } from "../../helpers/i18nText";

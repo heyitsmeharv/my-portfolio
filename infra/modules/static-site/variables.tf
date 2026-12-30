@@ -45,7 +45,7 @@ variable "flat_rate_plan" {
 
 variable "rate_limit" {
   type        = number
-  description = "With flat_rate_plan, the most requests one IP address can make in 5 minutes before WAF blocks it. Requests under /assets/ don't count."
+  description = "With flat_rate_plan, the most requests one IP address can make in 5 minutes before WAF blocks it. Every request counts, including assets."
   default     = 1000
 }
 

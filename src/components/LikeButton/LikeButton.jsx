@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { motion, useAnimation } from "motion/react";
 import { HeartFill } from "@styled-icons/bootstrap/HeartFill";

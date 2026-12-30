@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -25,17 +25,12 @@ import {
 import {
   PageTitle,
   SectionHeading,
-  SubSectionHeading,
   Paragraph,
   Strong,
   Italic,
-  TextLink,
   TextList,
   TextListItem,
   InlineHighlight,
-  IndentedTextList,
-  IndentedTextListItem,
-  TertiaryHeading,
 } from "../Typography/Typography";
 
 // icons

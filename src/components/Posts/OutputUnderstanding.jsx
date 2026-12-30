@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -8,7 +8,6 @@ import { Analytics } from "../../helpers/analytics";
 import SlideInBottom from "../../animations/SlideInBottom";
 
 // components
-import Banner from "../Banner/Banner";
 
 // layout
 import {
@@ -22,12 +21,8 @@ import {
 import {
   PageTitle,
   SectionHeading,
-  TertiaryHeading,
   Paragraph,
   Strong,
-  TextList,
-  TextListItem,
-  InlineHighlight,
   Strike,
 } from "../Typography/Typography";
 

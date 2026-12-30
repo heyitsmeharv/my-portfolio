@@ -1,17 +1,13 @@
-// End-to-end tests, in a real browser. The pipeline runs them straight after
-// each deploy, and a failure on live rolls it back. Locally, they run against
-// vite preview.
-//
-// Live skips the @beta-only tests. Pressing send on the contact form is only
-// safe on beta, because beta never calls the APIs.
+// End-to-end tests, in a real browser. The pipeline runs them against beta,
+// straight after it's deployed, and a failure stops live being deployed.
+// Locally, they run against vite preview.
 import { expect, test } from "@playwright/test";
 
 const { COMMIT_ID } = process.env;
 
 const posts = (page) => page.getByRole("link", { name: /^Read more:/ });
 
-// Only the site itself is loaded. That keeps test visits out of the
-// analytics on live, and stops a slow third party from failing a deploy.
+// Only the site itself is loaded, so a slow third party can't fail a deploy.
 test.beforeEach(async ({ page, baseURL }) => {
   const site = new URL(baseURL).host;
   await page.route("**/*", (route) =>
@@ -156,7 +152,7 @@ test.describe("settings", () => {
   });
 });
 
-test.describe("contact form", { tag: "@beta-only" }, () => {
+test.describe("contact form", () => {
   test("opens, says it only sends from live, and closes", async ({ page }) => {
     await page.goto("/");
     await page

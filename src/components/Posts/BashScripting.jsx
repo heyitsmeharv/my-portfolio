@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -23,14 +23,12 @@ import {
   PageTitle,
   SectionHeading,
   SubSectionHeading,
-  TertiaryHeading,
   Paragraph,
   Strong,
   InlineHighlight,
   TextLink,
   TextList,
   TextListItem,
-  IndentedTextListItem,
 } from "../Typography/Typography";
 
 // icons
@@ -96,8 +94,6 @@ import {
   bashDebugMode3,
   bashTrapDebug,
   bashWildcardsText,
-  bashHandlingExpectedFailures,
-  bashHandlingExpectedFailures2,
   bashLoggingDebugOutput,
   bashLoggingDebugOutput2,
   bashNullGlob,
@@ -139,16 +135,6 @@ import {
 
 const PostContainer = styled(BasePostContainer)`
   animation: ${SlideInBottom} 0.5s forwards;
-`;
-
-const TocColumns = styled.div`
-  display: flex;
-  justify-content: space-evenly;
-  gap: 2rem;
-
-  @media only screen and (max-width: 700px) {
-    flex-direction: column;
-  }
 `;
 
 const BashScripting = () => {

@@ -82,14 +82,14 @@ module "pipeline" {
 
   deploy_targets = [
     {
-      name                = "beta"
-      bucket_name         = module.site_beta.bucket_name
-      bucket_arn          = module.site_beta.bucket_arn
-      distribution_id     = module.site_beta.distribution_id
-      distribution_arn    = module.site_beta.distribution_arn
-      cloudfront_domain   = module.site_beta.domain_name
-      site_host           = "beta.${var.domain_name}"
-      run_beta_only_tests = true
+      name              = "beta"
+      bucket_name       = module.site_beta.bucket_name
+      bucket_arn        = module.site_beta.bucket_arn
+      distribution_id   = module.site_beta.distribution_id
+      distribution_arn  = module.site_beta.distribution_arn
+      run_tests         = true
+      site_host         = "beta.${var.domain_name}"
+      cloudfront_domain = module.site_beta.domain_name
     },
     {
       name                = "live"
@@ -97,8 +97,6 @@ module "pipeline" {
       bucket_arn          = module.site_live.bucket_arn
       distribution_id     = module.site_live.distribution_id
       distribution_arn    = module.site_live.distribution_arn
-      cloudfront_domain   = module.site_live.domain_name
-      site_host           = "www.${var.domain_name}"
       rollback_on_failure = true
     },
   ]

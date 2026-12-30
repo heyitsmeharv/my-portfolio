@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -220,11 +220,13 @@ const ContactMe = ({ language, source, onClose }) => {
     }
   }, [open]);
 
-  /* Escape key dismissal */
+  /* Escape key dismissal. Calls the latest handleClose through a ref, so the
+     listener is only re-added when the dialog opens or closes. */
+  const handleCloseRef = useRef(null);
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") handleCloseRef.current?.();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -244,6 +246,7 @@ const ContactMe = ({ language, source, onClose }) => {
     setList([]);
     handleOnReset();
   };
+  handleCloseRef.current = handleClose;
 
   const handleOnReset = () => {
     setName("");

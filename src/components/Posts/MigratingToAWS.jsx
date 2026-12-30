@@ -50,6 +50,7 @@ import Banner from "../Banner/Banner";
 import dnsValidationRecords from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_dns_update.png";
 import githubConnection from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_github_connection_2.png";
 import snsSubscribe from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_sns_subscription.png";
+import pipelineRun from "../../resources/images/blog/MigratingToAWS/migrating_to_aws_pipeline.png";
 
 const PostContainer = styled(BasePostContainer)`
   animation: ${SlideInBottom} 0.5s forwards;
@@ -65,8 +66,8 @@ const pipelineFlow = `[gh] 1. GitHub: push to master
         [beta] 6. Beta
           [beta-deploy] Deploy: sync to the beta bucket, invalidate, then Playwright tests
           [live] 7. Live
-            [live-deploy] Deploy: the same BuildArtifact to the live bucket, then Playwright tests
-            [live-rollback] Roll back on failure
+            [live-deploy] Deploy: the same BuildArtifact to the live bucket
+            [live-rollback] Roll back if the deploy fails
             [notification] Notify: email when the run succeeds or fails`;
 
 const certificateModule = `provider "aws" {
@@ -273,27 +274,6 @@ const webAcl = `resource "aws_wafv2_web_acl" "site" {
         limit                 = 1000
         evaluation_window_sec = 300
         aggregate_key_type    = "IP"
-
-        # Only count requests outside /assets/.
-        scope_down_statement {
-          not_statement {
-            statement {
-              byte_match_statement {
-                search_string         = "/assets/"
-                positional_constraint = "STARTS_WITH"
-
-                field_to_match {
-                  uri_path {}
-                }
-
-                text_transformation {
-                  priority = 0
-                  type     = "NONE"
-                }
-              }
-            }
-          }
-        }
       }
     }
 
@@ -563,28 +543,30 @@ const deployBuildspec = `- cd "$CODEBUILD_SRC_DIR_BuildArtifact"
 - aws cloudfront wait invalidation-completed
     --distribution-id "$DISTRIBUTION_ID" --id "$INVALIDATION_ID"`;
 
-const testAction = `action {
-  name      = "Test"
-  category  = "Test"
-  provider  = "CodeBuild"
-  run_order = 2
+const testAction = `dynamic "action" {
+  for_each = stage.value.run_tests ? [1] : []
 
-  configuration = {
-    ProjectName = aws_codebuild_project.this["e2e"].name
-    EnvironmentVariables = jsonencode([
-      { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
-      { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
-      { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
-      { name = "SKIP_BETA_ONLY", value = tostring(!stage.value.run_beta_only_tests), type = "PLAINTEXT" },
-    ])
+  content {
+    name      = "Test"
+    category  = "Test"
+    provider  = "CodeBuild"
+    run_order = 2
+
+    configuration = {
+      ProjectName = aws_codebuild_project.this["e2e"].name
+      EnvironmentVariables = jsonencode([
+        { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
+        { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
+        { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
+      ])
+    }
   }
 }`;
 
-const playwrightConfig = `const { SITE_HOST, CLOUDFRONT_DOMAIN, SKIP_BETA_ONLY } = process.env;
+const playwrightConfig = `const { SITE_HOST, CLOUDFRONT_DOMAIN } = process.env;
 
 export default defineConfig({
   testDir: "tests",
-  grepInvert: SKIP_BETA_ONLY === "true" ? /@beta-only/ : undefined,
   retries: 2,
   use: {
     baseURL: \`https://\${SITE_HOST}\`,
@@ -603,33 +585,22 @@ const versionTest = `test("version.json is this build, not an older cached one",
   expect((await response.json()).commit).toBe(COMMIT_ID);
 });`;
 
-const contactTest = `test.describe("contact form", { tag: "@beta-only" }, () => {
-  test("opens, says it only sends from live, and closes", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: "Get in Touch", exact: true }).first().click();
-
-    const dialog = page.getByRole("dialog");
-    const send = dialog.getByRole("button", { name: "SEND MESSAGE" });
-    await expect(send).toBeDisabled();
-
-    // ...fill in the name, email and message
-
-    await expect(send).toBeEnabled();
-    await send.click();
-    await expect(
-      dialog.getByText("The contact form only sends messages from www.heyitsmeharv.com."),
-    ).toBeVisible();
-  });
-});`;
-
-const liveTarget = `{
-  name                = "live"
-  bucket_name         = module.site_live.bucket_name
-  distribution_id     = module.site_live.distribution_id
-  cloudfront_domain   = module.site_live.domain_name
-  site_host           = "www.heyitsmeharv.com"
-  rollback_on_failure = true
-}`;
+const deployTargets = `deploy_targets = [
+  {
+    name              = "beta"
+    bucket_name       = module.site_beta.bucket_name
+    distribution_id   = module.site_beta.distribution_id
+    run_tests         = true
+    site_host         = "beta.heyitsmeharv.com"
+    cloudfront_domain = module.site_beta.domain_name
+  },
+  {
+    name                = "live"
+    bucket_name         = module.site_live.bucket_name
+    distribution_id     = module.site_live.distribution_id
+    rollback_on_failure = true
+  },
+]`;
 
 const rollbackBlock = `dynamic "on_failure" {
   for_each = stage.value.rollback_on_failure ? [1] : []
@@ -856,11 +827,10 @@ const MigratingToAWS = () => {
         <SubSectionHeading>Step 7: Live</SubSectionHeading>
         <Paragraph>
           The same <InlineHighlight>BuildArtifact</InlineHighlight> is deployed
-          to the live bucket the same way, and the same tests run against the
-          live site, apart from the contact form, which would send me a real
-          email. If they fail, CodePipeline rolls the stage back by redeploying
-          the files from the last run that succeeded, which is my replacement
-          for Netlify's rollback.
+          to the live bucket the same way. There are no tests here, because beta
+          has just tested this exact build. If the deploy fails, CodePipeline
+          rolls the stage back by redeploying the files from the last run that
+          succeeded, which is my replacement for Netlify's rollback.
         </Paragraph>
         <Paragraph>
           Finally, I get an email. A successful run sends one when it finishes,
@@ -1259,13 +1229,18 @@ const MigratingToAWS = () => {
             <InlineHighlight>rate-limit</InlineHighlight> - blocks any single IP
             address that makes more than 1,000 requests in 5 minutes. Opening
             one page fires off dozens of requests for the JavaScript, CSS and
-            images, so at first a few busy visits could have added up quickly.
-            Vite puts all of those files under{" "}
-            <InlineHighlight>/assets/</InlineHighlight>, so the{" "}
-            <InlineHighlight>scope_down_statement</InlineHighlight> leaves them
-            out, and only requests for the pages themselves count. That makes
-            the limit roughly 1,000 page loads, which only something automated
-            should ever hit.
+            images, so I wanted to leave out everything under{" "}
+            <InlineHighlight>/assets/</InlineHighlight> and only count the
+            pages. I added a{" "}
+            <InlineHighlight>scope_down_statement</InlineHighlight> to do that,
+            and the apply failed with{" "}
+            <InlineHighlight>
+              WAFFeatureNotIncludedInPricingPlanException
+            </InlineHighlight>
+            . The Free plan doesn't allow it, so every request counts. After the
+            first visit the browser caches those files, though, so 1,000 is
+            still plenty for a real person and should only catch something
+            automated.
           </TextListItem>
           <TextListItem>
             <InlineHighlight>aws-ip-reputation</InlineHighlight> - AWS's own
@@ -1412,6 +1387,16 @@ const MigratingToAWS = () => {
           gets its own CloudWatch log group, kept for 30 days, so when something
           fails I know exactly where to look.
         </Paragraph>
+
+        <Paragraph>
+          This is what it looks like in the console after its first successful
+          run:
+        </Paragraph>
+
+        <PostImage
+          src={pipelineRun}
+          alt="The my-portfolio pipeline in the CodePipeline console with every stage succeeded: Source, Test and Scan, Build, Beta deploy and test, then Live deploy"
+        />
 
         <SubSectionHeading>Source</SubSectionHeading>
 
@@ -1620,8 +1605,8 @@ const MigratingToAWS = () => {
         </Paragraph>
 
         <Paragraph>
-          The tests run as a second action in each deploy stage, straight after
-          the deploy. If they fail, the stage fails:
+          The tests run as a second action in the Beta stage, straight after the
+          deploy. If they fail, the stage fails and live is never touched:
         </Paragraph>
 
         <CodeBlockWithCopy compact code={testAction} />
@@ -1668,10 +1653,10 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={versionTest} />
 
         <Paragraph>
-          There was one problem to solve before any of it could work. The first
-          live deploy happens before my domain points at CloudFront, so{" "}
-          <InlineHighlight>www.heyitsmeharv.com</InlineHighlight> would still
-          open the Netlify site. Chromium has a{" "}
+          There was one problem to solve before any of it could work. The
+          pipeline runs before my DNS points at CloudFront, so the browser can't
+          reach <InlineHighlight>beta.heyitsmeharv.com</InlineHighlight> by name
+          yet. Chromium has a{" "}
           <InlineHighlight>--host-resolver-rules</InlineHighlight> flag that
           sends a host name to a different address, so the browser connects to
           the stage's own <InlineHighlight>cloudfront.net</InlineHighlight>{" "}
@@ -1682,22 +1667,19 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={playwrightConfig} />
 
         <Paragraph>
-          The tests also block every request that isn't to the site itself. That
-          keeps the test visits out of my analytics on live, and means a slow
-          third-party script can't fail a deploy and roll live back.{" "}
+          The tests also block every request that isn't to the site itself, so a
+          slow third-party script can't fail a deploy.{" "}
           <InlineHighlight>retries: 2</InlineHighlight> is there for the same
           reason, so a blip on the network gets another go.
         </Paragraph>
 
         <Paragraph>
-          Live runs the same tests with one exception. Pressing send on the
-          contact form is fine on beta, because beta never calls the APIs, but
-          on live it would send me a real email after every deploy. So that test
-          is tagged <InlineHighlight>@beta-only</InlineHighlight>, and live sets{" "}
-          <InlineHighlight>SKIP_BETA_ONLY</InlineHighlight> to leave it out:
+          At first I had the same tests running on live as well, straight after
+          its deploy. Then I realised that was overkill. Live gets the exact
+          files beta has just tested, so clicking through everything a second
+          time wasn't going to find anything new, and it would make every run
+          longer. So the tests only run on beta, and live just deploys.
         </Paragraph>
-
-        <CodeBlockWithCopy compact code={contactTest} />
 
         <SubSectionHeading>
           Promoting to Live and Rolling Back
@@ -1705,13 +1687,14 @@ const MigratingToAWS = () => {
 
         <Paragraph>
           Beta and live are both entries in one list, and the pipeline creates a
-          stage for each, in order. Live gets its own deploy project but runs
-          the same buildspec and the same tests. Beta sets{" "}
-          <InlineHighlight>run_beta_only_tests</InlineHighlight> and live
-          doesn't, and live has one extra setting:
+          stage for each, in order. Each gets its own deploy project, but they
+          run the same buildspec. Beta sets{" "}
+          <InlineHighlight>run_tests</InlineHighlight>, which adds the Test
+          action and needs the host name and CloudFront address to test against.
+          Live doesn't, and has a setting of its own instead:
         </Paragraph>
 
-        <CodeBlockWithCopy compact code={liveTarget} />
+        <CodeBlockWithCopy compact code={deployTargets} />
 
         <Paragraph>
           <InlineHighlight>rollback_on_failure</InlineHighlight> adds an{" "}
@@ -1721,12 +1704,12 @@ const MigratingToAWS = () => {
         <CodeBlockWithCopy compact code={rollbackBlock} />
 
         <Paragraph>
-          If the deploy or any of the tests fail on live, CodePipeline runs the
-          stage again with the artifacts from the last run that got through it.
-          That's the last build that passed its checks on live, so live goes
-          back to it on its own. Beta doesn't roll back. A failure there just
-          stops the pipeline before live is touched. The very first run has
-          nothing to roll back to, so I'll need to keep an eye on that one.
+          If the deploy fails on live, CodePipeline runs the stage again with
+          the artifacts from the last run that got through it, so live goes back
+          to the last good build on its own. Beta doesn't roll back. A failure
+          there just stops the pipeline before live is touched. The very first
+          run has nothing to roll back to, so I'll need to keep an eye on that
+          one.
         </Paragraph>
 
         <Paragraph>
@@ -1777,7 +1760,7 @@ const MigratingToAWS = () => {
           So that's it. My portfolio is now built and deployed by my own
           pipeline in AWS rather than Netlify. Every push to master gets tested
           and scanned, built once, deployed to beta and checked, and only then
-          goes to live. If live fails its checks, it rolls back on its own, and
+          goes to live. If the live deploy fails, it rolls back on its own, and
           I get an email either way.
         </Paragraph>
 

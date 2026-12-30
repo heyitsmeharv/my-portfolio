@@ -1,4 +1,3 @@
-import React from "react";
 import styled from "styled-components";
 
 const StyledTable = styled.table`
@@ -22,7 +21,7 @@ const StyledTableData = styled.td`
   padding: 2rem;
 `;
 
-const Table = ({ columns, data, categoryValues }) => {
+const Table = ({ columns, data }) => {
   const renderTableHeader = () => {
     return (
       <tr>

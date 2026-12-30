@@ -88,7 +88,7 @@ console.log(sum); // 15
 export const objects = `console.log(typeof({})); // object
 console.log(typeof([])); // object
 console.log(typeof(new Date())); // object
-console.log(typeof(/\d+/)); // object
+console.log(typeof(/\\d+/)); // object
 console.log(typeof(Math)); // object
 `;
 
@@ -587,17 +587,17 @@ export const bashLoopExample = `#!/bin/bash
 SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
 
 read -p "Enter directory to clean (default: script directory): " dir
-dir=\${dir:-\$SCRIPT_DIR}
+dir=\${dir:-$SCRIPT_DIR}
 
 read -p "Delete files older than how many days? " days
 
-if [ ! -d "\$dir" ]; then
-  echo "Directory not found: \$dir"
+if [ ! -d "$dir" ]; then
+  echo "Directory not found: $dir"
   exit 1
 fi
 
-echo "Cleaning up \$dir..."
-find "\$dir" -type f -mtime +\$days -exec rm -v {} \\;
+echo "Cleaning up $dir..."
+find "$dir" -type f -mtime +$days -exec rm -v {} \\;
 
 echo "Cleanup complete."`;
 export const bashFunctions = `greet() {
@@ -752,7 +752,7 @@ if (( \${#files[@]} == 0 )); then
 fi
 
 # Create tar.gz
-tar -czf "$ARCHIVE_PATH" -C "/" "\${files[@]/#\//}"  # preserve paths
+tar -czf "$ARCHIVE_PATH" -C "/" "\${files[@]/#\\//}"  # preserve paths
 logf INFO "Archived \${#files[@]} files."
 
 # Optional: remove originals after successful archive
@@ -801,7 +801,7 @@ export const bashCleaningCSVData2 = `cat users.csv \
   | sed 's/@example$/@example.com/' \
   | awk -F, 'NR>1 {print $2 " <" $3 ">"}'
 `;
-export const bashCleaningCSVDataText = `awk -F, 'NR>1 \{print $2 " <" $3 ">"}'`;
+export const bashCleaningCSVDataText = `awk -F, 'NR>1 {print $2 " <" $3 ">"}'`;
 export const bashCleaningCSVData3 = `Adam Harvey <adam@example.com>
 Jane Doe <jane@example.com>`;
 export const bashPing = `ping google.com`;

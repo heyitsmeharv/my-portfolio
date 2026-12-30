@@ -3,17 +3,16 @@ import { defineConfig, devices } from "@playwright/test";
 // In the pipeline, SITE_HOST and CLOUDFRONT_DOMAIN are set and the tests run
 // against the site that was just deployed. Chromium is told to connect to the
 // cloudfront.net address for SITE_HOST, so the certificate and host are still
-// checked, and it works before DNS points at CloudFront. SKIP_BETA_ONLY is set
-// on live. Locally, it tests whatever vite preview is serving from dist/.
-const { SITE_HOST, CLOUDFRONT_DOMAIN, SKIP_BETA_ONLY, CI } = process.env;
+// checked, and it works before DNS points at CloudFront. Locally, it tests
+// whatever vite preview is serving from dist/.
+const { SITE_HOST, CLOUDFRONT_DOMAIN, CI } = process.env;
 const deployed = Boolean(SITE_HOST && CLOUDFRONT_DOMAIN);
 
 export default defineConfig({
   testDir: "tests",
   testMatch: "**/*.spec.js",
-  grepInvert: SKIP_BETA_ONLY === "true" ? /@beta-only/ : undefined,
   forbidOnly: Boolean(CI),
-  // A blip on the network shouldn't fail the stage and, on live, roll back.
+  // A blip on the network shouldn't fail the stage.
   retries: CI ? 2 : 0,
   reporter: CI ? "list" : "html",
   use: {

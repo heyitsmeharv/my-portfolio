@@ -17,8 +17,8 @@ resource "aws_wafv2_web_acl" "site" {
   }
 
   # Blocks any single IP address that sends more than var.rate_limit requests
-  # in 5 minutes. Files under /assets/ (the hashed JS, CSS and images) don't
-  # count, so only pages and other files do. A normal visit is a handful.
+  # in 5 minutes. Every request counts, assets included. The Free plan doesn't
+  # allow a scope-down statement, so /assets/ can't be left out.
   rule {
     name     = "rate-limit"
     priority = 0
@@ -32,26 +32,6 @@ resource "aws_wafv2_web_acl" "site" {
         limit                 = var.rate_limit
         evaluation_window_sec = 300
         aggregate_key_type    = "IP"
-
-        scope_down_statement {
-          not_statement {
-            statement {
-              byte_match_statement {
-                search_string         = "/assets/"
-                positional_constraint = "STARTS_WITH"
-
-                field_to_match {
-                  uri_path {}
-                }
-
-                text_transformation {
-                  priority = 0
-                  type     = "NONE"
-                }
-              }
-            }
-          }
-        }
       }
     }
 

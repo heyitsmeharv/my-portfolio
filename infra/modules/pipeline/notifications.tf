@@ -31,7 +31,10 @@ resource "aws_cloudwatch_event_target" "pipeline" {
   arn  = aws_sns_topic.pipeline.arn
 
   input_transformer {
-    input_paths    = each.value.input_paths
-    input_template = each.value.message
+    input_paths = each.value.input_paths
+    # Plain text has to be quoted, and a multi-line message needs each line
+    # quoted on its own line. One quoted string arrives with its quotes and
+    # its \n characters showing.
+    input_template = join("\n", [for line in each.value.lines : "\"${line}\""])
   }
 }

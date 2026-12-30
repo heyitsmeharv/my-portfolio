@@ -1,7 +1,6 @@
 // https://aws-icons.com/icons/iam-identity-center
 // https://www.svgrepo.com
 
-import React from "react";
 import styled from "styled-components";
 
 import { FacebookCircle } from "@styled-icons/boxicons-logos/FacebookCircle";
@@ -1226,7 +1225,7 @@ export const PrettierSVG = () => {
     <StyledSvg viewBox="0 0 32 32">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        xlink="http://www.w3.org/1999/xlink"
+        xmlnsXlink="http://www.w3.org/1999/xlink"
         width="24px"
         height="24px"
         viewBox="0 0 256 256"

@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { NavLink, useLocation } from "react-router-dom";

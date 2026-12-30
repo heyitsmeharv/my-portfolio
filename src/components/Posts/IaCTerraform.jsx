@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -35,7 +35,6 @@ import {
   InlineHighlight,
   IndentedTextList,
   IndentedTextListItem,
-  TertiaryHeading,
 } from "../Typography/Typography";
 
 // icons
@@ -515,9 +514,9 @@ if [ -z "$GITHUB_REPO" ] && command -v git >/dev/null 2>&1; then
   ORIGIN_URL="$(git config --get remote.origin.url 2>/dev/null || true)"
   if echo "$ORIGIN_URL" | grep -q "github.com"; then
     GITHUB_REPO="$(echo "$ORIGIN_URL" \
-      | sed -E 's#^git@github\.com:##' \
-      | sed -E 's#^https://github\.com/##' \
-      | sed -E 's#\.git$##')"
+      | sed -E 's#^git@github\\.com:##' \
+      | sed -E 's#^https://github\\.com/##' \
+      | sed -E 's#\\.git$##')"
   fi
 fi
 

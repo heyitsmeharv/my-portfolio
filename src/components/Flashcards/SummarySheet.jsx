@@ -175,24 +175,6 @@ const HeadActions = styled.div`
   }
 `;
 
-const HeadButton = styled(Link)`
-  font-size: 1.3rem;
-  font-weight: 700;
-  padding: 0.7rem 1.3rem;
-  border-radius: 0.6rem;
-  text-decoration: none;
-  background: ${({ theme }) => theme.buttonColour};
-  color: ${({ theme }) => theme.buttonText};
-  border: 2px solid ${({ theme }) => theme.buttonColour};
-  white-space: nowrap;
-
-  &:hover {
-    background: ${({ theme }) => theme.text};
-    border-color: ${({ theme }) => theme.text};
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
 const PrintButton = styled.button.attrs({ type: "button" })`
   font-family: inherit;
   font-size: 1.3rem;

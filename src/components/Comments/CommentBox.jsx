@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import useDynamicHeightField from "../../hooks/useDynamicHeightField";
 import styled, { css } from "styled-components";
 
@@ -139,15 +139,15 @@ const CommentBox = ({ setLoading, language }) => {
         if (response.ok) {
           createToast("Success");
           setLoading(true);
-          Analytics.track("comment_success", { postId });
+          Analytics.track("comment_success");
         } else {
           createToast("Fail");
-          Analytics.track("comment_failure", { postId });
+          Analytics.track("comment_failure");
         }
       })
       .catch((error) => {
         console.log(`Unable to submit comment: ${error}`);
-        Analytics.track("comment_failure", { postId, reason: "network_error" });
+        Analytics.track("comment_failure", { reason: "network_error" });
       });
     handleOnReset();
   };

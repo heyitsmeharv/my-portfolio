@@ -31,13 +31,13 @@ locals {
     },
     {
       for key, target in local.deploy_targets : key => {
-        description = "Syncs the built site to the ${target.name} bucket, invalidates its distribution and checks it."
+        description = "Syncs the built site to the ${target.name} bucket and invalidates its distribution."
         buildspec   = "${local.buildspecs}/deploy.yml"
         image       = local.amazon_linux
       }
     },
-    # One test project for every target. It only reads the site, so it doesn't
-    # need a role per target like the deploys do.
+    # One test project, shared by every target with run_tests. It only reads
+    # the site, so it doesn't need a role per target like the deploys do.
     {
       e2e = {
         description = "Runs the Playwright tests against a site straight after it's deployed."
@@ -57,7 +57,7 @@ locals {
     region    = "$.region"
   }
 
-  # Each message is a JSON string, so \n becomes a new line in the email.
+  # Each message is a list of lines. "" is a blank line.
   notifications = {
     succeeded = {
       description = "Email when a pipeline run succeeds."
@@ -70,7 +70,13 @@ locals {
         }
       }
       input_paths = tomap(local.event_paths)
-      message     = "\"<pipeline> succeeded. The live site is serving this run.\\n\\nRun: ${local.pipeline_url}\\n\\nIf this release is bad, open the run, go to the Live stage and choose Start rollback.\""
+      lines = [
+        "<pipeline> succeeded. The live site is serving this run.",
+        "",
+        "Run: ${local.pipeline_url}",
+        "",
+        "If this release is bad, open the run, go to the Live stage and choose Start rollback.",
+      ]
     }
     failed = {
       description = "Email when a pipeline stage fails."
@@ -83,7 +89,13 @@ locals {
         }
       }
       input_paths = tomap(merge(local.event_paths, { stage = "$.detail.stage" }))
-      message     = "\"<pipeline> failed at the <stage> stage, so nothing after it ran. A failure on Live rolls back to the last good release on its own.\\n\\nRun: ${local.pipeline_url}\""
+      lines = [
+        "<pipeline> failed at the <stage> stage, so nothing after it ran.",
+        "",
+        "Run: ${local.pipeline_url}",
+        "",
+        "If it failed on Live, it rolls back to the last good release on its own.",
+      ]
     }
   }
 }

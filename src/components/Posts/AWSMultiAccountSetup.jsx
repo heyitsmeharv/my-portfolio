@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 import { renderArchitexter } from "architexter";
 
@@ -26,11 +26,8 @@ import {
   SubSectionHeading,
   Paragraph,
   Strong,
-  TextLink,
   TextList,
   TextListItem,
-  IndentedTextList,
-  IndentedTextListItem,
   InlineHighlight,
 } from "../Typography/Typography";
 

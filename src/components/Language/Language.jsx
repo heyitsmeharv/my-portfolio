@@ -1,4 +1,3 @@
-import React from "react";
 import styled from "styled-components";
 import { Analytics } from "../../helpers/analytics";
 
@@ -21,7 +20,7 @@ const LanguageButton = styled.button`
   }
 `;
 
-const Language = ({ language, toggleLanguage }) => {
+const Language = ({ toggleLanguage }) => {
   const languages = [
     { name: "english", value: "EN", flag: "🇬🇧" },
     { name: "castellano", value: "ES", flag: "🇪🇸" },

@@ -1,13 +1,10 @@
-import React from "react";
 import styled from "styled-components";
 
 import { StyledButton } from "../Button/Button";
 
 // icons
 import {
-  StyledFacebookCircle,
   StyledLinkedinSquare,
-  StyledTwitter,
   StyledGithub,
 } from "../../resources/styles/icons";
 
@@ -37,7 +34,7 @@ const SocialMediaBar = () => {
             whileTap={{ scale: 0.9 }}
             key={key}
           >
-            <a target="_blank" href={button.link}>
+            <a target="_blank" rel="noreferrer" href={button.link}>
               {button.icon}
             </a>
           </StyledButton>

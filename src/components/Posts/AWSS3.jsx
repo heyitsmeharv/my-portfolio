@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 // helpers
 import { Analytics } from "../../helpers/analytics";

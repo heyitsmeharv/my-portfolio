@@ -5,7 +5,13 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default [
   {
-    ignores: ["dist/**", "coverage/**", "**/node_modules/**"],
+    // Build output, including the bundled Lambda and Terraform's copy of it.
+    ignores: [
+      "**/dist/**",
+      "coverage/**",
+      "**/node_modules/**",
+      "**/.terraform/**",
+    ],
   },
 
   js.configs.recommended,
@@ -30,6 +36,9 @@ export default [
       "react-hooks/exhaustive-deps": "error",
       // The site doesn't use PropTypes.
       "react/prop-types": "off",
+      // The posts are mostly prose, and escaping every ' and " as &apos; or
+      // &quot; would make them hard to read and edit.
+      "react/no-unescaped-entities": "off",
     },
   },
 

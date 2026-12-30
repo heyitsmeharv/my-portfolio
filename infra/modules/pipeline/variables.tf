@@ -38,18 +38,25 @@ variable "deploy_targets" {
     bucket_arn          = string
     distribution_id     = string
     distribution_arn    = string
-    cloudfront_domain   = string
-    site_host           = string
     rollback_on_failure = optional(bool, false)
-    run_beta_only_tests = optional(bool, false)
+    run_tests           = optional(bool, false)
+    site_host           = optional(string)
+    cloudfront_domain   = optional(string)
   }))
   description = <<-EOT
-    Sites to deploy to, one pipeline stage each, in order. Each stage deploys,
-    then runs the Playwright tests against site_host, reached through
-    cloudfront_domain. rollback_on_failure redeploys the last good release if
-    the stage fails. run_beta_only_tests also runs the tests tagged
-    @beta-only, which press buttons that would send real messages from live.
+    Sites to deploy to, one pipeline stage each, in order. rollback_on_failure
+    redeploys the last good release if the stage fails. run_tests runs the
+    Playwright tests after the deploy, against site_host reached through
+    cloudfront_domain, so those two are needed with it.
   EOT
+
+  validation {
+    condition = alltrue([
+      for target in var.deploy_targets :
+      !target.run_tests || (target.site_host != null && target.cloudfront_domain != null)
+    ])
+    error_message = "A target with run_tests needs site_host and cloudfront_domain."
+  }
 }
 
 variable "log_retention_days" {

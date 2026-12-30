@@ -242,25 +242,28 @@ resource "aws_codepipeline" "this" {
         }
       }
 
-      # The Playwright tests, after the deploy (run_order 2). A failure here
-      # fails the stage, so on live it triggers the rollback.
-      action {
-        name            = "Test"
-        category        = "Test"
-        owner           = "AWS"
-        provider        = "CodeBuild"
-        version         = "1"
-        run_order       = 2
-        input_artifacts = ["SourceArtifact"]
+      # The Playwright tests, after the deploy (run_order 2), on targets with
+      # run_tests. A failure fails the stage, so nothing later runs.
+      dynamic "action" {
+        for_each = stage.value.run_tests ? [1] : []
 
-        configuration = {
-          ProjectName = aws_codebuild_project.this["e2e"].name
-          EnvironmentVariables = jsonencode([
-            { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
-            { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
-            { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
-            { name = "SKIP_BETA_ONLY", value = tostring(!stage.value.run_beta_only_tests), type = "PLAINTEXT" },
-          ])
+        content {
+          name            = "Test"
+          category        = "Test"
+          owner           = "AWS"
+          provider        = "CodeBuild"
+          version         = "1"
+          run_order       = 2
+          input_artifacts = ["SourceArtifact"]
+
+          configuration = {
+            ProjectName = aws_codebuild_project.this["e2e"].name
+            EnvironmentVariables = jsonencode([
+              { name = "SITE_HOST", value = stage.value.site_host, type = "PLAINTEXT" },
+              { name = "CLOUDFRONT_DOMAIN", value = stage.value.cloudfront_domain, type = "PLAINTEXT" },
+              { name = "COMMIT_ID", value = "#{SourceVariables.CommitId}", type = "PLAINTEXT" },
+            ])
+          }
         }
       }
     }

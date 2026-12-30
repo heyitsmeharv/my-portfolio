@@ -6,8 +6,6 @@ import NavigationMenu from "../resources/gifs/navigation-menu.gif";
 import TextBasedAdventure from "../resources/gifs/text-based-adventure.gif";
 import FantasyFightPicker from "../resources/images/ffp.png";
 import QuietlyDashboard from "../resources/images/blog/Quiet-lyAnalytics/Dashboard.png";
-import ObservabilityDashboard from "../resources/images/blog/AWSObservabilityDashboard/demo-overview.png";
-import AWSSecAudit from "../resources/images/AWSSecAudit.svg";
 import MyTightFive from "../resources/images/mytightfive.png";
 
 export const projects = [

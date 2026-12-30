@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import styled from "styled-components";
 
 // helpers
@@ -24,7 +24,6 @@ import {
   HeaderIcon,
   PostImage,
   ContentRow,
-  ContentRowTop,
   InlinePostImage,
 } from "../BlogLayout/BlogLayout";
 
