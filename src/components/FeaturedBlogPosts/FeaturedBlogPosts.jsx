@@ -14,54 +14,10 @@ import { posts } from "../../helpers/posts";
 import { LinkArrow, SectionNavLink } from "../Button/Button";
 import ComingSoonPosts from "../ComingSoonPosts/ComingSoonPosts";
 import LikeCount from "../LikeCount/LikeCount";
+import TagRow from "../TagRow/TagRow";
 import TypeBadge from "../TypeBadge/TypeBadge";
 
 const FEATURED_COUNT = 3;
-
-const normalizeHex = (value) => {
-  if (!value || typeof value !== "string" || !value.startsWith("#")) {
-    return null;
-  }
-
-  const hex = value.slice(1);
-
-  if (hex.length === 3) {
-    return hex
-      .split("")
-      .map((char) => `${char}${char}`)
-      .join("");
-  }
-
-  if (hex.length === 6) {
-    return hex;
-  }
-
-  return null;
-};
-
-const getTagTextColor = (background) => {
-  const hex = normalizeHex(background);
-
-  if (!hex) {
-    return "#1a1a1a";
-  }
-
-  const r = Number.parseInt(hex.slice(0, 2), 16);
-  const g = Number.parseInt(hex.slice(2, 4), 16);
-  const b = Number.parseInt(hex.slice(4, 6), 16);
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-
-  return luminance > 0.62 ? "#111827" : "#ffffff";
-};
-
-const getTagFallback = (name = "") =>
-  name
-    .split(/[\s/&-]+/)
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
 const Container = styled.section`
   width: 100%;
@@ -184,63 +140,6 @@ const Intro = styled.p`
   overflow: hidden;
 `;
 
-const TagsRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  align-items: flex-start;
-  min-height: 5rem;
-`;
-
-const TagPill = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 1rem 0.45rem 0.55rem;
-  border-radius: 999px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  background: ${({ $bg }) => $bg || "#e5e7eb"};
-  color: ${({ $color }) => $color || "#1a1a1a"};
-  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.08);
-`;
-
-const TagIconWrap = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: ${({ $dark }) =>
-    $dark ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.45)"};
-  border: 1px solid
-    ${({ $dark }) =>
-      $dark ? "rgba(255, 255, 255, 0.22)" : "rgba(17, 24, 39, 0.08)"};
-
-  svg {
-    width: 14px !important;
-    height: 14px !important;
-    flex-shrink: 0;
-    margin: 0 !important;
-    display: block;
-  }
-
-  svg svg {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-  }
-`;
-
-const TagFallback = styled.span`
-  font-size: 0.95rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.04em;
-`;
-
 const CardFooter = styled.div`
   display: flex;
   align-items: center;
@@ -300,29 +199,7 @@ const LocalizedFeaturedBlogPosts = ({ language }) => {
                   </CardTop>
                   <PostTitle>{post.title}</PostTitle>
                   {post.tags?.length > 0 && (
-                    <TagsRow>
-                      {post.tags.map((tag) => {
-                        const textColor = getTagTextColor(tag.background);
-                        const isDark = textColor === "#ffffff";
-
-                        return (
-                          <TagPill
-                            key={tag.name}
-                            $bg={tag.background}
-                            $color={textColor}
-                          >
-                            <TagIconWrap $dark={isDark} aria-hidden="true">
-                              {tag.icon || (
-                                <TagFallback>
-                                  {getTagFallback(tag.name)}
-                                </TagFallback>
-                              )}
-                            </TagIconWrap>
-                            {tag.name}
-                          </TagPill>
-                        );
-                      })}
-                    </TagsRow>
+                    <TagRow tags={post.tags} language={language} />
                   )}
                   <ReadingTime>
                     {readingTimeText(language, post.readingTime)}

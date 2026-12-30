@@ -93,13 +93,13 @@ const Name = styled.h3`
   font-size: 1.8rem;
   font-weight: 700;
   color: ${({ theme }) => theme.text};
-  margin: 0 0 0.8rem;
+  margin: 0 0 1rem;
 
   ${({ $fill }) =>
     $fill &&
     css`
       @media only screen and (min-width: 901px) and (max-height: 800px) {
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.6rem;
       }
     `}
 
@@ -111,7 +111,7 @@ const Name = styled.h3`
 const Description = styled.p`
   font-size: 1.3rem;
   color: ${({ theme }) => theme.mutedText || theme.text};
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.6rem;
   line-height: 1.6;
   flex: 1;
 
@@ -128,7 +128,7 @@ const Description = styled.p`
 
       @media only screen and (min-width: 901px) and (max-height: 800px) {
         -webkit-line-clamp: 2;
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.6rem;
       }
 
       @media only screen and (min-width: 901px) and (max-height: 730px) {
@@ -145,13 +145,13 @@ const TagRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 
   ${({ $fill }) =>
     $fill &&
     css`
       @media only screen and (min-width: 901px) and (max-height: 800px) {
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.6rem;
       }
     `}
 `;
@@ -232,9 +232,6 @@ const Project = ({
       </ImageWrapper>
       <Body $fill={fill}>
         <Name $fill={fill}>{projectName}</Name>
-        <Description $fill={fill} title={fill ? projectDescription : undefined}>
-          {projectDescription}
-        </Description>
         <TagRow $fill={fill}>
           {tags.map((tag) => (
             <Tag
@@ -247,6 +244,9 @@ const Project = ({
             </Tag>
           ))}
         </TagRow>
+        <Description $fill={fill} title={fill ? projectDescription : undefined}>
+          {projectDescription}
+        </Description>
         <LinkRow>
           <StyledAnchor
             $fill={fill}

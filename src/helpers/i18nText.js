@@ -46,6 +46,7 @@ const TEXT = {
     githubProfileLabel: "Visit Adam Harvey's GitHub profile",
     linkedinProfileLabel: "Visit Adam Harvey's LinkedIn profile",
     readPostText: "Read post",
+    showMoreTagsText: "Show more tags",
     readMoreText: "Read more",
     comingSoonText: "Coming soon",
     soonText: "Soon",
@@ -150,6 +151,7 @@ const TEXT = {
     githubProfileLabel: "Visitar el perfil de GitHub de Adam Harvey",
     linkedinProfileLabel: "Visitar el perfil de LinkedIn de Adam Harvey",
     readPostText: "Leer art\u00edculo",
+    showMoreTagsText: "Ver m\u00e1s etiquetas",
     readMoreText: "Leer m\u00e1s",
     comingSoonText: "Pr\u00f3ximamente",
     soonText: "Pronto",
@@ -297,6 +299,8 @@ export const githubProfileLabel = (language) =>
 export const linkedinProfileLabel = (language) =>
   t(language, "linkedinProfileLabel");
 export const readPostText = (language) => t(language, "readPostText");
+export const showMoreTagsText = (language, count) =>
+  `${t(language, "showMoreTagsText")} (${count})`;
 export const readMoreText = (language) => t(language, "readMoreText");
 export const comingSoonText = (language) => t(language, "comingSoonText");
 export const soonText = (language) => t(language, "soonText");
